@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_006",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Sore throat and fever for two days.",
+ "age_years": 20,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Airway compromise: stridor, drooling or unable to swallow saliva, muffled voice, sitting forward (tripod position), breathing difficulty, severe pain with an almost normal-looking pharynx",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Are you having any trouble breathing, noisy breathing, or so much difficulty swallowing that you can't swallow your own saliva? Has your voice changed?' Watch for stridor, drooling, posture and work of breathing. Do not use a tongue depressor if you suspect epiglottitis.",
+   "points_to": "Acute epiglottitis/supraglottitis or impending upper airway obstruction"
+  },
+  {
+   "flag": "Trismus, 'hot potato' (muffled) voice, one-sided throat pain, uvula pushed to one side, bulging soft palate above one tonsil",
+   "type": "examination",
+   "ask_or_examine": "Ask the patient to open their mouth as wide as possible and check for trismus. Inspect for tonsil and palate asymmetry, uvula deviation and fluctuance. Ask: 'Is the pain worse on one side, and does it go to your ear?'",
+   "points_to": "Peritonsillar abscess (quinsy)"
+  },
+  {
+   "flag": "Neck stiffness or torticollis, pain on moving the neck, swelling of the neck or under the jaw, floor of mouth swelling or raised tongue, recent dental infection",
+   "type": "examination",
+   "ask_or_examine": "Palpate the neck and the submandibular area for swelling, induration and tenderness. Check active neck extension and rotation. Inspect the floor of the mouth and the teeth. Ask: 'Does it hurt to move your neck, and have you had any toothache?'",
+   "points_to": "Retropharyngeal or parapharyngeal abscess, Ludwig's angina (deep neck space infection)"
+  },
+  {
+   "flag": "Abnormal vital signs: high fever (≥39.5 °C) with tachycardia, hypotension, tachypnoea, low SpO2, confusion or mottled skin",
+   "type": "examination",
+   "ask_or_examine": "Measure temperature, heart rate, blood pressure, respiratory rate, oxygen saturation, capillary refill and mental status. Calculate an early warning or sepsis score.",
+   "points_to": "Sepsis or septic shock from invasive streptococcal or other bacterial infection"
+  },
+  {
+   "flag": "Rigors and a persistently swinging fever, tender swelling along one side of the neck (sternocleidomastoid / internal jugular vein), pleuritic chest pain, cough or haemoptysis a few days after the sore throat",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Have you had shaking chills, chest pain when breathing in, a cough or coughed up blood?' Palpate along the anterior border of the sternocleidomastoid for tenderness and swelling on one side.",
+   "points_to": "Lemierre's syndrome (septic jugular thrombophlebitis with septic lung emboli, Fusobacterium)"
+  },
+  {
+   "flag": "Severe headache, neck stiffness, photophobia, drowsiness, or a non-blanching petechial or purpuric rash",
+   "type": "examination",
+   "ask_or_examine": "Ask about headache, photophobia and vomiting. Examine for meningism (neck flexion, Kernig's sign). Inspect all the skin, including the palate and conjunctivae, for a non-blanching rash using the glass test.",
+   "points_to": "Meningococcal disease (meningitis or septicaemia)"
+  },
+  {
+   "flag": "Medicines that can cause agranulocytosis, or immunosuppression; mouth ulcers or necrotic tonsils",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Do you take carbimazole, propylthiouracil, clozapine, sulfasalazine, methotrexate, chemotherapy, steroids or biologics? Do you have any illness that weakens your immune system?' Inspect the mouth for ulcers or necrotic, membranous lesions.",
+   "points_to": "Drug-induced agranulocytosis or neutropenic sepsis; infection in an immunocompromised host"
+  },
+  {
+   "flag": "Possible tampon or menstrual cup use with a sudden diffuse sunburn-like rash, vomiting or diarrhoea, muscle pain, dizziness, red eyes or mouth",
+   "type": "history",
+   "ask_or_examine": "Ask: 'When was your last period? Are you using tampons or a menstrual cup now? Could you be pregnant?' Inspect for diffuse erythroderma, conjunctival and mucosal hyperaemia, and target lesions or blistering. Check for postural hypotension.",
+   "points_to": "Toxic shock syndrome (staphylococcal or streptococcal) or Stevens–Johnson syndrome/TEN. Pregnancy status also changes the choice of drugs."
+  },
+  {
+   "flag": "Risky sexual exposure, including oral sex, with a rash, mouth or genital ulcers, generalised lymphadenopathy, or muscle and joint pain",
+   "type": "history",
+   "ask_or_examine": "Ask: 'In the past few weeks, have you had a new sexual partner or unprotected oral, vaginal or anal sex?' Examine the skin, mouth and genitals for rash or ulcers, and check for generalised lymphadenopathy.",
+   "points_to": "Acute HIV seroconversion, gonococcal pharyngitis, secondary syphilis or primary HSV"
+  },
+  {
+   "flag": "Left upper quadrant pain, enlarged spleen, marked posterior cervical lymph nodes, jaundice, or extreme tiredness",
+   "type": "examination",
+   "ask_or_examine": "Palpate the posterior cervical, axillary and inguinal nodes. Palpate gently for splenomegaly and hepatomegaly. Check the sclerae for jaundice. Ask: 'Do you have pain in your left upper abdomen or shoulder tip, and do you play contact sports?'",
+   "points_to": "Infectious mononucleosis (EBV). Splenic rupture is a risk, and a rash develops if amoxicillin is given."
+  },
+  {
+   "flag": "Unable to drink fluids, very little urine, dizziness when standing",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Can you drink enough fluids? When did you last pass urine? Do you feel faint when you stand up?' Check mucous membranes, skin turgor and postural blood pressure and pulse.",
+   "points_to": "Significant dehydration needing IV fluids or admission (can also accompany abscess or epiglottitis)"
+  },
+  {
+   "flag": "Grey, adherent pseudomembrane that bleeds when lifted, 'bull neck' swelling, not vaccinated, or recent travel to an endemic area",
+   "type": "examination",
+   "ask_or_examine": "Inspect the tonsils and pharynx for a grey membrane that is hard to remove. Ask: 'Are your vaccinations up to date? Have you travelled abroad or been in contact with anyone ill from abroad recently?'",
+   "points_to": "Diphtheria (risk of airway obstruction, myocarditis and neuropathy)"
+  }
+ ]
+}

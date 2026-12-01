@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_001",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Fever, body aches and cough since yesterday.",
+ "age_years": 29,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Shortness of breath, fast breathing or low oxygen saturation",
+   "type": "examination",
+   "ask_or_examine": "Measure respiratory rate and pulse oximetry at rest and, if normal at rest, after exertion. Look for use of accessory muscles, cyanosis and inability to speak in full sentences. Ask: 'Are you short of breath at rest or when walking?'",
+   "points_to": "Severe community-acquired pneumonia (bacterial or viral, e.g. influenza or COVID-19), ARDS or pulmonary embolism"
+  },
+  {
+   "flag": "Abnormal circulation or perfusion: low blood pressure, fast heart rate, cold or mottled skin, slow capillary refill",
+   "type": "examination",
+   "ask_or_examine": "Measure blood pressure, heart rate and temperature, check capillary refill time and skin perfusion, and ask about urine output and dizziness on standing",
+   "points_to": "Sepsis or septic shock"
+  },
+  {
+   "flag": "Confusion, drowsiness or altered mental status",
+   "type": "examination",
+   "ask_or_examine": "Assess orientation and level of consciousness (GCS or AVPU), and ask relatives whether he is acting differently than usual",
+   "points_to": "Sepsis, meningitis or encephalitis, or severe hypoxia"
+  },
+  {
+   "flag": "Neck stiffness, severe headache or sensitivity to light",
+   "type": "examination",
+   "ask_or_examine": "Ask: 'Do you have a severe headache, pain when bending your neck, or does light hurt your eyes?' Check for neck stiffness and Kernig and Brudzinski signs",
+   "points_to": "Bacterial meningitis (e.g. meningococcal or pneumococcal)"
+  },
+  {
+   "flag": "Non-blanching petechial or purpuric rash",
+   "type": "examination",
+   "ask_or_examine": "Check the whole skin, including the trunk, legs and conjunctivae, for petechiae or purpura that do not fade under pressure (glass test)",
+   "points_to": "Meningococcal septicaemia, or dengue with bleeding or thrombocytopenia"
+  },
+  {
+   "flag": "Pleuritic chest pain, coughing up blood or focal chest signs",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Does your chest hurt when you breathe in deeply or cough? Have you coughed up blood or rust-coloured sputum?' Listen and percuss for crackles, bronchial breathing or dullness on one side",
+   "points_to": "Lobar bacterial pneumonia, parapneumonic effusion or empyema, or pulmonary embolism"
+  },
+  {
+   "flag": "Chest pain, palpitations, fainting or new heart murmur",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Have you had chest pressure, a racing or irregular heartbeat, or fainted?' Listen to the heart for a new murmur or rub and check heart rhythm",
+   "points_to": "Viral myocarditis or pericarditis, or infective endocarditis"
+  },
+  {
+   "flag": "Injecting drug use",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Do you inject drugs?' Look for needle track marks and listen for a tricuspid murmur",
+   "points_to": "Right-sided infective endocarditis with septic pulmonary emboli, or Staphylococcus aureus pneumonia"
+  },
+  {
+   "flag": "Recent travel or high-risk exposure",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Have you travelled in the past weeks, especially to tropical or malaria areas? Have you been in contact with sick birds or poultry, farm animals, rodents or floodwater, or anyone with a similar illness or TB?'",
+   "points_to": "Malaria, dengue, leptospirosis, avian influenza, Legionella or other imported or zoonotic infection"
+  },
+  {
+   "flag": "Weakened immune system or high-risk underlying conditions",
+   "type": "history",
+   "ask_or_examine": "Ask about HIV status and sexual risk, steroid or other immunosuppressant use, cancer treatment, splenectomy, diabetes, asthma, heart or kidney disease and severe obesity",
+   "points_to": "Opportunistic infection (e.g. Pneumocystis), overwhelming pneumococcal sepsis after splenectomy, or high risk of severe influenza or COVID-19 needing early antivirals"
+  },
+  {
+   "flag": "Severe muscle pain or weakness with dark urine or reduced urine output",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Is your urine dark or brown, or are you passing much less?' Examine for muscle tenderness and weakness",
+   "points_to": "Influenza-associated rhabdomyolysis with acute kidney injury, or leptospirosis"
+  },
+  {
+   "flag": "Inability to drink, persistent vomiting or signs of dehydration, or very high fever with rigors",
+   "type": "examination",
+   "ask_or_examine": "Ask whether he can keep fluids down and about rigors. Check mucous membranes, postural blood pressure and heart rate, and temperature (≥40 °C is concerning)",
+   "points_to": "Bacteraemia or sepsis, or dehydration needing IV fluids and admission"
+  }
+ ]
+}

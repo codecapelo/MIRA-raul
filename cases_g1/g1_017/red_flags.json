@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_017",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Pain in both knees when climbing stairs, for about a year.",
+ "age_years": 63,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Hot, red, acutely swollen joint, especially with fever or chills",
+   "type": "examination",
+   "ask_or_examine": "Take temperature, heart rate and blood pressure. Inspect and palpate each knee for warmth, redness and effusion (bulge or patellar tap). Ask: 'Has either knee suddenly become hot, red or swollen, and have you had fever or chills?'",
+   "points_to": "Septic arthritis (with sepsis risk) or an acute crystal arthritis (gout or pseudogout/CPPD) on top of osteoarthritis"
+  },
+  {
+   "flag": "Constitutional symptoms, constant pain at night or at rest, or a history of cancer",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Have you lost weight without trying, had night sweats or felt unusually tired? Does the pain wake you or stay when you rest? Have you ever had cancer, such as breast, lung, kidney, thyroid or blood cancer?'",
+   "points_to": "Bone metastasis, myeloma or a primary bone tumour around the knee, or a chronic infection"
+  },
+  {
+   "flag": "Inflammatory pattern: morning stiffness over 30–60 minutes, pain in other joints (hands, wrists, feet), or shoulder and hip girdle stiffness",
+   "type": "history",
+   "ask_or_examine": "Ask: 'How long are your knees stiff in the morning? Do other joints hurt or swell, such as fingers, wrists or feet? Is it hard to lift your arms or get out of bed because of stiffness in your shoulders and hips? Any psoriasis, bowel disease, eye inflammation or rashes?' Examine hands, wrists and MTP joints for synovitis.",
+   "points_to": "Inflammatory arthritis (rheumatoid arthritis, psoriatic or enteropathic arthritis, CPPD) or polymyalgia rheumatica; if headache, jaw claudication or visual symptoms are present, giant cell arteritis needs urgent management"
+  },
+  {
+   "flag": "Trouble climbing stairs caused by weakness rather than knee pain (proximal myopathy)",
+   "type": "examination",
+   "ask_or_examine": "Ask: 'Is it hard to get up from a low chair or lift your arms above your head? Do your muscles ache or feel weak? Do you take a statin or steroids? Have you noticed a rash on your eyelids or knuckles, or difficulty swallowing?' Examine hip flexor and shoulder abductor strength, have the patient stand from a chair without using her arms, and look for a heliotrope rash or Gottron papules.",
+   "points_to": "Inflammatory myopathy (polymyositis or dermatomyositis, which can be paraneoplastic), statin-associated or necrotising myopathy, steroid myopathy, or hypothyroid myopathy"
+  },
+  {
+   "flag": "Pain coming from the hip (referred knee pain)",
+   "type": "examination",
+   "ask_or_examine": "Examine both hips for painful or restricted internal rotation (FABER/FADIR). Ask: 'Do you have pain in the groin or thigh?' Ask about steroid use and alcohol intake.",
+   "points_to": "Hip osteoarthritis, avascular necrosis of the femoral head, or an insufficiency fracture of the femoral neck presenting as knee pain"
+  },
+  {
+   "flag": "Back pain with leg pain, numbness or weakness that comes on with walking or standing and eases when sitting or bending forward",
+   "type": "examination",
+   "ask_or_examine": "Ask: 'Do you get back pain, tingling or numbness in your legs, or leg weakness when walking that settles when you sit or lean forward? Any change in bladder or bowel control, or numbness around the saddle area?' Do a lower-limb neurological exam (power, reflexes, sensation) and a straight leg raise.",
+   "points_to": "Lumbar spinal stenosis or radiculopathy (neurogenic claudication); cauda equina syndrome if there are sphincter or saddle symptoms"
+  },
+  {
+   "flag": "Exertional calf or thigh pain that is reliably relieved by standing still, with vascular risk factors",
+   "type": "examination",
+   "ask_or_examine": "Ask about smoking, diabetes, high blood pressure and cholesterol. Ask: 'Does the pain come in your calf or thigh after a set distance and go away within minutes of stopping?' Palpate the femoral, popliteal, dorsalis pedis and posterior tibial pulses. Check skin colour, temperature and capillary refill.",
+   "points_to": "Peripheral arterial disease (vascular claudication), or a popliteal artery aneurysm if a pulsatile popliteal mass is felt"
+  },
+  {
+   "flag": "Sudden severe worsening, a fall or minor trauma, or new inability to bear weight",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Has the pain suddenly got much worse, or have you had a fall or injury? Can you put full weight on the leg? Do you have osteoporosis or take long-term steroids?' Examine for point bony tenderness over the medial femoral condyle or tibial plateau and check whether she can bear weight.",
+   "points_to": "Osteoporotic insufficiency fracture (tibial plateau or femoral condyle), subchondral insufficiency fracture or spontaneous osteonecrosis of the knee, or a fracture of the patella"
+  },
+  {
+   "flag": "Calf swelling, tenderness or a swelling behind the knee",
+   "type": "examination",
+   "ask_or_examine": "Ask: 'Have you had sudden calf pain or swelling, or a lump behind your knee?' Measure and compare calf circumference, and examine for pitting oedema, calf tenderness and a popliteal (Baker's) cyst.",
+   "points_to": "Deep vein thrombosis, or a ruptured Baker's cyst that can mimic DVT or cause compartment-like swelling"
+  },
+  {
+   "flag": "Anticoagulant or antiplatelet use, or a tense swelling that appeared quickly",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Do you take blood thinners such as warfarin, a DOAC or aspirin, or do you bruise easily? Did the knee swell up within hours?' Examine for a tense effusion and bruising.",
+   "points_to": "Haemarthrosis (spontaneous or from anticoagulation). This also affects NSAID safety and the decision to aspirate or inject the joint"
+  },
+  {
+   "flag": "True locking, giving way, or rapidly progressive deformity or instability",
+   "type": "examination",
+   "ask_or_examine": "Ask: 'Does the knee lock so it cannot straighten, or does it give way and make you fall?' Examine range of motion, varus/valgus alignment, ligament stability and joint-line tenderness. Assess fall risk.",
+   "points_to": "Loose body or displaced meniscal tear, rapidly destructive or neuropathic (Charcot) arthropathy, and a high fall and fracture risk"
+  },
+  {
+   "flag": "Comorbidities and medicines that make standard pain relief unsafe",
+   "type": "history",
+   "ask_or_examine": "Ask about kidney disease, heart failure, high blood pressure, past peptic ulcer or GI bleeding, liver disease and alcohol intake, and get a full medication list. Check blood pressure.",
+   "points_to": "Risk of NSAID-related GI bleeding, acute kidney injury, worsening heart failure or hypertension, and paracetamol-related liver toxicity. These change management before treatment is presumed to be for benign osteoarthritis"
+  }
+ ]
+}

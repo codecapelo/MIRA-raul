@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_012",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "My 3-year-old son has had ear pain and a fever since last night.",
+ "age_years": 3,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Toxic or ill appearance, altered consciousness, or abnormal vital signs",
+   "type": "examination",
+   "ask_or_examine": "Assess general appearance (lethargy, irritability, inconsolability, poor eye contact), level of consciousness, and full vital signs: temperature, heart rate, respiratory rate, blood pressure, capillary refill time and SpO2.",
+   "points_to": "Sepsis or bacteremia (e.g., pneumococcal), meningitis"
+  },
+  {
+   "flag": "Neck stiffness, bulging fontanelle equivalent signs, photophobia, or persistent vomiting with headache",
+   "type": "examination",
+   "ask_or_examine": "Check for nuchal rigidity, Kernig and Brudzinski signs, and photophobia. Ask: 'Has he had a headache, been vomiting repeatedly, or seemed bothered by light?'",
+   "points_to": "Bacterial meningitis as an intracranial complication of otitis media"
+  },
+  {
+   "flag": "Postauricular swelling, redness, tenderness, or protruding (pinna pushed forward and outward) ear",
+   "type": "examination",
+   "ask_or_examine": "Inspect and palpate the mastoid area behind the ear for erythema, fluctuance and tenderness, and look at whether the auricle is displaced compared with the other side.",
+   "points_to": "Acute mastoiditis or subperiosteal abscess"
+  },
+  {
+   "flag": "Facial asymmetry or weakness",
+   "type": "examination",
+   "ask_or_examine": "Ask him to smile, close his eyes tightly and puff his cheeks, and look for asymmetry. Ask the parent: 'Have you noticed his face drooping on one side?'",
+   "points_to": "Facial nerve palsy from complicated otitis media or mastoiditis"
+  },
+  {
+   "flag": "Seizure, focal neurological deficit, ataxia, or squint/double vision",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Has he had a fit or jerking movements, become unsteady or clumsy, or developed a squint?' Then examine gait, cranial nerves (especially CN VI) and limb power.",
+   "points_to": "Intracranial complications: brain abscess, subdural empyema, lateral or sigmoid sinus thrombosis, petrous apicitis (Gradenigo syndrome)"
+  },
+  {
+   "flag": "Non-blanching rash",
+   "type": "examination",
+   "ask_or_examine": "Examine the whole skin, including a glass test, for petechiae or purpura.",
+   "points_to": "Meningococcal septicemia or other invasive bacterial infection"
+  },
+  {
+   "flag": "Signs of dehydration or poor oral intake",
+   "type": "history",
+   "ask_or_examine": "Ask: 'How much has he been drinking, and how many wet nappies or wees has he had in the last 24 hours?' Examine for dry mucous membranes, sunken eyes, reduced skin turgor and prolonged capillary refill.",
+   "points_to": "Dehydration that needs admission or IV fluids, or a sign of more severe systemic illness"
+  },
+  {
+   "flag": "Drooling, refusal to swallow, muffled voice, trismus, neck stiffness or reduced neck movement, or stridor",
+   "type": "examination",
+   "ask_or_examine": "Inspect the oropharynx for tonsillar asymmetry or uvular deviation, check neck range of motion, and listen for stridor or a 'hot potato' voice. Ask: 'Is he refusing to eat or drink because it hurts to swallow?'",
+   "points_to": "Referred otalgia from a deep neck infection: retropharyngeal or peritonsillar abscess, or epiglottitis"
+  },
+  {
+   "flag": "Ear discharge (otorrhea), especially if foul-smelling, bloody, or recurrent",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Has any fluid, pus or blood come out of the ear?' On otoscopy, look for perforation, cholesteatoma, foreign body or granulation tissue.",
+   "points_to": "Tympanic membrane perforation, cholesteatoma, foreign body, or chronic suppurative otitis media"
+  },
+  {
+   "flag": "Immunocompromise, incomplete immunizations, cochlear implant, or craniofacial or anatomical abnormality",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Is he fully vaccinated, including pneumococcal and Hib? Does he have any immune problems, a cochlear implant, cleft palate, Down syndrome, or any long-term medical condition?'",
+   "points_to": "Higher risk of invasive pneumococcal or Hib disease, meningitis (especially with a cochlear implant), and a complicated course"
+  },
+  {
+   "flag": "Balance problems, vertigo, or new hearing loss",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Is he falling over, unsteady, or not responding to sounds as usual?' Observe his gait and check for nystagmus.",
+   "points_to": "Labyrinthitis or other inner ear or intracranial extension of infection"
+  },
+  {
+   "flag": "Prolonged or high fever, recurrent episodes, or failure of recent antibiotics",
+   "type": "history",
+   "ask_or_examine": "Ask: 'How high has the fever been? Has he had ear infections recently or taken antibiotics in the last month? Has the fever lasted 5 days or more, with red eyes, rash, red lips, or swollen hands and feet?'",
+   "points_to": "Resistant or complicated otitis media (e.g., mastoiditis), or an alternative serious febrile illness such as Kawasaki disease"
+  }
+ ]
+}

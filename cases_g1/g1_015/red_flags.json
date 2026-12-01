@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_015",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Burning in my chest after meals for several months.",
+ "age_years": 45,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Exertional chest pain or pain with dyspnea, sweating, or radiation",
+   "type": "history",
+   "ask_or_examine": "Does the burning come on with walking, climbing stairs, or exertion and ease with rest? Does it spread to the arm, jaw, neck, or back, or come with shortness of breath, sweating, or nausea?",
+   "points_to": "Stable or unstable angina / acute coronary syndrome presenting as 'heartburn'"
+  },
+  {
+   "flag": "Dysphagia (difficulty swallowing), especially progressive from solids to liquids",
+   "type": "history",
+   "ask_or_examine": "Do you have trouble swallowing, or does food get stuck in your chest? Is it getting worse, and is it now happening with liquids too?",
+   "points_to": "Oesophageal adenocarcinoma or squamous cell carcinoma, peptic stricture, achalasia, eosinophilic oesophagitis"
+  },
+  {
+   "flag": "Unintentional weight loss or loss of appetite",
+   "type": "history",
+   "ask_or_examine": "Have you lost weight without trying? How much, and over what period? Has your appetite changed or do you feel full early?",
+   "points_to": "Oesophageal or gastric malignancy"
+  },
+  {
+   "flag": "Overt or occult GI bleeding",
+   "type": "history",
+   "ask_or_examine": "Have you vomited blood or coffee-ground material, or passed black, tarry, or bloody stools?",
+   "points_to": "Bleeding peptic ulcer, erosive oesophagitis, upper GI malignancy"
+  },
+  {
+   "flag": "Persistent vomiting",
+   "type": "history",
+   "ask_or_examine": "Are you vomiting repeatedly? Do you vomit undigested food eaten hours earlier?",
+   "points_to": "Gastric outlet obstruction (from ulcer or malignancy), malignancy, achalasia"
+  },
+  {
+   "flag": "Odynophagia (painful swallowing)",
+   "type": "history",
+   "ask_or_examine": "Does it hurt when you swallow food or pills?",
+   "points_to": "Severe erosive or ulcerative oesophagitis, pill oesophagitis, infectious oesophagitis, malignancy"
+  },
+  {
+   "flag": "Pallor or other signs of anaemia",
+   "type": "examination",
+   "ask_or_examine": "Look for conjunctival and palmar pallor, then check heart rate and blood pressure, including postural changes, for tachycardia or hypotension",
+   "points_to": "Chronic or acute upper GI blood loss from ulcer or malignancy"
+  },
+  {
+   "flag": "Abdominal mass, lymphadenopathy, or hepatomegaly",
+   "type": "examination",
+   "ask_or_examine": "Palpate the epigastrium for a mass or tenderness, check for hepatomegaly, examine the left supraclavicular fossa (Virchow node), and look for a succussion splash",
+   "points_to": "Gastric or oesophageal cancer with metastasis, gastric outlet obstruction"
+  },
+  {
+   "flag": "Cardiovascular risk profile and abnormal cardiovascular signs",
+   "type": "history",
+   "ask_or_examine": "Ask about smoking, diabetes, hypertension, high cholesterol, and family history of early heart disease. Check blood pressure, heart rate and rhythm, and listen for murmurs, a gallop, or bruits",
+   "points_to": "Underlying coronary artery disease mimicking reflux"
+  },
+  {
+   "flag": "Risk factors for Barrett oesophagus and oesophageal adenocarcinoma, or failed acid suppression",
+   "type": "history",
+   "ask_or_examine": "How long have you had reflux symptoms, and how many times a week? Do you smoke, and how much alcohol do you drink? Has anyone in your family had oesophageal or stomach cancer? Have antacids or PPIs failed to help, or does it keep coming back?",
+   "points_to": "Barrett oesophagus or oesophageal adenocarcinoma (male, age 45 or older, chronic GERD, smoking, central obesity, family history)"
+  },
+  {
+   "flag": "NSAID, aspirin, or anticoagulant use",
+   "type": "history",
+   "ask_or_examine": "Do you take ibuprofen, aspirin, other painkillers, blood thinners, steroids, or bisphosphonates?",
+   "points_to": "Peptic ulcer disease with risk of bleeding or perforation, pill oesophagitis"
+  },
+  {
+   "flag": "Nocturnal choking, chronic cough, hoarseness, or wheeze",
+   "type": "history",
+   "ask_or_examine": "Do you wake at night choking or coughing? Do you have a hoarse voice, chronic cough, or new wheeze?",
+   "points_to": "Severe reflux with aspiration or laryngeal involvement; persistent hoarseness raises concern for laryngeal or oesophageal malignancy"
+  }
+ ]
+}

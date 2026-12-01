@@ -1,0 +1,202 @@
+{
+ "g1_001": {
+  "api_equivalent_cost_usd": 0.0568274,
+  "cache_tokens": 1878,
+  "input_tokens": 2,
+  "latency_s": 22.3,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2346
+ },
+ "g1_002": {
+  "api_equivalent_cost_usd": 0.05348339999999999,
+  "cache_tokens": 1880,
+  "input_tokens": 2,
+  "latency_s": 20.1,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2178
+ },
+ "g1_003": {
+  "api_equivalent_cost_usd": 0.0610514,
+  "cache_tokens": 1881,
+  "input_tokens": 2,
+  "latency_s": 24.2,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2556
+ },
+ "g1_004": {
+  "api_equivalent_cost_usd": 0.0563674,
+  "cache_tokens": 1878,
+  "input_tokens": 2,
+  "latency_s": 22.4,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2323
+ },
+ "g1_005": {
+  "api_equivalent_cost_usd": 0.0484954,
+  "cache_tokens": 1874,
+  "input_tokens": 2,
+  "latency_s": 17.9,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 1931
+ },
+ "g1_006": {
+  "api_equivalent_cost_usd": 0.0803234,
+  "cache_tokens": 1875,
+  "input_tokens": 2,
+  "latency_s": 32.1,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 3522
+ },
+ "g1_007": {
+  "api_equivalent_cost_usd": 0.0619674,
+  "cache_tokens": 1873,
+  "input_tokens": 2,
+  "latency_s": 24.3,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2605
+ },
+ "g1_008": {
+  "api_equivalent_cost_usd": 0.0638474,
+  "cache_tokens": 1888,
+  "input_tokens": 2,
+  "latency_s": 26.5,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2693
+ },
+ "g1_009": {
+  "api_equivalent_cost_usd": 0.0457914,
+  "cache_tokens": 1886,
+  "input_tokens": 2,
+  "latency_s": 16.6,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 1791
+ },
+ "g1_010": {
+  "api_equivalent_cost_usd": 0.06543539999999999,
+  "cache_tokens": 1874,
+  "input_tokens": 2,
+  "latency_s": 25.9,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2778
+ },
+ "g1_011": {
+  "api_equivalent_cost_usd": 0.0546234,
+  "cache_tokens": 1885,
+  "input_tokens": 2,
+  "latency_s": 21.2,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2233
+ },
+ "g1_012": {
+  "api_equivalent_cost_usd": 0.0516154,
+  "cache_tokens": 1884,
+  "input_tokens": 2,
+  "latency_s": 19.6,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2083
+ },
+ "g1_013": {
+  "api_equivalent_cost_usd": 0.05713139999999999,
+  "cache_tokens": 1886,
+  "input_tokens": 2,
+  "latency_s": 20.9,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2358
+ },
+ "g1_014": {
+  "api_equivalent_cost_usd": 0.057107399999999996,
+  "cache_tokens": 1873,
+  "input_tokens": 2,
+  "latency_s": 22.4,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2362
+ },
+ "g1_015": {
+  "api_equivalent_cost_usd": 0.0423994,
+  "cache_tokens": 1877,
+  "input_tokens": 2,
+  "latency_s": 15.1,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 1625
+ },
+ "g1_016": {
+  "api_equivalent_cost_usd": 0.08171199999999999,
+  "cache_tokens": 1883,
+  "input_tokens": 2,
+  "latency_s": 31.2,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 3332
+ },
+ "g1_017": {
+  "api_equivalent_cost_usd": 0.0760474,
+  "cache_tokens": 1883,
+  "input_tokens": 2,
+  "latency_s": 31.9,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 3305
+ },
+ "g1_018": {
+  "api_equivalent_cost_usd": 0.07278739999999999,
+  "cache_tokens": 1883,
+  "input_tokens": 2,
+  "latency_s": 30.1,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 3142
+ },
+ "g1_019": {
+  "api_equivalent_cost_usd": 0.0711914,
+  "cache_tokens": 1881,
+  "input_tokens": 2,
+  "latency_s": 27.3,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 3063
+ },
+ "g1_020": {
+  "api_equivalent_cost_usd": 0.0621274,
+  "cache_tokens": 1883,
+  "input_tokens": 2,
+  "latency_s": 24.5,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "output_tokens": 2609
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_007",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Feeling very low and tired for the last six weeks.",
+ "age_years": 34,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Suicidal ideation, plans, self-harm or hopelessness",
+   "type": "history",
+   "ask_or_examine": "Have you had thoughts that life isn't worth living, or of harming or killing yourself? Have you made any plans, gathered any means, or harmed yourself before? Do you feel hopeless?",
+   "points_to": "Severe depression with suicide risk. This needs same-day risk assessment and urgent psychiatric referral."
+  },
+  {
+   "flag": "Recent childbirth or pregnancy (postpartum within 12 months, or currently pregnant)",
+   "type": "history",
+   "ask_or_examine": "Could you be pregnant? Have you had a baby or a pregnancy loss in the last year? If so, have you had any thoughts of harming the baby?",
+   "points_to": "Perinatal or postpartum depression, postpartum psychosis, postpartum thyroiditis, or Sheehan syndrome after a postpartum haemorrhage. This changes urgency and drug choice."
+  },
+  {
+   "flag": "Psychotic symptoms or a history of mania or hypomania",
+   "type": "history",
+   "ask_or_examine": "Have you heard or seen things others don't, or felt watched or controlled? Have you ever had periods of very high energy, little need for sleep, racing thoughts or reckless behaviour?",
+   "points_to": "Psychotic depression or bipolar disorder. These need urgent psychiatric input, and antidepressants alone can trigger mania."
+  },
+  {
+   "flag": "Unintentional weight loss, fevers, night sweats or lumps",
+   "type": "history",
+   "ask_or_examine": "Have you lost weight without trying, had fevers or drenching night sweats, or noticed any lumps in your neck, armpits or groin?",
+   "points_to": "Malignancy such as lymphoma, tuberculosis, HIV or another chronic infection."
+  },
+  {
+   "flag": "Heavy menstrual bleeding or other blood loss with breathlessness or palpitations",
+   "type": "history",
+   "ask_or_examine": "Are your periods heavy or prolonged, or have you had black stools or other bleeding? Do you get breathless, dizzy or have palpitations on exertion?",
+   "points_to": "Significant iron-deficiency anaemia or occult GI bleeding. If chest pain or breathlessness is present, also consider a cardiac cause or pulmonary embolism."
+  },
+  {
+   "flag": "Abnormal vital signs: tachycardia, bradycardia, hypotension or postural drop, fever, low weight/BMI",
+   "type": "examination",
+   "ask_or_examine": "Measure heart rate, lying and standing blood pressure, temperature, respiratory rate, oxygen saturation, weight and BMI.",
+   "points_to": "Adrenal insufficiency, severe anaemia, thyroid disease, sepsis or infection, an eating disorder, or heart failure."
+  },
+  {
+   "flag": "Features of adrenal insufficiency: skin hyperpigmentation, salt craving, nausea, vomiting, abdominal pain, dizziness",
+   "type": "examination",
+   "ask_or_examine": "Ask about salt craving, vomiting, abdominal pain and light-headedness on standing. Look for hyperpigmentation of palmar creases, the buccal mucosa and scars.",
+   "points_to": "Addison disease, which risks a life-threatening adrenal crisis."
+  },
+  {
+   "flag": "Thyroid features: goitre, cold or heat intolerance, weight change, bradycardia or tremor, slow-relaxing reflexes",
+   "type": "examination",
+   "ask_or_examine": "Ask about cold or heat intolerance, constipation, hair or skin changes, and menstrual change. Examine the neck for goitre or nodules. Check pulse, tremor, eye signs and ankle reflexes.",
+   "points_to": "Hypothyroidism, hyperthyroidism, or thyroiditis (for example autoimmune or postpartum)."
+  },
+  {
+   "flag": "Neurological symptoms: new headache, visual disturbance, numbness, weakness, imbalance, or fatigable weakness",
+   "type": "examination",
+   "ask_or_examine": "Ask about early-morning headache with vomiting, blurred or double vision, eye pain, numbness, tingling, weakness, bladder symptoms, and drooping eyelids or weakness that worsens through the day. Do a focused neurological exam and fundoscopy.",
+   "points_to": "Multiple sclerosis, an intracranial tumour or raised intracranial pressure, a pituitary lesion, or myasthenia gravis."
+  },
+  {
+   "flag": "Polyuria, polydipsia, or symptoms of hypercalcaemia",
+   "type": "history",
+   "ask_or_examine": "Are you passing much more urine or unusually thirsty? Have you had recurrent infections, constipation, bone pain or confusion?",
+   "points_to": "New-onset diabetes mellitus (including risk of DKA) or hypercalcaemia, for example from hyperparathyroidism or malignancy."
+  },
+  {
+   "flag": "Joint pain, rashes, mouth ulcers, Raynaud's or hair loss",
+   "type": "examination",
+   "ask_or_examine": "Ask about joint pain or swelling, a rash on sun exposure, mouth ulcers, hair loss and colour change in the fingers. Examine for malar rash, synovitis, alopecia and lymphadenopathy.",
+   "points_to": "Systemic lupus erythematosus or another connective tissue disease. Lymphadenopathy may also point to lymphoma or infection."
+  },
+  {
+   "flag": "Substance use, causative medications, domestic abuse, or vulnerable dependants",
+   "type": "history",
+   "ask_or_examine": "How much alcohol do you drink, and do you use any drugs? What medicines do you take (for example isotretinoin, steroids, hormonal contraception, beta-blockers)? Do you feel safe at home? Has anyone hurt or threatened you? Who depends on you for care?",
+   "points_to": "Alcohol or substance misuse or withdrawal, a drug-induced mood disorder, domestic violence, or safeguarding risk to children. These change urgency and management."
+  }
+ ]
+}

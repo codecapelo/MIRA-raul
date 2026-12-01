@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_016",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Throbbing headache on one side with nausea, the third one this month.",
+ "age_years": 29,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Thunderclap or sudden-onset headache (peak intensity within a minute), or the worst headache of her life",
+   "type": "history",
+   "ask_or_examine": "Did any of these headaches start suddenly, like being hit on the head, and reach full strength within seconds to a minute? Is any of them the worst headache you have ever had? Did any start during exertion, sex, straining or coughing?",
+   "points_to": "Subarachnoid haemorrhage, reversible cerebral vasoconstriction syndrome, cervical artery dissection, pituitary apoplexy, cerebral venous sinus thrombosis"
+  },
+  {
+   "flag": "Current pregnancy or postpartum period (up to 6 weeks)",
+   "type": "history",
+   "ask_or_examine": "Could you be pregnant? When was your last menstrual period? Have you given birth or had a pregnancy end in the last 6 weeks? Any swelling, visual disturbance or upper abdominal pain?",
+   "points_to": "Pre-eclampsia or eclampsia, cerebral venous sinus thrombosis, PRES, RCVS, pituitary apoplexy; also changes which drugs are safe"
+  },
+  {
+   "flag": "New headache pattern, escalating frequency or severity, or headache that is always on exactly the same side",
+   "type": "history",
+   "ask_or_examine": "When did these headaches start? Is this a new type of headache or a change from your usual headaches? Are they getting more frequent or more severe? Is it always on exactly the same side? How many days a month do you take painkillers or triptans?",
+   "points_to": "Intracranial space-occupying lesion, arteriovenous malformation, idiopathic intracranial hypertension; medication-overuse headache (changes management)"
+  },
+  {
+   "flag": "Atypical aura: motor weakness, aura lasting more than 60 minutes, aura without headache, speech or brainstem symptoms, or new aura while taking combined estrogen contraception",
+   "type": "history",
+   "ask_or_examine": "Before or during the headache, do you get visual changes, numbness, weakness of an arm or leg, difficulty speaking, double vision, vertigo or loss of balance? How long do these last? Do you take the combined pill, patch or ring? Do you smoke?",
+   "points_to": "TIA or ischaemic stroke (migraine with aura plus estrogen and smoking increases stroke risk), hemiplegic migraine; makes combined hormonal contraception contraindicated"
+  },
+  {
+   "flag": "Features of raised intracranial pressure",
+   "type": "history",
+   "ask_or_examine": "Is the headache worse when lying down, on waking, or with coughing, straining or bending? Does it wake you from sleep? Do you vomit with it? Do you get brief blackouts of vision, double vision, or a whooshing pulse sound in your ears? Any recent weight gain, or use of tetracyclines, isotretinoin or vitamin A?",
+   "points_to": "Idiopathic intracranial hypertension, intracranial tumour, cerebral venous sinus thrombosis, hydrocephalus"
+  },
+  {
+   "flag": "Fever, neck stiffness, rash or immunosuppression",
+   "type": "history",
+   "ask_or_examine": "Have you had a fever, chills, neck stiffness, rash, sensitivity to light or recent infection (sinus, ear, dental)? Do you have HIV, take immunosuppressants, or have a history of cancer?",
+   "points_to": "Bacterial or viral meningitis, encephalitis, brain abscess, opportunistic CNS infection, metastases"
+  },
+  {
+   "flag": "Neck pain, recent neck trauma or manipulation, or drooping eyelid",
+   "type": "history",
+   "ask_or_examine": "Is there pain in your neck or behind the eye on the same side? Any recent head or neck injury, chiropractic manipulation, or sudden neck movement? Have you noticed a drooping eyelid or a smaller pupil on one side?",
+   "points_to": "Carotid or vertebral artery dissection, which can cause stroke"
+  },
+  {
+   "flag": "Confusion, seizure, altered consciousness or change in personality",
+   "type": "history",
+   "ask_or_examine": "During or after the headaches, have you or anyone else noticed confusion, drowsiness, fainting, seizures, memory problems or behaviour change?",
+   "points_to": "Subarachnoid haemorrhage, cerebral venous sinus thrombosis, encephalitis, PRES, intracranial mass"
+  },
+  {
+   "flag": "Red painful eye, halos around lights, or blurred vision with the headache",
+   "type": "history",
+   "ask_or_examine": "With the headache, does the eye go red or painful? Do you see halos around lights or get blurred vision? Does it come on in dim light? On examination, look for a red eye, cloudy cornea, or a fixed mid-dilated pupil.",
+   "points_to": "Acute angle-closure glaucoma, which can mimic unilateral migraine with nausea"
+  },
+  {
+   "flag": "Abnormal vital signs: raised blood pressure or fever",
+   "type": "examination",
+   "ask_or_examine": "Measure blood pressure, temperature, heart rate and respiratory rate. Check urine for protein if she is pregnant.",
+   "points_to": "Hypertensive emergency, pre-eclampsia, PRES, CNS infection, sepsis"
+  },
+  {
+   "flag": "Papilloedema or visual field defect",
+   "type": "examination",
+   "ask_or_examine": "Do fundoscopy to look for papilloedema, loss of spontaneous venous pulsations or retinal haemorrhages. Test visual acuity and visual fields by confrontation, and look for a sixth nerve palsy.",
+   "points_to": "Idiopathic intracranial hypertension, cerebral venous sinus thrombosis, intracranial mass, pituitary lesion"
+  },
+  {
+   "flag": "Focal neurological signs or meningism",
+   "type": "examination",
+   "ask_or_examine": "Do a full neurological examination: level of consciousness (GCS), pupils (third nerve palsy with a dilated pupil, Horner syndrome), cranial nerves, pronator drift, limb power, reflexes, plantar responses, sensation, coordination and gait. Test for neck stiffness, Kernig and Brudzinski signs, and look for a petechial rash.",
+   "points_to": "Posterior communicating artery aneurysm, stroke or dissection, intracranial mass, meningitis or SAH"
+  }
+ ]
+}

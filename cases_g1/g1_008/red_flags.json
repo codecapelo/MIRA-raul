@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_008",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Wheezing and chest tightness; I use my blue inhaler a lot.",
+ "age_years": 24,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Signs of acute severe asthma: cannot complete sentences, respiratory rate ≥25/min, heart rate ≥110/min, use of accessory muscles",
+   "type": "examination",
+   "ask_or_examine": "Watch whether she can speak in full sentences in one breath. Count her respiratory rate and pulse. Look for accessory muscle use, intercostal or suprasternal recession, tripod posture and pulsus paradoxus.",
+   "points_to": "Acute severe asthma exacerbation that needs urgent treatment in hospital"
+  },
+  {
+   "flag": "Life-threatening features: SpO2 <92%, cyanosis, silent chest, poor respiratory effort, exhaustion, confusion or drowsiness, hypotension, bradycardia or arrhythmia",
+   "type": "examination",
+   "ask_or_examine": "Check pulse oximetry and blood pressure. Look for central cyanosis. Auscultate for a quiet or silent chest and poor air entry. Assess her level of consciousness and signs of fatigue. Check whether the pulse is regular.",
+   "points_to": "Life-threatening or near-fatal asthma with impending respiratory failure; needs emergency care and senior or ICU involvement"
+  },
+  {
+   "flag": "Low peak expiratory flow (<50% of best or predicted means severe; <33% means life-threatening)",
+   "type": "examination",
+   "ask_or_examine": "Measure bedside peak flow (best of 3) and compare it with her personal best or predicted value. Repeat it after a bronchodilator.",
+   "points_to": "Severity of the exacerbation; deciding whether she needs admission"
+  },
+  {
+   "flag": "Previous near-fatal asthma: ICU admission, intubation, or repeated hospital admissions or ED visits",
+   "type": "history",
+   "ask_or_examine": "Have you ever been admitted to intensive care or had a breathing tube for asthma? How many times have you gone to the ED or been admitted for asthma in the past year?",
+   "points_to": "High risk of fatal asthma, which lowers the threshold for admission"
+  },
+  {
+   "flag": "Heavy reliever (SABA) use or rapidly increasing use, waking at night, and poor control despite treatment",
+   "type": "history",
+   "ask_or_examine": "How many puffs a day are you using now, and how many blue inhalers have you used in the past year? Is the inhaler helping less, or wearing off sooner? Are you waking at night with symptoms?",
+   "points_to": "Uncontrolled asthma that is getting worse, with higher risk of death (≥3 SABA canisters a year)"
+  },
+  {
+   "flag": "Little or no inhaled corticosteroid use, or recent or repeated courses of oral steroids",
+   "type": "history",
+   "ask_or_examine": "Do you have a preventer (steroid) inhaler, and do you take it every day? Have you needed prednisolone tablets recently, or how many courses in the past year?",
+   "points_to": "Undertreated asthma at high risk of severe exacerbation"
+  },
+  {
+   "flag": "Sudden onset with hives, swelling of the lips or tongue, throat tightness, vomiting or faintness after a trigger",
+   "type": "history",
+   "ask_or_examine": "Did this start suddenly after a food, a medicine (for example an NSAID or antibiotic), or an insect sting? Do you have a rash, swelling of the lips or tongue, a hoarse voice, or feel faint?",
+   "points_to": "Anaphylaxis presenting as bronchospasm; needs IM adrenaline"
+  },
+  {
+   "flag": "Sudden one-sided sharp chest pain with reduced breath sounds or hyper-resonance on one side",
+   "type": "history",
+   "ask_or_examine": "Did you have sudden sharp chest pain on one side that is worse when you breathe in? On examination, check tracheal position, symmetry of chest expansion, and breath sounds and percussion on both sides.",
+   "points_to": "Pneumothorax or tension pneumothorax complicating asthma"
+  },
+  {
+   "flag": "Pleuritic pain, coughing up blood, or calf swelling, especially if on the combined pill, after recent travel or immobility, or postpartum",
+   "type": "history",
+   "ask_or_examine": "Are you on the combined contraceptive pill? Have you recently had a long journey, surgery or a baby? Any coughing up blood, or pain or swelling in one leg? Examine the calves for DVT.",
+   "points_to": "Pulmonary embolism mimicking an asthma attack"
+  },
+  {
+   "flag": "Pregnancy or possible pregnancy",
+   "type": "history",
+   "ask_or_examine": "When was your last menstrual period? Could you be pregnant?",
+   "points_to": "Asthma in pregnancy: fetal hypoxia risk, lower threshold for admission, and effects on drug and oxygen management"
+  },
+  {
+   "flag": "Fever, purulent sputum, focal crackles or bronchial breathing",
+   "type": "examination",
+   "ask_or_examine": "Ask about fever, rigors and coloured sputum. Check temperature and listen for focal crackles or bronchial breathing.",
+   "points_to": "Pneumonia or lower respiratory tract infection triggering or mimicking the exacerbation; possible sepsis"
+  },
+  {
+   "flag": "Inspiratory stridor, noisy breathing mainly over the neck, or a possible inhaled foreign body; new beta-blocker use",
+   "type": "examination",
+   "ask_or_examine": "Listen over the neck and chest to tell inspiratory stridor from expiratory wheeze. Ask about choking episodes and any new medicines, including beta-blockers (also in eye drops).",
+   "points_to": "Upper airway obstruction (foreign body, laryngeal oedema, vocal cord dysfunction) or drug-induced bronchospasm"
+  }
+ ]
+}

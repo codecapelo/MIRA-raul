@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_020",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Getting up three times a night to urinate, and a weak stream.",
+ "age_years": 67,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Visible haematuria",
+   "type": "history",
+   "ask_or_examine": "Have you seen blood in your urine, or passed clots? Is it painless? Do you smoke, or have you smoked in the past?",
+   "points_to": "Bladder or urothelial cancer, prostate cancer, or a renal tumour (especially painless haematuria in a smoker)"
+  },
+  {
+   "flag": "Chronic urinary retention with overflow (new bedwetting, constant dribbling, feeling the bladder never empties)",
+   "type": "history",
+   "ask_or_examine": "Have you started wetting the bed at night, dribbling all the time, or feeling that your bladder never empties? Have you ever been completely unable to pass urine?",
+   "points_to": "High-pressure chronic retention leading to obstructive uropathy and kidney failure (hydronephrosis), or a risk of acute urinary retention"
+  },
+  {
+   "flag": "Palpable or percussible bladder after voiding",
+   "type": "examination",
+   "ask_or_examine": "Palpate and percuss the suprapubic area after the patient has voided to check for a distended, dull, non-tender bladder",
+   "points_to": "Chronic urinary retention and obstructive uropathy that needs catheterisation and urgent urology referral"
+  },
+  {
+   "flag": "Hard, nodular, asymmetric or fixed prostate on digital rectal examination",
+   "type": "examination",
+   "ask_or_examine": "Digital rectal examination: check the prostate's size, consistency, symmetry, nodules, whether the median sulcus is obliterated, and fixation",
+   "points_to": "Prostate cancer (locally advanced if the prostate is fixed or the sulcus is lost)"
+  },
+  {
+   "flag": "New neurological symptoms: leg weakness, numbness, saddle anaesthesia, faecal incontinence or new back pain",
+   "type": "history",
+   "ask_or_examine": "Have you had new back pain, weakness or numbness in your legs, numbness around your bottom or genitals, or loss of bowel control or erections?",
+   "points_to": "Metastatic spinal cord compression or cauda equina syndrome causing neurogenic bladder; this is a neurosurgical or oncological emergency"
+  },
+  {
+   "flag": "Reduced perianal sensation, lax anal tone, or lower-limb neurological deficit",
+   "type": "examination",
+   "ask_or_examine": "Check perianal and saddle sensation and anal sphincter tone during the DRE. Examine lower-limb power, reflexes and sensation, and percuss the spine for tenderness",
+   "points_to": "Spinal cord or cauda equina compression (including from metastases) or another cause of neurogenic bladder"
+  },
+  {
+   "flag": "Bone pain, unintentional weight loss, night sweats or fatigue",
+   "type": "history",
+   "ask_or_examine": "Have you had pain in your bones, back, hips or ribs, unexplained weight loss, loss of appetite or night sweats?",
+   "points_to": "Metastatic prostate cancer or another malignancy"
+  },
+  {
+   "flag": "Fever, rigors, dysuria, or perineal or rectal pain",
+   "type": "history",
+   "ask_or_examine": "Have you had fever, shivering, burning when passing urine, or pain between your legs or in your back passage? Measure temperature, heart rate and blood pressure, and on DRE check for an exquisitely tender, boggy prostate",
+   "points_to": "Acute bacterial prostatitis, prostatic abscess, pyelonephritis or urosepsis (do not massage the prostate)"
+  },
+  {
+   "flag": "Excessive thirst, large urine volumes by day and night, weight loss or confusion",
+   "type": "history",
+   "ask_or_examine": "Are you very thirsty and passing large amounts of urine both day and night, rather than small amounts often? Have you had confusion, constipation or abdominal pain?",
+   "points_to": "Polyuria from uncontrolled or undiagnosed diabetes mellitus, hypercalcaemia (e.g. from malignancy or myeloma) or diabetes insipidus, rather than obstruction"
+  },
+  {
+   "flag": "Breathlessness, orthopnoea or ankle swelling (nocturnal polyuria)",
+   "type": "history",
+   "ask_or_examine": "Do you get breathless lying flat or on exertion, or have swollen ankles? Examine for pitting oedema, raised JVP, basal crackles and irregular pulse, and check blood pressure",
+   "points_to": "Heart failure or fluid redistribution causing nocturnal polyuria; severe hypertension"
+  },
+  {
+   "flag": "Symptoms of kidney failure",
+   "type": "history",
+   "ask_or_examine": "Have you had nausea, loss of appetite, itching, unusual tiredness, confusion or swelling? Check blood pressure and look for pallor and fluid overload",
+   "points_to": "Obstructive uropathy with acute or chronic kidney injury (uraemia)"
+  },
+  {
+   "flag": "Drugs that cause retention or polyuria, and a risk history for urethral stricture",
+   "type": "history",
+   "ask_or_examine": "Have you recently started cold or decongestant medicines, antihistamines, anticholinergics, antidepressants, opioids or diuretics? Have you had pelvic radiotherapy, catheterisation or urethral surgery, a sexually transmitted infection or pelvic trauma? Do you have a family history of prostate cancer?",
+   "points_to": "Risk of drug-precipitated acute urinary retention, urethral stricture, or higher risk of prostate cancer"
+  }
+ ]
+}

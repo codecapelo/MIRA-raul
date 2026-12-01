@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_013",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Vaginal itching and a thick white discharge for four days.",
+ "age_years": 27,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Fever, lower abdominal or pelvic pain, or deep dyspareunia",
+   "type": "history",
+   "ask_or_examine": "Have you had any fever or chills, pain low in your belly or pelvis, or pain deep inside during sex?",
+   "points_to": "Pelvic inflammatory disease or tubo-ovarian abscess (upper genital tract infection rather than simple vulvovaginal candidiasis)"
+  },
+  {
+   "flag": "Possible pregnancy (missed or late period, unprotected sex)",
+   "type": "history",
+   "ask_or_examine": "When was your last menstrual period? Could you be pregnant? What contraception do you use?",
+   "points_to": "Pregnancy, which changes treatment (avoid oral fluconazole, use topical azoles). Also screen for ectopic pregnancy if there is pain or bleeding."
+  },
+  {
+   "flag": "Cervical motion tenderness, adnexal or uterine tenderness, or adnexal mass on bimanual exam",
+   "type": "examination",
+   "ask_or_examine": "Do a bimanual pelvic examination. Check for cervical motion tenderness, uterine tenderness, and adnexal tenderness or fullness.",
+   "points_to": "Pelvic inflammatory disease, tubo-ovarian abscess, or ectopic pregnancy"
+  },
+  {
+   "flag": "Abnormal vital signs (fever ≥38°C, tachycardia, hypotension) or diffuse rash",
+   "type": "examination",
+   "ask_or_examine": "Measure temperature, heart rate, blood pressure and respiratory rate. Look at the skin for a diffuse erythematous (sunburn-like) rash.",
+   "points_to": "Sepsis or toxic shock syndrome, including from a retained tampon or other foreign body"
+  },
+  {
+   "flag": "Retained tampon, menstrual cup, condom or other foreign body",
+   "type": "history",
+   "ask_or_examine": "Could anything have been left in the vagina, such as a tampon, menstrual cup, sponge or part of a condom? Have you noticed a foul smell?",
+   "points_to": "Retained foreign body with secondary infection or toxic shock syndrome"
+  },
+  {
+   "flag": "Sexual risk factors: new or multiple partners, unprotected sex, symptomatic partner",
+   "type": "history",
+   "ask_or_examine": "Have you had a new sexual partner or more than one partner recently? Do you use condoms? Does your partner have any discharge, sores or pain when urinating?",
+   "points_to": "Sexually transmitted infection (gonorrhea, chlamydia, trichomoniasis, HIV, syphilis) that a candidiasis-like presentation can mimic or coexist with"
+  },
+  {
+   "flag": "Discharge that is purulent, green-yellow, grey or foul-smelling, or a friable cervix with mucopurulent discharge on speculum",
+   "type": "examination",
+   "ask_or_examine": "Do a speculum examination. Look at the character and smell of the discharge, check for cervical friability or contact bleeding, check for mucopurulent discharge from the os, and look for a strawberry cervix.",
+   "points_to": "Cervicitis from gonorrhea or chlamydia, trichomoniasis, or bacterial vaginosis rather than candidiasis"
+  },
+  {
+   "flag": "Genital ulcers, vesicles, painful sores or inguinal lymphadenopathy",
+   "type": "examination",
+   "ask_or_examine": "Inspect the vulva, perineum and perianal area for ulcers, vesicles or erosions, and palpate the inguinal lymph nodes.",
+   "points_to": "Genital herpes, primary syphilis, or other ulcerative STI"
+  },
+  {
+   "flag": "Postcoital or intermenstrual bleeding",
+   "type": "history",
+   "ask_or_examine": "Have you had any bleeding after sex or between periods?",
+   "points_to": "Cervicitis (chlamydia or gonorrhea), cervical dysplasia or cancer, or pregnancy complication"
+  },
+  {
+   "flag": "Recurrent episodes (4 or more a year), or excessive thirst, frequent urination or weight loss",
+   "type": "history",
+   "ask_or_examine": "How many episodes like this have you had in the past year? Have you been more thirsty, urinating more, or losing weight without trying?",
+   "points_to": "Undiagnosed or poorly controlled diabetes mellitus, or non-albicans or resistant Candida needing a different treatment"
+  },
+  {
+   "flag": "Immunosuppression or high-risk medication",
+   "type": "history",
+   "ask_or_examine": "Do you have HIV or any condition that weakens your immune system? Are you on steroids, chemotherapy or biologics? Have you recently taken antibiotics?",
+   "points_to": "HIV or other immunocompromise causing severe or recurrent candidiasis or opportunistic infection"
+  },
+  {
+   "flag": "Vulvar swelling or fluctuant mass, spreading erythema, severe fissuring, or persistent white or thickened skin changes",
+   "type": "examination",
+   "ask_or_examine": "Inspect and palpate the vulva and Bartholin gland areas. Look for a fluctuant tender mass, cellulitis, deep fissures, white atrophic plaques or thickened lesions.",
+   "points_to": "Bartholin abscess, vulvar cellulitis or necrotizing soft-tissue infection, lichen sclerosus, or vulvar intraepithelial neoplasia or cancer"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_018",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Sneezing, runny nose and itchy eyes every spring.",
+ "age_years": 22,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Lower airway symptoms: wheeze, chest tightness, shortness of breath, night-time or exercise cough, especially in pollen season or during thunderstorms",
+   "type": "history",
+   "ask_or_examine": "Do you get wheezing, chest tightness, breathlessness or a cough at night or with exercise during the season? Have you ever needed an inhaler, an emergency visit or a hospital admission, or had symptoms during a thunderstorm?",
+   "points_to": "Coexisting asthma that is undiagnosed or uncontrolled, with risk of a severe or life-threatening exacerbation (including thunderstorm asthma)"
+  },
+  {
+   "flag": "Wheeze, raised respiratory rate, low oxygen saturation or reduced peak flow on examination",
+   "type": "examination",
+   "ask_or_examine": "Measure respiratory rate, SpO2 and heart rate. Listen to the chest for wheeze or a prolonged expiratory phase. Measure peak expiratory flow at the bedside and compare it with the predicted value.",
+   "points_to": "Acute or uncontrolled asthma needing urgent treatment, not just rhinitis treatment"
+  },
+  {
+   "flag": "Swelling of the lips, tongue or throat, throat tightness, hives or fainting, including after eating raw fruit, vegetables or nuts",
+   "type": "history",
+   "ask_or_examine": "Have you ever had swelling of the lips, tongue or throat, difficulty swallowing or breathing, widespread hives or collapse, including after eating raw fruits, vegetables or nuts?",
+   "points_to": "Anaphylaxis or angioedema risk, or progression of pollen-food allergy syndrome to systemic reactions; needs an adrenaline auto-injector and allergy referral"
+  },
+  {
+   "flag": "One-sided symptoms: nasal blockage, discharge, blood-stained discharge or repeated nosebleeds on one side",
+   "type": "history",
+   "ask_or_examine": "Are the blockage, discharge or bleeding on one side only? Do you get nosebleeds or blood-stained mucus? Is the problem constant rather than seasonal?",
+   "points_to": "Sinonasal tumour, juvenile nasopharyngeal angiofibroma (young males), inverted papilloma or a nasal foreign body"
+  },
+  {
+   "flag": "Clear, watery discharge from one side, worse when leaning forward, especially after head injury or surgery",
+   "type": "history",
+   "ask_or_examine": "Is the watery discharge from one side only and salty-tasting? Does it get worse when you bend forward? Have you had a head injury or nasal or sinus surgery?",
+   "points_to": "Cerebrospinal fluid (CSF) rhinorrhoea, with risk of meningitis"
+  },
+  {
+   "flag": "Eye pain, light sensitivity, blurred or reduced vision, or a red eye on one side, as opposed to itch",
+   "type": "history",
+   "ask_or_examine": "Is the eye painful rather than itchy? Is it sensitive to light? Is your vision blurred or reduced? Is only one eye affected? Do you wear contact lenses?",
+   "points_to": "Keratitis or corneal ulcer, anterior uveitis, or vernal or atopic keratoconjunctivitis with a shield ulcer, all of which can threaten sight"
+  },
+  {
+   "flag": "Reduced visual acuity, ciliary flush, corneal staining, irregular pupil, or giant papillae under the upper lid",
+   "type": "examination",
+   "ask_or_examine": "Check visual acuity. Look for redness around the edge of the cornea (ciliary flush) and check pupil shape and reaction. Stain the cornea with fluorescein and look for defects. Turn out the upper eyelid to look for cobblestone or giant papillae.",
+   "points_to": "Sight-threatening keratitis, uveitis, or vernal keratoconjunctivitis needing urgent ophthalmology review"
+  },
+  {
+   "flag": "Fever, one-sided facial pain, purulent discharge, swelling around the eye, double vision, severe headache or neck stiffness",
+   "type": "history",
+   "ask_or_examine": "Have you had a fever, severe one-sided facial or dental pain, thick green or yellow discharge, swelling around the eye, double vision, a severe headache or a stiff neck?",
+   "points_to": "Acute bacterial rhinosinusitis with orbital or intracranial complications (orbital cellulitis, abscess, meningitis)"
+  },
+  {
+   "flag": "Periorbital swelling or redness, proptosis, painful or restricted eye movements, or neurological signs",
+   "type": "examination",
+   "ask_or_examine": "Measure temperature. Examine for periorbital oedema and redness, proptosis and painful or restricted eye movements. Check for neck stiffness and do a focused cranial nerve examination.",
+   "points_to": "Orbital cellulitis or intracranial spread of sinus infection"
+  },
+  {
+   "flag": "Abnormal nasal findings: one-sided mass or polyp, septal perforation, crusting, bleeding mucosa or saddle-nose deformity",
+   "type": "examination",
+   "ask_or_examine": "Do anterior rhinoscopy or otoscopic inspection of the nose. Look for a one-sided polyp or mass, septal perforation, crusting, friable bleeding mucosa, saddle-nose deformity, and pale, swollen turbinates.",
+   "points_to": "Sinonasal tumour or inverted papilloma, granulomatosis with polyangiitis, or cocaine-induced midline destruction"
+  },
+  {
+   "flag": "Systemic or atypical features: loss of smell, nasal crusting, hearing loss or blocked ear on one side, night sweats, weight loss, joint pain, coughing blood, or swelling in the neck",
+   "type": "history",
+   "ask_or_examine": "Have you lost your sense of smell? Have you had nasal crusting, hearing loss or a blocked ear on one side, night sweats, weight loss, joint pains, coughing up blood, or a lump in your neck?",
+   "points_to": "Granulomatosis with polyangiitis, nasopharyngeal carcinoma, or chronic rhinosinusitis with polyps or aspirin-exacerbated respiratory disease"
+  },
+  {
+   "flag": "Overuse of decongestant sprays, intranasal cocaine use, or reactions to NSAIDs or aspirin",
+   "type": "history",
+   "ask_or_examine": "Do you use decongestant nasal sprays, and for how many days in a row? Do you use cocaine or other drugs through the nose? Do aspirin or ibuprofen make your breathing or nose worse? What other medications do you take?",
+   "points_to": "Rhinitis medicamentosa, cocaine-induced septal perforation or vasculitis-like damage, or aspirin-exacerbated respiratory disease with risk of severe bronchospasm"
+  }
+ ]
+}

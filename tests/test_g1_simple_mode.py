@@ -19,6 +19,7 @@ class SimpleModeTest(unittest.TestCase):
     def test_new_rules_cover_red_flags_and_unknown_answers(self):
         self.assertIn('red flags of that condition',run_g1.SIMPLE_NEW)
         self.assertIn('not excluded',run_g1.SIMPLE_NEW)
+        self.assertIn('by history and physical examination, not by tests',run_g1.SIMPLE_NEW)
         self.assertIn('Unknown is not absent',run_g1.SIMPLE_NEW)
         self.assertIn('the answer is unknown, not negative',run_g1.SIMPLE_NEW)
     @unittest.skipUnless(UPSTREAM.exists(),'upstream submodule not checked out here')

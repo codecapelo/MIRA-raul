@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_011",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Itchy red welts all over my body since the day before yesterday.",
+ "age_years": 34,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Airway or breathing involvement (throat tightness, hoarseness, stridor, wheeze, shortness of breath)",
+   "type": "history",
+   "ask_or_examine": "Do you have any throat tightness, trouble swallowing, change in your voice, wheezing or shortness of breath? Auscultate for stridor and wheeze and check respiratory rate and SpO2.",
+   "points_to": "Anaphylaxis or laryngeal angioedema threatening the airway"
+  },
+  {
+   "flag": "Hypotension, tachycardia, presyncope or collapse",
+   "type": "examination",
+   "ask_or_examine": "Measure blood pressure, heart rate and capillary refill. Ask: have you felt faint, light-headed, or passed out since the welts started?",
+   "points_to": "Anaphylactic shock or distributive shock"
+  },
+  {
+   "flag": "Swelling of lips, tongue, eyelids, face or genitals",
+   "type": "examination",
+   "ask_or_examine": "Inspect lips, tongue, uvula, oropharynx, periorbital area and face for angioedema. Ask: has any part of your face, lips or tongue swollen?",
+   "points_to": "Angioedema, which can progress to airway compromise. Consider ACE inhibitor-related or hereditary/acquired bradykinin-mediated angioedema"
+  },
+  {
+   "flag": "Systemic allergic symptoms: vomiting, crampy abdominal pain, diarrhoea, sense of impending doom",
+   "type": "history",
+   "ask_or_examine": "Since the rash began, have you had abdominal cramps, vomiting, diarrhoea, or a feeling that something terrible is about to happen?",
+   "points_to": "Multisystem anaphylaxis, not isolated urticaria"
+  },
+  {
+   "flag": "Clear trigger exposure just before onset: new drug (especially antibiotics, NSAIDs, contrast), food, insect sting or latex",
+   "type": "history",
+   "ask_or_examine": "Did you start any new medicine (antibiotic, painkiller like ibuprofen/aspirin, contrast, supplement) or eat a new food, or were you stung, in the hours to days before the welts appeared? Are you taking an ACE inhibitor?",
+   "points_to": "Drug or IgE-mediated allergy with risk of anaphylaxis on re-exposure, or an early severe cutaneous drug reaction"
+  },
+  {
+   "flag": "Mucosal involvement, blistering, skin pain, target or dusky lesions, or skin peeling",
+   "type": "examination",
+   "ask_or_examine": "Examine the mouth, eyes and genitals for erosions or conjunctivitis. Look for blisters, dusky or target lesions, and a positive Nikolsky sign. Ask if the skin burns or hurts rather than itches.",
+   "points_to": "Stevens-Johnson syndrome/TEN, erythema multiforme, or a severe drug eruption mimicking urticaria"
+  },
+  {
+   "flag": "Fever, malaise, joint pain or swelling, lymphadenopathy",
+   "type": "history",
+   "ask_or_examine": "Have you had fever, chills, joint pains or swelling, or swollen glands? Check temperature, examine the joints and palpate the lymph nodes.",
+   "points_to": "Serum sickness or serum-sickness-like reaction, DRESS, systemic infection, urticarial vasculitis/SLE, or adult-onset Still's disease"
+  },
+  {
+   "flag": "Individual welts lasting longer than 24 hours, burning or painful, leaving bruising or brown staining",
+   "type": "history",
+   "ask_or_examine": "Does each welt disappear within a day, or does the same spot last longer than 24 hours? Do they burn or hurt, and do they leave bruise-like marks when they fade? Inspect older lesions for residual purpura or hyperpigmentation.",
+   "points_to": "Urticarial vasculitis, which may be linked to SLE or hypocomplementaemia"
+  },
+  {
+   "flag": "Non-blanching purpuric or petechial lesions",
+   "type": "examination",
+   "ask_or_examine": "Press on the lesions (diascopy/glass test) to see whether they blanch. Look for petechiae or palpable purpura, especially on the legs.",
+   "points_to": "Vasculitis, meningococcaemia or another serious infection, or a bleeding disorder rather than urticaria"
+  },
+  {
+   "flag": "Possible pregnancy or postpartum state",
+   "type": "history",
+   "ask_or_examine": "When was your last menstrual period? Could you be pregnant, or have you given birth recently?",
+   "points_to": "Pregnancy-specific dermatoses (pemphigoid gestationis, polymorphic eruption of pregnancy); changes safe drug choices; anaphylaxis risk to the fetus"
+  },
+  {
+   "flag": "Previous anaphylaxis, prior episodes of angioedema without welts, or a family history of angioedema",
+   "type": "history",
+   "ask_or_examine": "Have you ever had a severe allergic reaction, needed adrenaline, or had episodes of swelling without hives? Does anyone in your family get recurrent swelling attacks?",
+   "points_to": "High risk of anaphylaxis; hereditary angioedema (does not respond to antihistamines)"
+  },
+  {
+   "flag": "Rapidly spreading eruption with facial oedema and systemic illness, or features of recent infection or travel",
+   "type": "history",
+   "ask_or_examine": "Is the rash spreading quickly? Have you had a recent sore throat, urinary or other infection, or travelled recently? Inspect for facial swelling and widespread erythema, and check for hepatomegaly.",
+   "points_to": "DRESS/severe drug hypersensitivity, or an underlying infection (e.g., streptococcal infection, hepatitis, parasitic infection) driving the urticaria"
+  }
+ ]
+}

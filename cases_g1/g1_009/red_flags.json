@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_009",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Cough and breathlessness climbing stairs, getting worse over the last years.",
+ "age_years": 67,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Haemoptysis",
+   "type": "history",
+   "ask_or_examine": "Have you coughed up any blood or blood-streaked sputum?",
+   "points_to": "Lung cancer (bronchial carcinoma), tuberculosis, bronchiectasis, pulmonary embolism"
+  },
+  {
+   "flag": "Unintentional weight loss, anorexia, night sweats",
+   "type": "history",
+   "ask_or_examine": "Have you lost weight without trying, lost your appetite, or had drenching night sweats or fevers in recent months?",
+   "points_to": "Lung cancer, tuberculosis, lymphoma, other malignancy"
+  },
+  {
+   "flag": "Chest pain, exertional chest tightness, palpitations or syncope",
+   "type": "history",
+   "ask_or_examine": "Do you get chest pain or tightness, palpitations, or have you fainted or nearly fainted when climbing stairs or exerting yourself?",
+   "points_to": "Ischaemic heart disease (angina equivalent), aortic stenosis, arrhythmia, pulmonary hypertension"
+  },
+  {
+   "flag": "Orthopnoea, paroxysmal nocturnal dyspnoea, ankle swelling",
+   "type": "history",
+   "ask_or_examine": "Do you need extra pillows to breathe at night, wake up gasping for breath, or have swollen ankles?",
+   "points_to": "Heart failure (left or right ventricular dysfunction, cor pulmonale)"
+  },
+  {
+   "flag": "Heavy smoking history and occupational/environmental exposure",
+   "type": "history",
+   "ask_or_examine": "Have you ever smoked (how many pack-years)? Have you worked with asbestos, silica, coal dust, or other dusts, fumes or birds?",
+   "points_to": "COPD, lung cancer, mesothelioma, pneumoconiosis/asbestosis, hypersensitivity pneumonitis, interstitial lung disease"
+  },
+  {
+   "flag": "Change in voice/hoarseness, dysphagia or change in long-standing cough character",
+   "type": "history",
+   "ask_or_examine": "Has your voice become hoarse, do you have trouble swallowing, or has your usual cough changed in character recently?",
+   "points_to": "Lung cancer with recurrent laryngeal nerve involvement, mediastinal mass, oesophageal cancer, aspiration"
+  },
+  {
+   "flag": "Rapid acceleration of breathlessness or breathlessness at rest",
+   "type": "history",
+   "ask_or_examine": "Has the breathlessness got much worse over weeks rather than years, or are you now breathless at rest or on minimal activity?",
+   "points_to": "Pulmonary embolism, decompensated heart failure, pleural effusion, progressive interstitial lung disease, malignancy, need for urgent assessment"
+  },
+  {
+   "flag": "Abnormal vital signs: hypoxaemia, tachypnoea, tachycardia, irregular pulse, fever",
+   "type": "examination",
+   "ask_or_examine": "Measure pulse oximetry (SpO2 at rest and after exertion), respiratory rate, heart rate and rhythm, blood pressure, temperature",
+   "points_to": "Respiratory failure, atrial fibrillation, heart failure, infection/pneumonia, PE; need for urgent management or oxygen"
+  },
+  {
+   "flag": "Finger clubbing",
+   "type": "examination",
+   "ask_or_examine": "Inspect fingers for clubbing (loss of nail-bed angle, Schamroth sign)",
+   "points_to": "Lung cancer, idiopathic pulmonary fibrosis/interstitial lung disease, bronchiectasis, empyema, asbestosis (clubbing is not a feature of uncomplicated COPD)"
+  },
+  {
+   "flag": "Fine bibasal inspiratory crackles, focal signs (dullness, reduced breath sounds, monophonic wheeze, stridor)",
+   "type": "examination",
+   "ask_or_examine": "Auscultate and percuss the chest for fine 'velcro' crackles, unilateral dullness or reduced air entry, fixed localized wheeze or stridor",
+   "points_to": "Pulmonary fibrosis, pleural effusion (malignant/mesothelioma), lobar collapse or endobronchial tumour, airway obstruction"
+  },
+  {
+   "flag": "Signs of heart failure or cor pulmonale",
+   "type": "examination",
+   "ask_or_examine": "Examine for raised JVP, peripheral pitting oedema, hepatomegaly, displaced apex, third heart sound, loud P2, and cardiac murmurs (especially ejection systolic murmur radiating to carotids)",
+   "points_to": "Congestive heart failure, cor pulmonale/pulmonary hypertension, aortic stenosis or other valvular disease"
+  },
+  {
+   "flag": "Lymphadenopathy, cachexia, cyanosis or Horner's syndrome",
+   "type": "examination",
+   "ask_or_examine": "Palpate supraclavicular and cervical lymph nodes, assess for cachexia and central cyanosis, examine for ptosis/miosis (Horner's) and superior vena cava obstruction (facial swelling, distended chest wall veins)",
+   "points_to": "Metastatic lung cancer (Pancoast tumour, SVC obstruction), lymphoma, chronic hypoxaemic respiratory failure"
+  }
+ ]
+}

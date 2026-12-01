@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_010",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Very painful, swollen big toe since last night.",
+ "age_years": 52,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Fever, rigors, sweats or feeling systemically unwell",
+   "type": "history",
+   "ask_or_examine": "Have you had a fever, shaking chills, night sweats, or felt generally unwell, confused or faint since the toe started hurting?",
+   "points_to": "Septic arthritis of the first MTP joint, bacteremia or sepsis"
+  },
+  {
+   "flag": "Abnormal vital signs (fever ≥38°C, tachycardia, hypotension, tachypnoea)",
+   "type": "examination",
+   "ask_or_examine": "Measure temperature, heart rate, blood pressure, respiratory rate and oxygen saturation, and assess mental status",
+   "points_to": "Sepsis from septic arthritis, cellulitis or necrotizing soft-tissue infection"
+  },
+  {
+   "flag": "Skin break, ulcer, puncture wound, ingrown nail or recent procedure or injection near the toe",
+   "type": "history",
+   "ask_or_examine": "Have you had any cut, blister, ulcer, puncture (e.g. stepped on something), animal bite, ingrown toenail, pedicure, nail surgery or joint injection on this foot recently?",
+   "points_to": "Septic arthritis, cellulitis, paronychia, or osteomyelitis from direct inoculation"
+  },
+  {
+   "flag": "Diabetes or peripheral neuropathy",
+   "type": "history",
+   "ask_or_examine": "Do you have diabetes or numbness or reduced feeling in your feet? How well controlled is your blood sugar?",
+   "points_to": "Diabetic foot infection, osteomyelitis, or acute Charcot neuroarthropathy mimicking gout"
+  },
+  {
+   "flag": "Immunosuppression or high infection risk",
+   "type": "history",
+   "ask_or_examine": "Do you take steroids, biologics, chemotherapy or other immune-suppressing drugs? Do you have HIV, cancer, liver cirrhosis, heavy alcohol use, or inject drugs?",
+   "points_to": "Septic arthritis or severe soft-tissue infection, which may present with few symptoms"
+  },
+  {
+   "flag": "Spreading redness beyond the joint, lymphangitis, fluctuance, bullae, crepitus, skin necrosis or pain out of proportion",
+   "type": "examination",
+   "ask_or_examine": "Inspect and palpate the whole foot and leg: mark how far the redness extends, look for red streaks up the leg, swollen tender groin nodes, pus or abscess, blisters, dusky or black skin, and gas crepitus; check for an ulcer between and under the toes",
+   "points_to": "Cellulitis, abscess, necrotizing fasciitis or diabetic foot infection rather than isolated crystal arthritis"
+  },
+  {
+   "flag": "Cold, pale, dusky or mottled toe with weak or absent foot pulses",
+   "type": "examination",
+   "ask_or_examine": "Palpate dorsalis pedis and posterior tibial pulses, check capillary refill, colour and temperature of the toe and foot compared with the other side, and check sensation and movement",
+   "points_to": "Acute limb ischemia or embolism, or critical limb ischemia (including gangrene), which needs vascular surgery"
+  },
+  {
+   "flag": "Recent trauma to the toe",
+   "type": "history",
+   "ask_or_examine": "Did you stub, crush or drop anything on the toe, twist the foot, or have a fall or sports injury before the pain began?",
+   "points_to": "Fracture, dislocation, or subungual hematoma, or an open fracture with infection risk"
+  },
+  {
+   "flag": "Point bony tenderness, deformity or inability to bear weight",
+   "type": "examination",
+   "ask_or_examine": "Palpate the proximal phalanx and first metatarsal for focal bony tenderness, look for deformity, and check whether the patient can walk 4 steps",
+   "points_to": "Fracture or dislocation, or osteomyelitis"
+  },
+  {
+   "flag": "Other joints involved, urethral discharge, eye symptoms, rash or recent sexual exposure",
+   "type": "history",
+   "ask_or_examine": "Are any other joints, tendons or your back painful or swollen? Have you had new sexual partners, penile discharge, burning when urinating, diarrhoea, red eyes or a skin rash in recent weeks?",
+   "points_to": "Disseminated gonococcal infection, polyarticular septic arthritis, or reactive arthritis"
+  },
+  {
+   "flag": "Multiple swollen joints, tophi, or a new heart murmur",
+   "type": "examination",
+   "ask_or_examine": "Examine all other joints for effusion and warmth, look for tophi (ears, elbows, fingers), check the skin for pustules or petechiae, and listen to the heart for a murmur",
+   "points_to": "Polyarticular septic or crystal arthritis, endocarditis with septic emboli, or disseminated gonococcal infection"
+  },
+  {
+   "flag": "Conditions or drugs that make standard anti-inflammatory treatment unsafe",
+   "type": "history",
+   "ask_or_examine": "Do you have kidney disease, heart failure, a stomach ulcer or GI bleeding, or liver disease? Do you take blood thinners, clarithromycin, statins, ciclosporin or other interacting drugs?",
+   "points_to": "Risk of NSAID-related GI bleeding, kidney injury or heart failure, and colchicine toxicity, which change urgency and management"
+  }
+ ]
+}

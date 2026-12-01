@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_014",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "My heart has been racing and irregular for two days.",
+ "age_years": 68,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Syncope, near-syncope or collapse with the palpitations",
+   "type": "history",
+   "ask_or_examine": "Have you fainted, nearly fainted, blacked out or fallen during these episodes, even for a moment?",
+   "points_to": "Haemodynamically significant arrhythmia: ventricular tachycardia, AF with very fast rate or pre-excitation (WPW), tachy-brady/sick sinus syndrome, high-grade AV block; risk of sudden cardiac death"
+  },
+  {
+   "flag": "Chest pain or pressure",
+   "type": "history",
+   "ask_or_examine": "Have you had any chest pain, tightness or pressure, or pain spreading to the arm, jaw, back or upper abdomen? Was it sudden and tearing?",
+   "points_to": "Acute coronary syndrome (often atypical in older women) causing or caused by the arrhythmia; aortic dissection; rate-related ischaemia"
+  },
+  {
+   "flag": "Haemodynamic instability on vital signs",
+   "type": "examination",
+   "ask_or_examine": "Measure blood pressure, apical heart rate over a full minute (and apex–radial pulse deficit), respiratory rate, SpO2, temperature; look for cool clammy skin, confusion or low urine output",
+   "points_to": "Cardiogenic shock / unstable tachyarrhythmia (systolic BP <90, HR >150 or <40, hypoxia) needing urgent cardioversion or rate control"
+  },
+  {
+   "flag": "Breathlessness, orthopnoea, paroxysmal nocturnal dyspnoea, leg swelling",
+   "type": "history",
+   "ask_or_examine": "Are you more short of breath than usual, at rest or lying flat? Do you wake up gasping at night? Have your ankles swollen or your weight gone up?",
+   "points_to": "Acute decompensated heart failure precipitated by rapid irregular rhythm or underlying cardiomyopathy/valve disease; tachycardia-induced cardiomyopathy"
+  },
+  {
+   "flag": "Signs of heart failure or valve disease on examination",
+   "type": "examination",
+   "ask_or_examine": "Check jugular venous pressure, bibasal crackles, S3 gallop, peripheral oedema, hepatomegaly; listen for murmurs (especially mitral stenosis diastolic rumble, mitral regurgitation, aortic stenosis)",
+   "points_to": "Acute heart failure, rheumatic mitral stenosis or other structural valve disease (very high thromboembolic risk), aortic stenosis"
+  },
+  {
+   "flag": "Focal neurological symptoms or signs",
+   "type": "history",
+   "ask_or_examine": "Any sudden weakness or numbness of face, arm or leg, slurred speech, difficulty finding words, loss of vision in one eye, double vision or imbalance, even if it passed? Examine face, arm and leg power, speech, visual fields",
+   "points_to": "Cardioembolic stroke or TIA from atrial fibrillation/flutter needing emergency stroke pathway and anticoagulation decisions"
+  },
+  {
+   "flag": "Acutely cold, painful limb or severe abdominal pain",
+   "type": "history",
+   "ask_or_examine": "Any sudden pain, coldness, pallor or numbness in an arm or leg, or sudden severe abdominal pain out of proportion? Check peripheral pulses and limb perfusion; examine abdomen",
+   "points_to": "Systemic arterial embolism: acute limb ischaemia or acute mesenteric ischaemia"
+  },
+  {
+   "flag": "Sudden breathlessness, pleuritic chest pain, haemoptysis or unilateral calf swelling",
+   "type": "history",
+   "ask_or_examine": "Did breathlessness start suddenly? Sharp pain on breathing in, coughing blood, recent surgery, immobility, long travel, cancer? Examine for unilateral calf swelling/tenderness and tachypnoea",
+   "points_to": "Pulmonary embolism presenting as new atrial arrhythmia"
+  },
+  {
+   "flag": "Fever, infection or acute illness symptoms",
+   "type": "history",
+   "ask_or_examine": "Any fever, rigors, cough, urinary symptoms, vomiting/diarrhoea, poor intake? Check temperature and hydration",
+   "points_to": "Sepsis, pneumonia, dehydration or electrolyte disturbance triggering arrhythmia; infective endocarditis if new murmur"
+  },
+  {
+   "flag": "Symptoms and signs of thyrotoxicosis",
+   "type": "history",
+   "ask_or_examine": "Weight loss, heat intolerance, sweating, tremor, anxiety, diarrhoea, recent iodine contrast or amiodarone? Examine for goitre, fine tremor, eye signs",
+   "points_to": "Hyperthyroidism or thyroid storm driving atrial fibrillation"
+  },
+  {
+   "flag": "Medication, anticoagulant and substance exposure",
+   "type": "history",
+   "ask_or_examine": "Full medication list: digoxin, antiarrhythmics, beta-blockers, diuretics, QT-prolonging drugs (antibiotics, antidepressants, antipsychotics), levothyroxine, anticoagulants/antiplatelets; alcohol binge, stimulants, decongestants; any bleeding",
+   "points_to": "Digoxin toxicity, drug-induced QT prolongation/torsades, diuretic-related hypokalaemia/hypomagnesaemia, alcohol-related AF; bleeding risk relevant to anticoagulation"
+  },
+  {
+   "flag": "Known structural heart disease or family history of sudden death",
+   "type": "history",
+   "ask_or_examine": "Have you had a previous heart attack, heart failure, cardiomyopathy, valve surgery/prosthetic valve, pacemaker/ICD? Any relative who died suddenly or young?",
+   "points_to": "Ventricular tachycardia from scar or cardiomyopathy, prosthetic valve thrombosis risk, device malfunction, inherited arrhythmia syndromes; higher-risk patient needing urgent cardiology input"
+  }
+ ]
+}

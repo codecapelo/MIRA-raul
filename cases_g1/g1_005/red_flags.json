@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_005",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Burning when passing urine for two days.",
+ "age_years": 27,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Fever, rigors or feeling systemically unwell",
+   "type": "history",
+   "ask_or_examine": "Have you had a fever, shaking chills or sweats, or felt generally very unwell since this started?",
+   "points_to": "Upper urinary tract infection (acute pyelonephritis) or urosepsis"
+  },
+  {
+   "flag": "Flank or loin pain",
+   "type": "history",
+   "ask_or_examine": "Do you have pain in your back or side, below the ribs, on one or both sides? Does it come in waves or spread to your groin?",
+   "points_to": "Acute pyelonephritis, infected obstructed kidney or ureteric stone"
+  },
+  {
+   "flag": "Abnormal vital signs suggesting sepsis",
+   "type": "examination",
+   "ask_or_examine": "Measure temperature, heart rate, blood pressure, respiratory rate, oxygen saturation and mental status. Look for temperature ≥38°C or <36°C, HR >90, RR >20, SBP <100 mmHg, or confusion.",
+   "points_to": "Urosepsis or septic shock from pyelonephritis or pelvic infection"
+  },
+  {
+   "flag": "Costovertebral angle tenderness",
+   "type": "examination",
+   "ask_or_examine": "Percuss or press firmly over both costovertebral angles and check for tenderness",
+   "points_to": "Acute pyelonephritis or perinephric abscess"
+  },
+  {
+   "flag": "Possible pregnancy",
+   "type": "history",
+   "ask_or_examine": "When was the first day of your last menstrual period? Could you be pregnant? What contraception do you use?",
+   "points_to": "UTI in pregnancy, which is high risk for pyelonephritis and preterm labour and limits drug choice; also ectopic pregnancy"
+  },
+  {
+   "flag": "Abnormal vaginal discharge, new or multiple sexual partners, or unprotected sex",
+   "type": "history",
+   "ask_or_examine": "Have you noticed any new or unusual vaginal discharge, itching or odour? Have you had a new sexual partner or unprotected sex recently, and does a partner have symptoms?",
+   "points_to": "Sexually transmitted infection (chlamydia, gonorrhoea, trichomonas) causing urethritis or cervicitis rather than cystitis"
+  },
+  {
+   "flag": "Pelvic or lower abdominal pain, pain during sex, or bleeding between periods or after sex",
+   "type": "history",
+   "ask_or_examine": "Do you have pain low in your tummy or pelvis, pain deep inside during sex, or bleeding between periods or after intercourse?",
+   "points_to": "Pelvic inflammatory disease or tubo-ovarian abscess; with a missed period, ectopic pregnancy"
+  },
+  {
+   "flag": "Pelvic exam findings: cervical motion tenderness, adnexal tenderness or mass, mucopurulent cervical discharge",
+   "type": "examination",
+   "ask_or_examine": "Do a speculum and bimanual pelvic exam. Check for cervical discharge, cervical friability, cervical motion tenderness, and adnexal tenderness or masses.",
+   "points_to": "Pelvic inflammatory disease, tubo-ovarian abscess, cervicitis or ectopic pregnancy"
+  },
+  {
+   "flag": "Abdominal tenderness with guarding, rebound tenderness or localized right iliac fossa pain",
+   "type": "examination",
+   "ask_or_examine": "Examine the abdomen for focal tenderness, guarding, rebound tenderness and masses, paying particular attention to the right iliac fossa and suprapubic area (including a palpable bladder)",
+   "points_to": "Pelvic appendicitis or peritonitis mimicking a UTI; urinary retention"
+  },
+  {
+   "flag": "Genital ulcers, blisters or external dysuria",
+   "type": "examination",
+   "ask_or_examine": "Ask whether the burning is on the skin as urine passes over it. Inspect the vulva and perineum for vesicles, ulcers, lesions or excoriation.",
+   "points_to": "Genital herpes simplex (possibly with urinary retention), other ulcerative STI, or vulvovaginitis"
+  },
+  {
+   "flag": "Visible blood in urine or passing clots",
+   "type": "history",
+   "ask_or_examine": "Have you seen blood or clots in your urine? Has it happened before, apart from during your period?",
+   "points_to": "Haemorrhagic cystitis, urolithiasis, or persistent haematuria that needs urological evaluation"
+  },
+  {
+   "flag": "Immunosuppression, diabetes, urinary tract abnormality, recent instrumentation, or recurrent or treatment-failing infection",
+   "type": "history",
+   "ask_or_examine": "Do you have diabetes, a kidney or urinary tract problem, kidney stones, or a weakened immune system? Have you recently had a catheter or procedure? Have you had several UTIs or recent antibiotics that didn't work? Are you vomiting and unable to keep fluids or tablets down?",
+   "points_to": "Complicated UTI, resistant organism, risk of rapid progression to pyelonephritis or sepsis, or need for parenteral treatment"
+  }
+ ]
+}

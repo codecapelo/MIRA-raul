@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_019",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Tired, cold all the time and gaining weight for several months.",
+ "age_years": 44,
+ "sex": "female",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Confusion, drowsiness, or slowed thinking with low body temperature and slow pulse",
+   "type": "examination",
+   "ask_or_examine": "Check the patient's level of consciousness and orientation. Measure core temperature, heart rate, blood pressure and respiratory rate. Look for hypothermia (<35.5 °C), bradycardia (<50/min), hypotension, hypoventilation, non-pitting facial or periorbital swelling and slow-relaxing reflexes.",
+   "points_to": "Severe hypothyroidism or impending myxedema coma, which needs emergency admission"
+  },
+  {
+   "flag": "Shortness of breath, orthopnea, chest pain or swollen legs, with signs of fluid overload",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Do you get short of breath on exertion or lying flat, wake up breathless at night, have chest pain or tightness, or notice swollen ankles?' Examine for raised JVP, muffled heart sounds, pericardial rub, crackles, pitting edema and pulsus paradoxus.",
+   "points_to": "Pericardial effusion or tamponade, heart failure, or nephrotic syndrome or liver disease presenting as weight gain from fluid"
+  },
+  {
+   "flag": "Weight gain that is mainly abdominal swelling, with bloating, early satiety or pelvic symptoms",
+   "type": "examination",
+   "ask_or_examine": "Ask: 'Is the weight gain mostly in your belly? Do you feel bloated, fill up quickly, or have pelvic pain, urinary frequency or change in bowel habit?' Examine the abdomen for shifting dullness or a fluid thrill (ascites) and for a pelvic or abdominal mass.",
+   "points_to": "Ovarian cancer with ascites, or another intra-abdominal malignancy"
+  },
+  {
+   "flag": "Cushingoid features: central obesity, purple striae, proximal weakness, high blood pressure",
+   "type": "examination",
+   "ask_or_examine": "Check blood pressure. Look for wide purple abdominal striae, a moon face, a dorsocervical fat pad, thin skin, easy bruising and acne or hirsutism. Test for proximal muscle weakness by asking the patient to rise from a squat or chair without using their arms.",
+   "points_to": "Cushing's syndrome (pituitary, adrenal or ectopic), including from exogenous steroids"
+  },
+  {
+   "flag": "Headache, visual disturbance, galactorrhea or loss of periods",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Have you had new headaches, blurred vision or bumping into things at the sides, milky nipple discharge, or periods that have stopped or become irregular?' Examine the visual fields by confrontation to look for bitemporal hemianopia.",
+   "points_to": "Pituitary tumor or hypopituitarism causing central hypothyroidism or secondary adrenal insufficiency"
+  },
+  {
+   "flag": "Rapidly enlarging neck swelling with hoarseness, difficulty swallowing or stridor",
+   "type": "examination",
+   "ask_or_examine": "Ask: 'Have you noticed a lump in your neck that is growing quickly, a change in your voice, trouble swallowing, or noisy breathing?' Examine the thyroid for size, a hard or fixed nodule, asymmetry and cervical lymphadenopathy. Check for retrosternal extension (Pemberton sign) and listen for stridor.",
+   "points_to": "Thyroid lymphoma (risk is higher in Hashimoto's), thyroid carcinoma, or a compressive goitre"
+  },
+  {
+   "flag": "Low mood, hopelessness or thoughts of self-harm",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Over the past weeks, have you felt down or hopeless, or lost interest in things? Have you had thoughts that life isn't worth living, or of harming yourself?' Assess affect and psychomotor slowing.",
+   "points_to": "Major depression with suicide risk, which needs urgent mental health assessment"
+  },
+  {
+   "flag": "Possible pregnancy or a recent delivery",
+   "type": "history",
+   "ask_or_examine": "Ask: 'When was your last period? Could you be pregnant? Have you given birth or had a miscarriage in the last year?'",
+   "points_to": "Pregnancy, where untreated hypothyroidism carries fetal risk and treatment targets change, or postpartum thyroiditis"
+  },
+  {
+   "flag": "Heavy or irregular menstrual bleeding with pallor",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Are your periods heavier, longer or more irregular than before? Do you bleed between periods or after sex?' Examine the conjunctivae and palms for pallor and check for tachycardia.",
+   "points_to": "Significant anemia from menorrhagia (which hypothyroidism can cause), or endometrial or uterine pathology"
+  },
+  {
+   "flag": "Postural dizziness, salt craving, vomiting, abdominal pain or skin darkening",
+   "type": "examination",
+   "ask_or_examine": "Ask about dizziness on standing, nausea or vomiting, salt craving and abdominal pain. Measure lying and standing blood pressure. Look for hyperpigmentation of the palmar creases, buccal mucosa and scars, and for vitiligo.",
+   "points_to": "Coexisting primary adrenal insufficiency (autoimmune polyglandular syndrome). Starting thyroxine before giving steroids can precipitate an adrenal crisis."
+  },
+  {
+   "flag": "Loud snoring, witnessed apneas and daytime sleepiness, especially while driving",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Do you snore loudly or stop breathing in your sleep? Do you fall asleep during the day or while driving?' Measure neck circumference and BMI, and examine the oropharynx.",
+   "points_to": "Obstructive sleep apnea, with risk of road accidents and cardiovascular disease"
+  },
+  {
+   "flag": "Drugs or past treatments that affect the thyroid or adrenals",
+   "type": "history",
+   "ask_or_examine": "Ask: 'Do you take lithium, amiodarone, steroids (including creams and inhalers), antipsychotics, immune checkpoint inhibitors or tyrosine kinase inhibitors? Have you had thyroid surgery, radioactive iodine, or radiotherapy to your neck or head?'",
+   "points_to": "Drug-induced or post-ablative hypothyroidism, iatrogenic Cushing's, immune-related hypophysitis, or radiation-induced hypopituitarism"
+  }
+ ]
+}

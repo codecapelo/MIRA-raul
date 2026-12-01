@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_004",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Diabetes check-up; sugar has been running high.",
+ "age_years": 61,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Vomiting, abdominal pain, rapid or deep breathing, or drowsiness/confusion with high sugars",
+   "type": "history",
+   "ask_or_examine": "Have you had nausea, vomiting, belly pain, shortness of breath, or felt drowsy or confused? Are you taking an SGLT2 inhibitor (e.g., empagliflozin, dapagliflozin)?",
+   "points_to": "Diabetic ketoacidosis (including euglycaemic DKA on SGLT2 inhibitors) or hyperosmolar hyperglycaemic state needing emergency care"
+  },
+  {
+   "flag": "Abnormal vital signs: tachycardia, hypotension/postural drop, tachypnoea or Kussmaul breathing, fever, reduced consciousness, dry mucosa, ketotic breath",
+   "type": "examination",
+   "ask_or_examine": "Check HR, BP lying and standing, respiratory rate and pattern, temperature, SpO2, GCS, mucous membranes, capillary refill, and smell the breath for ketones",
+   "points_to": "Dehydration from DKA/HHS, sepsis, or haemodynamic compromise needing urgent admission"
+  },
+  {
+   "flag": "Marked thirst, polyuria and unintentional weight loss despite eating normally",
+   "type": "history",
+   "ask_or_examine": "Are you passing lots of urine, very thirsty, and have you lost weight without trying? How much and over what time?",
+   "points_to": "Severe insulin deficiency (progression, LADA, pancreatic diabetes) with risk of decompensation; also points to underlying cancer"
+  },
+  {
+   "flag": "Sudden loss of glycaemic control with jaundice, pale stools/dark urine, steatorrhoea, epigastric or back pain, new itching",
+   "type": "history",
+   "ask_or_examine": "Have you noticed yellow skin or eyes, itching, pale greasy stools, dark urine, or pain in the upper abdomen going through to the back?",
+   "points_to": "Pancreatic adenocarcinoma or chronic pancreatitis (type 3c diabetes)"
+  },
+  {
+   "flag": "Symptoms of infection (fever, rigors, cough, dysuria, skin or foot infection, dental abscess)",
+   "type": "history",
+   "ask_or_examine": "Any fever, chills, cough, burning when passing urine, red or swollen skin, a wound or sore on the feet, or tooth/gum pain?",
+   "points_to": "Occult infection causing the high sugars (pyelonephritis, pneumonia, cellulitis, osteomyelitis, necrotising fasciitis, emphysematous infection)"
+  },
+  {
+   "flag": "Foot ulcer, infection, ischaemia or acute Charcot foot",
+   "type": "examination",
+   "ask_or_examine": "Remove shoes and socks: look for ulcers, cellulitis, crepitus, gangrene, a hot swollen foot; feel pedal pulses; test 10 g monofilament and vibration sense",
+   "points_to": "Diabetic foot infection/osteomyelitis, critical limb ischaemia, acute Charcot neuroarthropathy (risk of amputation)"
+  },
+  {
+   "flag": "Chest pain or anginal equivalents (exertional breathlessness, epigastric discomfort, sweating, fatigue)",
+   "type": "history",
+   "ask_or_examine": "Any chest pain, tightness, unusual breathlessness, sweating or indigestion-like discomfort, at rest or on exertion?",
+   "points_to": "Silent or atypical acute coronary syndrome/myocardial infarction precipitating hyperglycaemia"
+  },
+  {
+   "flag": "New focal neurological symptoms or signs",
+   "type": "history",
+   "ask_or_examine": "Any sudden weakness, numbness, facial droop, slurred speech, or loss of balance? Examine for facial asymmetry, pronator drift, limb weakness, and speech",
+   "points_to": "Stroke/TIA (cause or effect of hyperglycaemia), or focal deficits from HHS"
+  },
+  {
+   "flag": "Sudden or painful visual loss, new floaters or a curtain over the vision",
+   "type": "history",
+   "ask_or_examine": "Has your vision suddenly worsened, or have you seen new floaters, flashes, a shadow, or had eye pain? Check visual acuity and fundoscopy",
+   "points_to": "Vitreous haemorrhage, retinal detachment, proliferative retinopathy, neovascular glaucoma, central retinal artery/vein occlusion"
+  },
+  {
+   "flag": "New diabetogenic medicines or non-adherence/insulin supply problems",
+   "type": "history",
+   "ask_or_examine": "Have you recently started steroids (tablets, injections, inhalers), antipsychotics, thiazides, immunotherapy, or stopped/run out of any diabetes medicine or insulin?",
+   "points_to": "Drug-induced hyperglycaemia, checkpoint-inhibitor autoimmune diabetes (fulminant), insulin omission risking DKA"
+  },
+  {
+   "flag": "Hypoglycaemia episodes, especially severe or unrecognised, or rebound highs",
+   "type": "history",
+   "ask_or_examine": "Have you had low sugars, shaking, sweating, confusion, blackouts, or needed help from others? Do you drive?",
+   "points_to": "Dangerous hypoglycaemia/hypoglycaemia unawareness, driving safety risk, rebound hyperglycaemia, or renal decline affecting drug clearance"
+  },
+  {
+   "flag": "Cushingoid or acromegalic features, or heavy alcohol use",
+   "type": "examination",
+   "ask_or_examine": "Look for central obesity with purple striae, proximal myopathy, easy bruising, moon face, coarse facial features, enlarged hands/feet; ask about alcohol intake and prior pancreatitis",
+   "points_to": "Secondary diabetes from Cushing syndrome, acromegaly, or alcohol-related chronic pancreatitis"
+  }
+ ]
+}

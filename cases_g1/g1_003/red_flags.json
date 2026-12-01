@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_003",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Follow-up for high blood pressure; readings at home are still high.",
+ "age_years": 58,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Chest pain, tearing back pain, or breathlessness with high BP",
+   "type": "history",
+   "ask_or_examine": "Have you had any chest pain or pressure, sudden tearing pain going through to your back, or new shortness of breath, especially when lying flat or waking you at night?",
+   "points_to": "Hypertensive emergency with acute coronary syndrome, aortic dissection, or acute left ventricular failure/flash pulmonary oedema"
+  },
+  {
+   "flag": "Neurological or visual symptoms",
+   "type": "history",
+   "ask_or_examine": "Have you had a severe or unusual headache, blurred or lost vision, confusion, drowsiness, fits, or weakness, numbness, facial droop or difficulty speaking, even if it passed quickly?",
+   "points_to": "Hypertensive encephalopathy, stroke/TIA, intracranial haemorrhage, malignant hypertension"
+  },
+  {
+   "flag": "Severely raised clinic BP or a large difference between arms",
+   "type": "examination",
+   "ask_or_examine": "Measure seated BP correctly with the right cuff size in both arms, repeated, and check standing BP. Look for ≥180/120 mmHg or an inter-arm systolic difference >20 mmHg",
+   "points_to": "Hypertensive urgency or emergency, aortic dissection, subclavian stenosis or aortic coarctation"
+  },
+  {
+   "flag": "Hypertensive retinopathy on fundoscopy",
+   "type": "examination",
+   "ask_or_examine": "Do fundoscopy looking for papilloedema, flame haemorrhages, cotton-wool spots and hard exudates",
+   "points_to": "Malignant (accelerated) hypertension needing urgent same-day management"
+  },
+  {
+   "flag": "Signs of heart failure or target-organ damage",
+   "type": "examination",
+   "ask_or_examine": "Examine for raised JVP, displaced or heaving apex beat, S3/S4 gallop, basal crackles, peripheral oedema and irregular pulse",
+   "points_to": "Hypertensive heart disease, acute or decompensated heart failure, atrial fibrillation"
+  },
+  {
+   "flag": "Episodic headache, sweating, palpitations and pallor",
+   "type": "history",
+   "ask_or_examine": "Do you get sudden attacks of pounding headache, heavy sweating, racing heart, tremor or going pale, with very high BP readings during the attacks?",
+   "points_to": "Phaeochromocytoma/paraganglioma"
+  },
+  {
+   "flag": "Drugs and substances that raise BP, and missed doses",
+   "type": "history",
+   "ask_or_examine": "How do you actually take each BP tablet, and do you miss doses? Do you use NSAIDs, decongestants, steroids, testosterone, stimulants, cocaine or amphetamines, liquorice, heavy alcohol, or a lot of salt? Have you recently stopped clonidine or a beta-blocker?",
+   "points_to": "Drug- or substance-induced hypertension, rebound hypertension, or pseudo-resistance from non-adherence before escalating treatment"
+  },
+  {
+   "flag": "Snoring, witnessed apnoeas and daytime sleepiness",
+   "type": "history",
+   "ask_or_examine": "Do you snore loudly, has anyone seen you stop breathing or gasp in your sleep, and do you wake unrefreshed with morning headaches or fall asleep during the day?",
+   "points_to": "Obstructive sleep apnoea as a cause of resistant hypertension, which also raises cardiovascular and driving risk"
+  },
+  {
+   "flag": "Abdominal or femoral bruits, pulsatile mass, or weak or delayed femoral pulses",
+   "type": "examination",
+   "ask_or_examine": "Listen for renal, abdominal and carotid bruits. Feel for a pulsatile, expansile abdominal mass. Check femoral pulses and radio-femoral delay, and look at peripheral pulses",
+   "points_to": "Renovascular (atherosclerotic renal artery) stenosis, abdominal aortic aneurysm, aortic coarctation, generalised atherosclerotic disease"
+  },
+  {
+   "flag": "Muscle weakness, cramps, or passing a lot of urine",
+   "type": "history",
+   "ask_or_examine": "Have you had muscle weakness, cramps, tingling, or have you been passing a lot of urine and feeling very thirsty?",
+   "points_to": "Primary hyperaldosteronism with hypokalaemia (the most common endocrine cause of resistant hypertension)"
+  },
+  {
+   "flag": "Urinary or kidney symptoms and swelling",
+   "type": "history",
+   "ask_or_examine": "Have you noticed foamy or bloody urine, passing less urine, getting up at night to pass urine, swelling of the ankles or face, or have you been told you have kidney disease? Has your BP worsened suddenly or quickly, or has a recent new BP tablet made you unwell?",
+   "points_to": "Renal parenchymal disease/CKD, glomerulonephritis, renovascular hypertension (rapidly worsening control or kidney decline after starting an ACE inhibitor or ARB)"
+  },
+  {
+   "flag": "Cushingoid or other endocrine features",
+   "type": "examination",
+   "ask_or_examine": "Look for central obesity, moon face, purple striae, thin skin and easy bruising, proximal muscle weakness, signs of acromegaly, goitre or signs of thyroid dysfunction",
+   "points_to": "Cushing syndrome, acromegaly, hyper- or hypothyroidism as secondary causes"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_002",
+ "basis": "presenting complaint only (age, sex, chief complaint); no diagnosis, no history facts, no article",
+ "complaint": "Low back pain for three days after moving boxes.",
+ "age_years": 41,
+ "sex": "male",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-01",
+ "transport": "claude_code_subscription_cli",
+ "status": "pending_clinician_review",
+ "note": "Written from the model's general medical knowledge, not from the source article. Clinical red flags only (history and examination).",
+ "red_flags": [
+  {
+   "flag": "Saddle anaesthesia, new urinary retention or incontinence, faecal incontinence, or sexual dysfunction",
+   "type": "history",
+   "ask_or_examine": "Do you have numbness around your bottom, genitals or inner thighs? Any difficulty starting to pass urine, not feeling when your bladder is full, leaking urine or stool, or new erection problems?",
+   "points_to": "Cauda equina syndrome (e.g., massive central lumbar disc herniation), which needs emergency decompression"
+  },
+  {
+   "flag": "Reduced perianal sensation, reduced anal sphincter tone, or palpable bladder",
+   "type": "examination",
+   "ask_or_examine": "Test perianal and saddle pinprick sensation, check voluntary anal squeeze on digital rectal exam, and palpate or percuss for a distended bladder",
+   "points_to": "Cauda equina syndrome"
+  },
+  {
+   "flag": "Bilateral or progressive leg weakness, numbness, or sciatica",
+   "type": "history",
+   "ask_or_examine": "Is the pain going down one or both legs below the knee? Any weakness, foot drop, tripping, or numbness, and is it getting worse?",
+   "points_to": "Severe or progressive radiculopathy, or cauda equina or conus compression needing urgent surgical assessment"
+  },
+  {
+   "flag": "Objective neurological deficit in the lower limbs",
+   "type": "examination",
+   "ask_or_examine": "Full lower-limb neurological exam: myotomal power (hip flexion, knee extension, ankle dorsiflexion, great toe extension, plantarflexion), dermatomal sensation, knee and ankle reflexes, plantar responses, gait including heel and toe walking, and straight leg raise on both sides",
+   "points_to": "Nerve root or cord compression (disc, tumour, abscess); upper motor neuron signs suggest a higher cord lesion"
+  },
+  {
+   "flag": "Fever, rigors, IV drug use, recent infection or spinal procedure, or immunosuppression",
+   "type": "history",
+   "ask_or_examine": "Have you had fevers, chills or night sweats? Do you inject drugs? Any recent skin, urinary or dental infection, spinal injection or surgery? HIV, diabetes, steroid or immunosuppressant use?",
+   "points_to": "Spinal epidural abscess, vertebral osteomyelitis, or discitis"
+  },
+  {
+   "flag": "Fever, tachycardia, or hypotension",
+   "type": "examination",
+   "ask_or_examine": "Measure temperature, heart rate, blood pressure, respiratory rate, and look for injection marks or skin infection",
+   "points_to": "Spinal infection or sepsis; also haemodynamic compromise from a vascular cause"
+  },
+  {
+   "flag": "History of cancer, unexplained weight loss, or constant night and rest pain",
+   "type": "history",
+   "ask_or_examine": "Have you ever had cancer (e.g., testicular, prostate, lung, kidney, melanoma, lymphoma or myeloma)? Any unintended weight loss, tiredness, or pain that is constant, wakes you at night, and doesn't ease when you lie down?",
+   "points_to": "Spinal metastasis or primary malignancy, including pathological fracture"
+  },
+  {
+   "flag": "Focal midline spinal tenderness to percussion",
+   "type": "examination",
+   "ask_or_examine": "Palpate and percuss each spinous process from thoracic to sacral spine, looking for focal bony tenderness, deformity or step",
+   "points_to": "Vertebral fracture, infection (osteomyelitis or abscess), or tumour"
+  },
+  {
+   "flag": "Significant trauma or reduced bone strength",
+   "type": "history",
+   "ask_or_examine": "Did you fall, or did a box drop on you, or was it only lifting? Do you take long-term corticosteroids or have known osteoporosis or heavy alcohol use?",
+   "points_to": "Vertebral compression or pathological fracture"
+  },
+  {
+   "flag": "Non-mechanical, tearing or pulsatile pain, or pain radiating to the abdomen, flank or groin, with vascular risk factors",
+   "type": "history",
+   "ask_or_examine": "Is the pain unaffected by movement or position? Is it tearing, or does it go to your abdomen, chest, flank or groin? Do you smoke, or have high blood pressure, Marfan syndrome, or blood in your urine or pain passing urine?",
+   "points_to": "Aortic dissection or aneurysm, renal colic or pyelonephritis, or another visceral cause of referred pain"
+  },
+  {
+   "flag": "Pulsatile abdominal mass, unequal pulses or blood pressures, or costovertebral angle tenderness",
+   "type": "examination",
+   "ask_or_examine": "Examine the abdomen for a pulsatile mass or tenderness, compare femoral and distal pulses and blood pressure in both arms, and check renal angle tenderness",
+   "points_to": "Aortic aneurysm or dissection, or renal pathology such as pyelonephritis or obstruction"
+  },
+  {
+   "flag": "Inflammatory pattern: prolonged morning stiffness, improves with exercise, alternating buttock pain, history of back pain before this episode",
+   "type": "history",
+   "ask_or_examine": "Have you had back pain for more than 3 months before this? Is there morning stiffness lasting over 30 minutes that improves with activity, or alternating buttock pain? Any eye inflammation (uveitis), psoriasis, inflammatory bowel disease, or swollen joints?",
+   "points_to": "Axial spondyloarthritis (ankylosing spondylitis), which is classically seen in men under 45 and needs rheumatology referral rather than a mechanical-strain diagnosis"
+  }
+ ]
+}
