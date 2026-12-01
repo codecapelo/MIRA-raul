@@ -64,9 +64,13 @@ def install_no_exposure_pause():
 SIMPLE_OLD='- Do not finalize the case based on history or physical examination alone if additional available investigations would materially affect the diagnosis.'
 SIMPLE_NEW=('- Order an investigation only when its result would change what you do at the end of this visit. When the history and examination already establish a common diagnosis and its standard management, '
             'finalize without any investigation: ordering none is a correct and expected choice here, and an unnecessary test is a mistake (cost, false positives, delay). '
-            'If a test is needed to choose between treatments or to exclude a dangerous alternative, order it.')
+            'If a test is needed to choose between treatments or to exclude a dangerous alternative, order it.\n'
+            '- Red flags: before you close a diagnosis, make sure the red flags of that condition (the features that would point to a dangerous or secondary cause, or that would change management) were asked about or examined. '
+            'A red flag that is positive or still unknown is not excluded: pursue it with a focused question, an examination or, if nothing else can settle it, a test, or state it in the plan with the return advice. Do not close as benign while one remains open and unmentioned.\n'
+            '- Unknown is not absent: when the patient says they do not know, do not remember or that it was not mentioned, the answer is unknown, not negative. '
+            'Never write or say that a symptom, risk factor or red flag is absent unless the patient said so or a result shows it; write "not known" and, when it matters, ask again in other words.')
 def simple_prompt_text(text):
-    """Simple-case mode (user decision, 2026-12-01): the upstream doctor prompt forces a test whenever one 'would materially affect the diagnosis'; the simple mode replaces that single rule by one that makes no test a valid choice. Raises if the rule is not found, so the change can never be a silent no-op."""
+    """Simple-case mode (user decision, 2026-12-01): the upstream doctor prompt forces a test whenever one 'would materially affect the diagnosis'; the simple mode replaces that single rule by three: no test is a valid choice, the condition's red flags must be excluded, and an unknown answer is never written as absent. Raises if the rule is not found, so the change can never be a silent no-op."""
     if SIMPLE_OLD not in text:raise RuntimeError('upstream doctor prompt no longer contains the rule to replace')
     return text.replace(SIMPLE_OLD,SIMPLE_NEW)
 
