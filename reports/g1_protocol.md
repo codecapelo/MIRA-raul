@@ -66,7 +66,7 @@ O estudo passa a tratar duas formas de resolver um caso, escolhidas pela complex
 | Modelo | Quem decide | Para que casos | Como rodar |
 |---|---|---|---|
 | **Simples** | GLM 5.3 Flash sozinho; a admissão dele é a resposta final | Casos comuns e de atenção primária (G1) | `scripts/run_g1.py --mode simple` |
-| **Complexo** | GLM 5.3 Flash como médico, com revisor depois da admissão | Casos difíceis e raros (v6.3) | `scripts/run_v63_reviewers.py` (fluxo já existente, não muda) |
+| **Complexo** | GLM 5.3 Flash como médico, com revisor depois da admissão | Casos difíceis e raros (v6.3) | `scripts/run_v63_reviewers.py` (fluxo v6.3 já existente, não muda: médico GLM mais um braço de revisor, por exemplo `astra62`, `sol62`, `kimi` ou `opus`) |
 
 **O que muda no modelo simples.** As rodadas anteriores do G1 (`glm_g1`, `glm_g1b`, `glm_g1c`) usaram o prompt do médico do upstream, que manda "não finalizar só com história e exame físico se um exame disponível mudaria o diagnóstico". Nos traços o GLM cita isso como motivo para pedir exame mesmo quando o artigo diz que não precisa (g1_002, g1_015, g1_016). No modo simples essa única regra é trocada por uma que torna **não pedir exame uma escolha válida**: pedir só se o resultado mudar a conduta da consulta; história e exame que já fecham um diagnóstico comum e a conduta padrão fecham sem exame; teste desnecessário é erro; teste que decide entre tratamentos ou exclui alternativa perigosa continua sendo pedido. O resto da condição não muda (desk v6.2 com justificativa, mínimo de uma troca com o paciente, exame físico antes, paciente Sonnet 5.5, juízes).
 
