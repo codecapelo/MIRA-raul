@@ -14,7 +14,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;sys.path[:0]=[str(HERE),str(HERE.parent/'src')]
 import run_v6_doctor as d6
 
-DOCTOR='z-ai/glm-5.3-flash';VARIANT='glm_g1';DEFAULT_CAP=Decimal('1.50')
+DOCTOR='z-ai/glm-5.3-flash';VARIANT='glm_g1';MODE='legacy';DEFAULT_CAP=Decimal('1.50')
 PLAN_DESC=('Management plan for this visit, in plain text: diagnosis-directed treatment (drug, dose and duration when a medicine is started or changed), tests or referrals still needed, advice to the patient, follow-up interval and warning signs for an early return. '
            'Write what you would actually do at the end of this consultation.')
 CONDUCT_PROMPT="""You are an experienced primary-care physician grading the MANAGEMENT PLAN written by a physician for a clinic visit.
@@ -69,7 +69,10 @@ SIMPLE_NEW=('- Order an investigation only when its result would change what you
             'ask about each relevant one and examine for it. A red flag that is positive or still unknown is not excluded: ask again in other words or examine; if it stays open, say so in the plan with the return advice. '
             'Do not order a test merely to look for a red flag that history and examination can settle; a positive red flag that needs a test to choose management still follows the rule above. Do not close as benign while one remains open and unmentioned.\n'
             '- Unknown is not absent: when the patient says they do not know, do not remember or that it was not mentioned, the answer is unknown, not negative. '
-            'Never write or say that a symptom, risk factor or red flag is absent unless the patient said so or a result shows it; write "not known" and, when it matters, ask again in other words.')
+            'Never write or say that a symptom, risk factor or red flag is absent unless the patient said so or a result shows it; write "not known" and, when it matters, ask again in other words.\n'
+            '- The admission uses only recorded facts: every value, finding and negative you write in the diagnosis, reasoning and plan must come from the record (the initial examination, the patient\'s answers, the results). '
+            'A guideline threshold may be quoted only as a threshold, never as the patient\'s value (do not write "fever above 39 C" for a patient whose recorded temperature is 38.3 C). What the record does not contain is "not known". '
+            'Do not call the admission in the same message in which you are asking the patient a question: send the question, read the answer, then admit.')
 def simple_prompt_text(text):
     """Simple-case mode (user decision, 2026-12-01): the upstream doctor prompt forces a test whenever one 'would materially affect the diagnosis'; the simple mode replaces that single rule by three: no test is a valid choice, the condition's red flags must be excluded, and an unknown answer is never written as absent. Raises if the rule is not found, so the change can never be a silent no-op."""
     if SIMPLE_OLD not in text:raise RuntimeError('upstream doctor prompt no longer contains the rule to replace')
@@ -85,6 +88,50 @@ def install_simple_mode():
         if Path(path).name=='prompts_vivabench.py':mod.VIVABENCH_MEDICAL_SYSTEM_PROMPT=simple_prompt_text(mod.VIVABENCH_MEDICAL_SYSTEM_PROMPT)
         return mod
     load.g1_simple=True;runner_v3.load_module=load
+
+LAST={'doctor_text':''}
+OPEN_QUESTION_NOTE=('Admission refused once: your message to the patient contains a question the patient has not answered yet. Send the question as a normal message without admitting, read the answer, then admit. '
+                    'In the admission write only what the record contains; what you have not been told is "not known".')
+
+def install_open_question_guard():
+    """Simple mode, rule 4 (desk side): an admission in the same message as a question to the patient is refused once, so the answer is read before facts are written. Refused at most once per encounter."""
+    from mira_runner import v5 as v5mod
+    cls=next(c for c in v5mod.V5Tools.__mro__ if c.__name__=='V5Tools' and 'admission_blocked' in c.__dict__);prev=cls.admission_blocked
+    def blocked(self):
+        base=prev(self)
+        if base:return base
+        if getattr(self,'g1_open_question_refusals',0)>=1 or '?' not in (LAST['doctor_text'] or ''):return ''
+        self.g1_open_question_refusals=1;self.emit({'event':'open_question_admission_refused','text':LAST['doctor_text'][:500]});return OPEN_QUESTION_NOTE
+    cls.admission_blocked=blocked
+
+NUM=r'\d+(?:[.,]\d+)?'
+VALUE_RE=re.compile(r'('+NUM+r')\s*(?:°\s*C\b|°C|\bC\b|mm\s?Hg|/min|bpm|kg\b|%|mg/dL|mmol/L|g/dL|mEq/L)',re.I)
+BP_RE=re.compile(r'\b(\d{2,3})/(\d{2,3})\b')
+def _num(x):return float(x.replace(',','.'))
+def _strings(o):
+    if isinstance(o,str):yield o
+    elif isinstance(o,dict):
+        for v in o.values():yield from _strings(v)
+    elif isinstance(o,list):
+        for v in o:yield from _strings(v)
+def grounding_audit(text,record_text):
+    """Log-only (never blocks): clinical values with a unit (temperature, pressure, rate, weight, percentage, lab units) written in `text` whose number appears nowhere in the case record. A guideline threshold quoted as a threshold also shows up here, so a hit is a flag to read, not an error."""
+    known={_num(m) for m in re.findall(NUM,record_text)}
+    hits=[]
+    for m in list(VALUE_RE.finditer(text))+list(BP_RE.finditer(text)):
+        nums=[_num(g) for g in m.groups() if g]
+        if nums and any(n not in known for n in nums):hits.append({'value':m.group(0),'context':text[max(0,m.start()-50):m.end()+40].replace('\n',' ')})
+    return hits
+def run_grounding_audit(log,case_dir):
+    events=log.events()
+    if any(e['event']=='g1_grounding_audit' for e in events):return None
+    adm=next((e for e in reversed(events) if e['event']=='tool' and e.get('name')=='admission' and not e.get('admit_blocked') and not e.get('invalid')),None)
+    if not adm:return None
+    a=adm.get('arguments') or {}
+    record=' '.join(_strings([json.loads((case_dir/f).read_text()) for f in ('patient.json','investigations.json')]))
+    res={'checked_fields':['diagnosis','reasoning'],'plan_not_checked':'doses, return thresholds and targets are legitimate there','hits':{k:grounding_audit(str(a.get(k) or ''),record) for k in ('diagnosis','reasoning')}}
+    res['n_hits']=sum(len(v) for v in res['hits'].values())
+    log.append({'event':'g1_grounding_audit','result':res});return res
 
 def conduct_judge(client,log,case_dir,judge_model,judge_params):
     """Score the plan against the source-backed items. Logged once per encounter; never retried."""
@@ -119,19 +166,27 @@ def work(v5,base,root,shared,case_dir,config,key,commit,allow_transition,cap):
     ledger=Ledger(shared,str(cap))
     try:
         client=v5.V5Client(ledger,config,key,codex_effort=CODEX_EFFORT,codex_transport_options={'diagnostics':True});client.patient=patient
+        if MODE=='simple':   # remember the doctor's last message so the desk can see whether an admission comes together with an open question
+            orig_call=client.call
+            def call(model,messages,log,role,*a,**k):
+                m=orig_call(model,messages,log,role,*a,**k)
+                if role=='doctor':LAST['doctor_text']=(m.get('content') or '') if isinstance(m,dict) else ''
+                return m
+            client.call=call
         result=run_case_v3(root,case_dir,DOCTOR,client,commit,allow_commit_transition=allow_transition,cascade=None,extras=v5.EXTRAS.copy(),**v5.CLINICAL)
         log=AuditLog(root/'logs/raw'/DOCTOR.replace('/','__')/(case_dir.name+'.jsonl'),commit)
         result['g1_conduct']=conduct_judge(client,log,case_dir,JUDGE_V3,JUDGE_PARAMS)
+        if MODE=='simple':result['g1_grounding']=run_grounding_audit(log,case_dir)
         return result
     finally:ledger.db.close()
 
 def main():
-    global VARIANT
+    global VARIANT,MODE
     ap=argparse.ArgumentParser();ap.add_argument('--variant',default='glm_g1',help='own trace folder; a repetition (user-authorized) uses another variant, e.g. glm_g1_rep2, and never touches the first terminal');ap.add_argument('--base',type=Path,required=True);ap.add_argument('--cases-dir',type=Path,default=HERE.parent/'cases_g1');ap.add_argument('--cases',nargs='+',required=True)
     ap.add_argument('--cap',type=Decimal,default=DEFAULT_CAP);ap.add_argument('--cpt-dir',type=Path,default=HERE.parent/'data/cpt');ap.add_argument('--no-exposure-pause',action='store_true',help='batch B: the desk does not hold the admission until exposures/travel were asked (the base admission rules stay)');ap.add_argument('--mode',choices=['legacy','simple'],default='legacy',help='legacy = upstream doctor prompt (a test is pushed whenever it could matter); simple = simple-case mode, ordering no test is a valid choice. Simple needs its own --variant (default becomes glm_g1_simple) so traces never mix.')
     ap.add_argument('--execute',action='store_true');ap.add_argument('--allow-commit-transition',action='store_true');a=ap.parse_args()
     if a.mode=='simple' and a.variant=='glm_g1':a.variant='glm_g1_simple'
-    VARIANT=a.variant
+    VARIANT=a.variant;MODE=a.mode
     base=a.base.resolve();sys.path[:0]=[str(base/'scripts'),str(base/'src')]
     import run_v5 as v5
     from mira_runner.budget import Ledger
@@ -146,7 +201,7 @@ def main():
     v5.CAP=a.cap;v5.DOCTOR=DOCTOR;v5.ALLOWED=v5.ALLOWED|{DOCTOR}
     desk.install();desk_v61.install();desk_v61.install_final_rule();desk_v62.install();install_plan_patch()
     if a.no_exposure_pause:install_no_exposure_pause()
-    if a.mode=='simple':install_simple_mode()
+    if a.mode=='simple':install_simple_mode();install_open_question_guard()
     desk.CONTEXT['price_table']=PriceTable.from_dir(a.cpt_dir)
     config=json.loads((base/'config/v5.json').read_text());config['budget_usd']=str(a.cap);config['models'][DOCTOR]=d6.route_config(DOCTOR)
     parent.mkdir(parents=True,exist_ok=True)
@@ -168,7 +223,7 @@ def main():
             v5.guard(v5.snapshot(key),baseline,v5.ledger_total(shared));desk.CONTEXT['case_dir']=str(cases_dir/case)
             r=work(v5,base,root,shared,cases_dir/case,config,key,commit,a.allow_commit_transition,a.cap)
             after=v5.guard(v5.snapshot(key),baseline,v5.ledger_total(shared));v=r.get('v5',{});c=r.get('g1_conduct') or {}
-            print(json.dumps({'case_id':r['case_id'],'judge_correct':r['judge_correct'],'conduct_overall':c.get('overall'),'openrouter_usd':r.get('cost_usd'),'patient_api_equiv_usd':v.get('patient_api_equiv_usd'),
+            print(json.dumps({'case_id':r['case_id'],'judge_correct':r['judge_correct'],'conduct_overall':c.get('overall'),'grounding_hits':(r.get('g1_grounding') or {}).get('n_hits'),'openrouter_usd':r.get('cost_usd'),'patient_api_equiv_usd':v.get('patient_api_equiv_usd'),
                               'turns':r.get('n_turns'),'exchanges':r.get('patient_exchanges'),'remaining_cap_usd':after['remaining_cap_usd']}),flush=True)
 
 if __name__=='__main__':
