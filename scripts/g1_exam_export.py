@@ -103,8 +103,9 @@ def main():
     d = json.load(open(a.data, encoding='utf-8'))
     for c in d['cases']:
         c['exames'] = block(c['case_id'], c)
-        if c.get('rep2'):
-            c['rep2']['exames'] = block(c['case_id'], c['rep2'], main=False)
+        for key in ('rep2', 'rep3'):
+            if c.get(key):
+                c[key]['exames'] = block(c['case_id'], c[key], main=False)
     json.dump(d, open(a.data, 'w', encoding='utf-8'), ensure_ascii=False)
     tot = sum(len(c['exames']['pedidos']) for c in d['cases'])
     sem = sum(1 for c in d['cases'] for p in c['exames']['pedidos'] if p['s'] == 'sem_registro')
