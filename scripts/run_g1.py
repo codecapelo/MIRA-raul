@@ -61,6 +61,26 @@ def install_no_exposure_pause():
     cls=next(c for c in v5mod.V5Tools.__mro__ if c.__name__=='V5Tools' and 'admission_blocked' in c.__dict__);base=cls.__mro__[1].admission_blocked
     cls.admission_blocked=lambda self:base(self)
 
+SIMPLE_OLD='- Do not finalize the case based on history or physical examination alone if additional available investigations would materially affect the diagnosis.'
+SIMPLE_NEW=('- Order an investigation only when its result would change what you do at the end of this visit. When the history and examination already establish a common diagnosis and its standard management, '
+            'finalize without any investigation: ordering none is a correct and expected choice here, and an unnecessary test is a mistake (cost, false positives, delay). '
+            'If a test is needed to choose between treatments or to exclude a dangerous alternative, order it.')
+def simple_prompt_text(text):
+    """Simple-case mode (user decision, 2026-12-01): the upstream doctor prompt forces a test whenever one 'would materially affect the diagnosis'; the simple mode replaces that single rule by one that makes no test a valid choice. Raises if the rule is not found, so the change can never be a silent no-op."""
+    if SIMPLE_OLD not in text:raise RuntimeError('upstream doctor prompt no longer contains the rule to replace')
+    return text.replace(SIMPLE_OLD,SIMPLE_NEW)
+
+def install_simple_mode():
+    """Wrap the loader of runner_v3 so that the doctor prompt module (loaded fresh for every case) carries the simple-case rule. Upstream submodule and runner_v3 stay untouched."""
+    from mira_runner import runner_v3
+    orig=runner_v3.load_module
+    if getattr(orig,'g1_simple',False):return
+    def load(path):
+        mod=orig(path)
+        if Path(path).name=='prompts_vivabench.py':mod.VIVABENCH_MEDICAL_SYSTEM_PROMPT=simple_prompt_text(mod.VIVABENCH_MEDICAL_SYSTEM_PROMPT)
+        return mod
+    load.g1_simple=True;runner_v3.load_module=load
+
 def conduct_judge(client,log,case_dir,judge_model,judge_params):
     """Score the plan against the source-backed items. Logged once per encounter; never retried."""
     events=log.events()
@@ -103,7 +123,10 @@ def work(v5,base,root,shared,case_dir,config,key,commit,allow_transition,cap):
 def main():
     global VARIANT
     ap=argparse.ArgumentParser();ap.add_argument('--variant',default='glm_g1',help='own trace folder; a repetition (user-authorized) uses another variant, e.g. glm_g1_rep2, and never touches the first terminal');ap.add_argument('--base',type=Path,required=True);ap.add_argument('--cases-dir',type=Path,default=HERE.parent/'cases_g1');ap.add_argument('--cases',nargs='+',required=True)
-    ap.add_argument('--cap',type=Decimal,default=DEFAULT_CAP);ap.add_argument('--cpt-dir',type=Path,default=HERE.parent/'data/cpt');ap.add_argument('--no-exposure-pause',action='store_true',help='batch B: the desk does not hold the admission until exposures/travel were asked (the base admission rules stay)');ap.add_argument('--execute',action='store_true');ap.add_argument('--allow-commit-transition',action='store_true');a=ap.parse_args();VARIANT=a.variant
+    ap.add_argument('--cap',type=Decimal,default=DEFAULT_CAP);ap.add_argument('--cpt-dir',type=Path,default=HERE.parent/'data/cpt');ap.add_argument('--no-exposure-pause',action='store_true',help='batch B: the desk does not hold the admission until exposures/travel were asked (the base admission rules stay)');ap.add_argument('--mode',choices=['legacy','simple'],default='legacy',help='legacy = upstream doctor prompt (a test is pushed whenever it could matter); simple = simple-case mode, ordering no test is a valid choice. Simple needs its own --variant (default becomes glm_g1_simple) so traces never mix.')
+    ap.add_argument('--execute',action='store_true');ap.add_argument('--allow-commit-transition',action='store_true');a=ap.parse_args()
+    if a.mode=='simple' and a.variant=='glm_g1':a.variant='glm_g1_simple'
+    VARIANT=a.variant
     base=a.base.resolve();sys.path[:0]=[str(base/'scripts'),str(base/'src')]
     import run_v5 as v5
     from mira_runner.budget import Ledger
@@ -114,10 +137,11 @@ def main():
     pending=[c for c in a.cases if c not in done]
     missing=[c for c in pending if not (cases_dir/c/'gatekeeper.json').exists()]
     if missing:raise RuntimeError('G1 case folders missing (run scripts/build_g1_cases.py): '+','.join(missing))
-    if not a.execute:print(json.dumps({'variant':VARIANT,'model':DOCTOR,'pending':pending,'terminal_skipped':sorted(done),'cap_usd':str(a.cap),'requests_not_sent':True}));return
+    if not a.execute:print(json.dumps({'variant':VARIANT,'mode':a.mode,'model':DOCTOR,'pending':pending,'terminal_skipped':sorted(done),'cap_usd':str(a.cap),'requests_not_sent':True}));return
     v5.CAP=a.cap;v5.DOCTOR=DOCTOR;v5.ALLOWED=v5.ALLOWED|{DOCTOR}
     desk.install();desk_v61.install();desk_v61.install_final_rule();desk_v62.install();install_plan_patch()
     if a.no_exposure_pause:install_no_exposure_pause()
+    if a.mode=='simple':install_simple_mode()
     desk.CONTEXT['price_table']=PriceTable.from_dir(a.cpt_dir)
     config=json.loads((base/'config/v5.json').read_text());config['budget_usd']=str(a.cap);config['models'][DOCTOR]=d6.route_config(DOCTOR)
     parent.mkdir(parents=True,exist_ok=True)
@@ -131,6 +155,7 @@ def main():
         if not bpath.exists():bpath.write_text(json.dumps(v5.snapshot(key),indent=2)+'\n')
         baseline=json.loads(bpath.read_text());commit=subprocess.check_output(['git','-C',str(base),'rev-parse','HEAD'],text=True).strip()
         root.mkdir(parents=True,exist_ok=True);(root/'logs').mkdir(exist_ok=True);(root/'config').mkdir(exist_ok=True)
+        (root/'g1_mode.json').write_text(json.dumps({'mode':a.mode,'variant':VARIANT,'replaced_rule':SIMPLE_OLD if a.mode=='simple' else None,'new_rule':SIMPLE_NEW if a.mode=='simple' else None},indent=2,ensure_ascii=False)+'\n')
         (root/'config/run1.json').write_text(json.dumps(config,indent=2)+'\n')   # terminal_failure() reads the provider of the pinned model from here
         v5.link(root/'upstream',base/'upstream',True);v5.link(root/'config/judge_overrides_v3.json',base/'config/judge_overrides_v3.json');v5.link(root/'logs/budget.sqlite',shared)
         if subprocess.run(['git','-C',str(base),'check-ignore','--quiet','--',str((root/'x').relative_to(base))],capture_output=True).returncode:raise RuntimeError('runs/v5/g1 must be Git-ignored')
