@@ -68,6 +68,11 @@ def metrics(base):
             row['q35_doctor'] = stat([x for x in rs if x['role'] == 'doctor'])
             for s in STAGES:
                 row['q35_' + s] = stat([x for x in rs if x['role'] == s])
+        p = Path(base) / 'runs/v5/v6_qwen35/glm_glmboth_v62fix3glm/run1/logs/raw/z-ai__glm-5.3-flash' / f'{case}.jsonl'
+        if p.exists():
+            rs = responses(events(p))
+            for s in STAGES:
+                row['glm_' + s] = stat([x for x in rs if x['role'] == s])
         p = max_path(base, case)
         if case in COMMON and p.exists():
             rs = responses(events(p))
@@ -81,7 +86,7 @@ def metrics(base):
         return xs
 
     out['summary'] = {}
-    for name, prefixes, cases in (('q35_doctor', ['q35_doctor'], ALL), ('q35_reviewer_common8', ['q35_' + s for s in STAGES], COMMON), ('max_reviewer_common8', ['max_' + s for s in STAGES], COMMON)):
+    for name, prefixes, cases in (('q35_doctor', ['q35_doctor'], ALL), ('q35_reviewer_common8', ['q35_' + s for s in STAGES], COMMON), ('max_reviewer_common8', ['max_' + s for s in STAGES], COMMON), ('glm_reviewer_common8', ['glm_' + s for s in STAGES], COMMON), ('glm_reviewer_all10', ['glm_' + s for s in STAGES], ALL), ('q35_reviewer_all10', ['q35_' + s for s in STAGES], ALL)):
         rows = []
         for c in cases:
             parts = [out['cases'][c].get(p) for p in prefixes if out['cases'][c].get(p) and out['cases'][c][p]['calls']]
@@ -96,7 +101,7 @@ def metrics(base):
     out['summary']['by_stage_common8'] = {}
     for s in STAGES:
         d = {}
-        for arm in ('q35', 'max'):
+        for arm in ('q35', 'max', 'glm'):
             xs = [out['cases'][c].get(f'{arm}_{s}') for c in COMMON]
             xs = [x for x in xs if x and x['calls']]
             d[arm] = {'calls': sum(x['calls'] for x in xs), 'reasoning_tokens_per_call': round(sum(x['reasoning_tokens'] for x in xs) / max(sum(x['calls'] for x in xs), 1)), 'completion_tokens_per_call': round(sum(x['completion_tokens'] for x in xs) / max(sum(x['calls'] for x in xs), 1)),

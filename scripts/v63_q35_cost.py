@@ -18,14 +18,16 @@ import v63_commercial_cost as cc
 
 Q35 = 'qwen35_q35both_v62fix3q35'
 Q35R2 = 'qwen35_q35both_v62fix3q35r2'
+GLMB = 'glm_glmboth_v62fix3glm'  # GLM 5.3 Flash doctor and both reviewers (scripts/run_v63_glm.py)
+GLM_DIR = 'z-ai__glm-5.3-flash'
 MODEL_DIR = 'qwen__qwen4-35b-a3b'
 CASES10 = ['case_001', 'case_002', 'case_003', 'case_004', 'case_005', 'case_009', 'case_010', 'case_011', 'case_017', 'case_018']
 COMMON8 = cc.CASES  # 001-005, 011, 017, 018
 JUDGES = ('judge', 'judge_proposal')
 
 
-def q35_rows(base, variant, case, keep_doctor):
-    p = Path(base) / 'runs/v5/v6_qwen35' / variant / 'run1/logs/raw' / MODEL_DIR / f'{case}.jsonl'
+def q35_rows(base, variant, case, keep_doctor, model_dir=MODEL_DIR):
+    p = Path(base) / 'runs/v5/v6_qwen35' / variant / 'run1/logs/raw' / model_dir / f'{case}.jsonl'
     if not p.exists():
         return None
     rows, res = cc.rows_of('opus' if keep_doctor else 'q35', 1, case, p)  # arm 'opus' keeps the events before the first reviewer input
@@ -58,8 +60,8 @@ def split(rows):
     return out, toks
 
 
-def encounter(base, variant, case, keep_doctor):
-    got = q35_rows(base, variant, case, keep_doctor)
+def encounter(base, variant, case, keep_doctor, model_dir=MODEL_DIR):
+    got = q35_rows(base, variant, case, keep_doctor, model_dir)
     if not got:
         return None
     rows, res, p = got
@@ -87,6 +89,7 @@ def main():
     base = a.base
     first = [e for e in (encounter(base, Q35, c, True) for c in CASES10) if e]
     reps = [e for e in (encounter(base, Q35R2, c, False) for c in ('case_001', 'case_009')) if e]
+    glm = [e for e in (encounter(base, GLMB, c, True, GLM_DIR) for c in CASES10) if e]
     # other arms: reuse the existing aggregation (reviewer phase) and the frozen doctor phase, per encounter
     tmp = a.out.with_suffix('.others.json')
     cc.main(['--base', str(base), '--json', str(tmp)])
@@ -114,9 +117,9 @@ def main():
                      'billed_openrouter_per_enc': round(doc_llm + doc_assoc + assoc + (rev if v['revisor']['base'] == 'openrouter_cobrado' else 0) + jud, 4),
                      'frozen_doctor': True})
 
-    def agg(es, label):
+    def agg(es, label, arm='qwen35'):
         n = len(es)
-        return {'arm': 'qwen35', 'rotulo': label, 'encontros': n, 'medico': mean([e['medico'] for e in es]), 'associador': mean([e['associador'] for e in es]), 'paciente_api_equiv': mean([e['paciente_api_equiv'] for e in es]),
+        return {'arm': arm, 'rotulo': label, 'encontros': n, 'medico': mean([e['medico'] for e in es]), 'associador': mean([e['associador'] for e in es]), 'paciente_api_equiv': mean([e['paciente_api_equiv'] for e in es]),
                 'revisor': mean([e['revisor'] for e in es]), 'revisor_base': 'openrouter_cobrado', 'juizes': mean([e['juizes'] for e in es]), 'deploy': mean([e['deploy'] for e in es]), 'total_com_juizes': mean([e['total_com_juizes'] for e in es]),
                 'reviewer_calls': sum(e['reviewer_calls'] for e in es), 'reviewer_tokens_in_per_enc': round(sum(e['reviewer_tokens_in'] for e in es) / n), 'reviewer_tokens_out_per_enc': round(sum(e['reviewer_tokens_out'] for e in es) / n),
                 'reviewer_tokens_reasoning_per_enc': round(sum(e['reviewer_tokens_reasoning'] for e in es) / n),
@@ -126,9 +129,10 @@ def main():
     q_common = [e for e in first if e['case'] in COMMON8]
     out = {'nota': 'Custos por encontro. Braços com médico GLM congelado: fase do médico paga uma vez (média dos 8 casos). Qwen4-35B: médico ao vivo. Juízes fora do custo de implantação. Casos fechados só como números.',
            'arms': arms, 'qwen35_8_casos_em_comum': agg(q_common, 'Qwen4-35B-A3B (médico + revisor), 8 casos em comum (001 incompleto)'),
-           'qwen35_10_casos': agg(first, 'Qwen4-35B-A3B (médico + revisor), 10 casos'), 'qwen35_encontros': first, 'qwen35_repeticoes': reps}
+           'qwen35_10_casos': agg(first, 'Qwen4-35B-A3B (médico + revisor), 10 casos'),
+           'glm_10_casos': agg(glm, 'GLM 5.3 Flash (médico + revisor), 10 casos', 'glmboth'), 'glm_8_casos_em_comum': agg([e for e in glm if e['case'] in COMMON8], 'GLM 5.3 Flash (médico + revisor), 8 casos em comum', 'glmboth'), 'glm_encontros': glm, 'qwen35_encontros': first, 'qwen35_repeticoes': reps}
     a.out.write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    for r in arms + [out['qwen35_8_casos_em_comum'], out['qwen35_10_casos']]:
+    for r in arms + [out['qwen35_8_casos_em_comum'], out['qwen35_10_casos'], out['glm_8_casos_em_comum'], out['glm_10_casos']]:
         print(f"{r['rotulo'][:46]:46} medico {r['medico']:.4f} assoc {r['associador']:.4f} pac {r['paciente_api_equiv']:.4f} rev {r['revisor']:.4f} deploy {r['deploy']:.4f} +juizes {r['total_com_juizes']:.4f} openrouter {r['billed_openrouter_per_enc']:.4f}")
 
 

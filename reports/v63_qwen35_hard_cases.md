@@ -104,3 +104,41 @@ Leitura da análise do Opus (automática, sem revisão médica, uma execução p
 - Os juízes automáticos foram lenientes: não captaram erros de mecanismo nem diferenças de completude, e as duas falhas de JSON escondem conteúdo provavelmente correto. Então "correto" e "incorreto" não medem a qualidade do raciocínio.
 
 Custo da análise: pela assinatura (Opus 5.5 high), equivalente de API de US$ 6,60 para 10 chamadas por caso e a síntese; nada no OpenRouter. Artifact: páginas "Custos v6.3: 35B vs outros" e "Raciocínio do 35B vs Qwen 4 Max".
+
+## Notas de 1 a 5 de quem fez o papel de médico (04-12-2026)
+`scripts/likert_proposals.py`: mesma rubrica, mesmos juízes e mesmo código das notas do revisor (`src/mira_v6/judge_likert.py`), aplicados à proposta, isto é, ao diagnóstico que o médico registrou antes de qualquer revisor. Juiz 1 = Gemini 3.1 Pro (OpenRouter), juiz 2 = Claude Sonnet 5.5 (assinatura); só veem a referência e a proposta. Médicos: Qwen4-35B-A3B (10 casos, primeira execução) e GLM 5.3 Flash (fase do médico do braço GLM: congelada nos 8 casos, ao vivo em 009 e 010). Proposta vazia (o médico não chegou a registrar diagnóstico) não vai aos juízes e vale 1 pela definição da escala.
+
+**Correção (04-12-2026):** a primeira versão desta seção usava, para o GLM, propostas de um braço mais antigo (`glm_both_q1`), não dos encontros que os outros revisores e o braço GLM desta comparação realmente usaram (fase do médico congelada; no 004, por exemplo, o encontro antigo não registrou diagnóstico e o usado registrou). Valores abaixo vêm dos encontros usados de fato; a conclusão anterior de "empate" estava errada.
+
+| Médico | Casos | Média j1 / j2 | Notas 4 ou 5 (j1 / j2) | Sem proposta |
+|---|---|---|---|---|
+| Qwen4-35B | 10 | 2,80 / 2,70 | 5 / 4 | 2 (001 e 010, encontros de 40 e 45 chamadas) |
+| Qwen4-35B, 8 casos sem 009 e 010 | 8 | 3,25 / 3,12 | 5 / 4 | — |
+| GLM 5.3 Flash | 10 | 3,90 / 3,60 | 7 / 7 | 0 |
+| GLM 5.3 Flash, 8 casos sem 009 e 010 | 8 | 3,88 / 3,75 | 6 / 6 | 0 |
+
+O GLM como médico fica à frente: o 35B empata em 004 e 005, tem um ponto a mais só no juiz 2 em 003 e fica à frente no 011 (2 / 2 contra 1 / 1); o GLM fica à frente em 001, 002 (juiz 2), 009, 010, 017 e 018. No 009 e no 010 o médico GLM jogou ao vivo (sem fase congelada). O 35B não registrou diagnóstico nos encontros de 40 e 45 chamadas (001, 010) e errou por completo 009 e 017. O revisor 35B levantou o texto final em 017 (1 para 4 / 3), 010 (1 para 2 / 2) e 003 (4 / 5 para 5 / 5), subiu um ponto no juiz 2 em 002 e 005, manteve 004 e 018 e piorou o 011 no juiz 2 (2 para 1). Notas por caso (incluindo fechados) só no artifact privado; justificativas em `runs/v5/v6_qwen35/likert_doctor.json` (ignorado pelo Git; as do braço antigo ficam sob a chave `glm_doctor`).
+
+Custo: US$ 0,0984 do juiz 1 no OpenRouter (15 julgamentos), atribuído ao ledger do braço pela diferença estável da conta (antes: conta = ledger = US$ 0,4726; três medições finais iguais; backup `budget_before_likert_doctor_attribution.sqlite`). Ledger do braço = conta: US$ 0,5709 de US$ 1,40.
+
+Custo da correção: US$ 0,0746 (finais do GLM, 10 casos, mais 2 propostas ao vivo) e US$ 0,0523 (regradeação das 8 propostas) do juiz 1 no OpenRouter, atribuídos ao ledger do braço pela diferença estável da conta (backups `budget_before_likert_glm_attribution.sqlite` e `budget_before_likert_glm_arm_doctor_attribution.sqlite`).
+
+## GLM 5.3 Flash como médico e como revisor, contra o Qwen4-35B (04-12-2026, a pedido)
+`scripts/run_v63_glm.py` (variante `glm_glmboth_v62fix3glm`, ledger `runs/v5/v6_qwen35`). Nos 8 casos com fase do médico congelada (001–005, 011, 017, 018) o médico GLM é reaproveitado sem gasto novo e os dois estágios de revisão rodam ao vivo com o GLM (esforço alto, 16 mil tokens); nos 009 e 010 o GLM joga o encontro inteiro ao vivo (política original do médico). Uma execução por caso, sem repetição.
+
+| | GLM (médico + revisor) | Qwen4-35B (médico + revisor) |
+|---|---|---|
+| Aceitos pelo juiz binário | 8 de 10 (rejeitados 010, 011) | 6 de 10 (rejeitados 010, 011; falhas de formato 001, 009) |
+| Nota final média j1 / j2 | 4,00 / 3,70 (10 casos) | 3,88 / 3,62 (8 terminados); 3,30 / 3,10 contando as 2 falhas como 1 |
+| Nota da proposta do médico j1 / j2 | 3,90 / 3,60 | 2,80 / 2,70 |
+| Falhas de formato no revisor | 0 em 29 chamadas | 2 (001, 009), 001 repetido |
+| Implantação por encontro | US$ 0,118 | US$ 0,139 |
+| Revisor por encontro | US$ 0,0040 | US$ 0,0081 |
+| Cobrado no OpenRouter por encontro | US$ 0,0256 | US$ 0,0384 |
+| Raciocínio do revisor por chamada (8 comuns) | 1.059 tokens | 6.289 tokens |
+
+O 010 é o caso mais informativo: a proposta do médico GLM foi correta (5 / 4) e o revisor GLM a piorou para 2 / 1; no 011 os dois erraram desde a proposta. O revisor GLM corrigiu propostas erradas em 001 e 003. Confusões: esforço e teto de tokens do revisor diferentes (alto/16 mil contra máximo/32 mil), médico GLM congelado em 8 casos e ao vivo em 2, médico do 35B sempre ao vivo, uma execução por caso, juízes de LLM, sem revisão médica; n = 10 não estabelece diferença.
+
+**Erro registrado:** as duas primeiras execuções "GLM em 009 e 010" (variante `glm_q35both_v62fix3q35`) usaram por engano o 35B como médico (mapeamento `--doctor glm` errado em `run_v63_qwen35.py`, opção removida). Descartadas da comparação, marcadas com `INVALID.md`; custo em torno de US$ 0,03 por caso permanece no ledger. As oito execuções com médico congelado falharam na primeira tentativa por falta das linhas de replay no ledger do braço (nenhuma chamada paga foi feita); foram inseridas 155 linhas settled de custo zero com referência ao ledger de origem (backup `budget_before_frozen_replay_rows.sqlite`) para não contar o custo duas vezes.
+
+Ledger do braço = conta: US$ 0,9169 de US$ 1,40 (restam US$ 0,483).
