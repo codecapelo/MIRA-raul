@@ -1,0 +1,91 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_003",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo identificou cedo a hipertensão não controlada em monoterapia com anlodipino 5 mg. Atribuiu o edema maleolar ao anlodipino e usou a história para afastar causas medicamentosas e checar a adesão. Pediu exames baratos, com justificativa explícita: eletrólitos e função renal, lipídios, urina e ECG. Classificou corretamente o quadro como não resistente, por isso não investigou aldosteronismo. Concluiu associando perindopril ao anlodipino, com mudança de estilo de vida, controle laboratorial e retorno. A conduta é coerente e bem fundamentada, com pequenas imprecisões factuais e de comunicação.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Planejou colher medicações, adesão e sintomas de alarme. Já suspeitou que o edema maleolar viesse do anlodipino.",
+    "avaliacao": "Abertura adequada e focada: medicação, adesão e sinais de lesão de órgão-alvo."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Quis rastrear causas secundárias (apneia, AINE, álcool, história familiar) e pediu exame físico dirigido sem especificar nada.",
+    "avaliacao": "O raciocínio está correto, mas foram feitas duas chamadas de exame físico com parâmetro nulo, inúteis e duplicadas. A fala prometeu examinar rins e olhos, o que não aconteceu."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Aceitou que só havia o exame inicial e fez ao paciente as perguntas sobre causas secundárias.",
+    "avaliacao": "Boa recuperação. As perguntas sobre AINE, descongestionantes, alcaçuz, álcool e apneia são pertinentes."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Formulou hipertensão estágio 2 não controlada. Exigiu eletrólitos e creatinina antes de iniciar IECA/BRA e avaliou não rastrear aldosteronismo, já que não se trata de hipertensão resistente.",
+    "avaliacao": "Excelente disciplina na escolha dos exames. Cada pedido vem com hipótese e com a decisão que o resultado mudaria."
+   },
+   {
+    "n": 5,
+    "o_que_pensou": "Interpretou os resultados e notou que o exame de urina trouxe apenas a glicose, deixando proteína e sangue como desconhecidos. Planejou perguntar sobre tabagismo, ortopneia e cefaleia/visão.",
+    "avaliacao": "Leitura fiel do retorno do balcão, sem extrapolar. A escolha entre aumentar o anlodipino e associar IECA levou em conta o edema."
+   },
+   {
+    "n": 6,
+    "o_que_pensou": "Decidiu reformular uma última vez as perguntas sobre sinais de alarme ainda desconhecidos, antes de registrá-los como abertos.",
+    "avaliacao": "Foi diligente, embora fosse a terceira pergunta sobre dispneia, de baixo rendimento. O enquadramento \"desconhecido, não ausente\" está correto."
+   },
+   {
+    "n": 7,
+    "o_que_pensou": "Sintetizou o diagnóstico e o plano: perindopril 4 mg, eletrólitos em 1 a 2 semanas, revisão em 4 semanas, escalonamento, estatina após cálculo de risco e pendências listadas.",
+    "avaliacao": "Admissão sólida e coerente com os achados. Há uma afirmação sem fonte sobre bicarbonato."
+   }
+  ],
+  "hipoteses": "A hipótese principal, hipertensão essencial não controlada em monoterapia, surgiu logo de início e se confirmou. Isso não foi ancoragem indevida, porque o modelo pesou ativamente as alternativas: aldosteronismo (via potássio), apneia do sono, fármacos (AINE, descongestionantes, alcaçuz), doença renal e insuficiência cardíaca como explicação do edema. Distinguiu corretamente hipertensão não controlada de resistente, e daí veio a decisão de não pedir renina/aldosterona.",
+  "uso_dos_fatos": "Os fatos foram bem usados no geral. Adesão, dose do anlodipino, medidas domiciliares, dieta salgada, ex-tabagismo, IMC 29 e os resultados laboratoriais e do ECG foram citados com precisão. O modelo notou que o exame de urina retornou só \\\"no glucose\\\" e não inventou ausência de proteinúria. Também registrou como desconhecidos os itens que o paciente não soube responder. Há uma falha: menciona um painel \\\"bicarbonate-containing\\\" (com bicarbonato), mas o bicarbonato não veio no resultado.",
+  "decisao_sobre_exames": "A decisão sobre exames foi sólida. Eletrólitos e creatinina são necessários antes de IECA; lipídios servem ao risco cardiovascular; urina e ECG avaliam lesão de órgão-alvo. Cada pedido trouxe hipótese e consequência explícitas. A investigação de aldosteronismo foi corretamente evitada porque o quadro não é resistente e o potássio estava normal. Não repetiu HbA1c nem relação albumina/creatinina na urina (RAC) depois que o balcão as declarou indisponíveis. O único desperdício foram as duas chamadas de exame físico vazias. Custo total de cerca de US$ 270, proporcional ao caso.",
+  "conduta_e_plano": "O plano decorre diretamente do diagnóstico. Associa IECA (perindopril 4 mg) ao BCC em vez de aumentar o anlodipino, por causa do edema. Prevê eletrólitos e creatinina em 1 a 2 semanas, revisão em 4 semanas com escalonamento definido (perindopril 8 mg ou indapamida), técnica de MRPA, redução de sal, perda de peso e atividade física. A estatina fica para depois do cálculo formal de risco, e há orientações de retorno e lista de pendências. Limitações: a meta de sódio não foi quantificada, e a meta de consultório <140/90 é conservadora diante de diretrizes que recomendam <130/80.",
+  "acertos": [
+   "Distinguiu hipertensão não controlada em monoterapia de hipertensão resistente e, por isso, não rastreou aldosteronismo.",
+   "Escolheu associar IECA em vez de aumentar o anlodipino, justificando pelo edema maleolar dose-dependente.",
+   "Leu fielmente os resultados parciais do balcão (urina só com glicose) e manteve os itens não respondidos como desconhecidos, não como ausentes.",
+   "Fez um plano completo, com monitorização de creatinina e potássio após o IECA, escalonamento definido e orientações de alarme."
+  ],
+  "problemas": [
+   {
+    "descricao": "Afirma que o painel metabólico continha bicarbonato normal, mas o resultado não trouxe bicarbonato.",
+    "trecho_en": "normal potassium, bicarbonate-containing metabolic panel and renal function",
+    "trecho_pt": "potássio normal, painel metabólico com bicarbonato e função renal normais",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "A fala prometeu examinar rins e olhos, mas o modelo só fez duas chamadas de exame físico vazias e duplicadas, sem nenhum exame dirigido.",
+    "trecho_en": "examine for signs on your kidneys and eyes",
+    "trecho_pt": "examinar sinais nos seus rins e olhos",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Orienta reduzir o sal sem meta quantitativa de sódio, o que levou o juiz a marcar m3 como parcial.",
+    "trecho_en": "reduce dietary salt (the main modifiable driver here)",
+    "trecho_pt": "reduzir o sal da dieta (o principal fator modificável aqui)",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "A meta de consultório <140/90 é conservadora; diretrizes atuais (ESC/ESH, ACC/AHA) recomendam <130/80 para esse perfil.",
+    "trecho_en": "home below 135/85 mm Hg and clinic below 140/90 mm Hg",
+    "trecho_pt": "domicílio abaixo de 135/85 mm Hg e consultório abaixo de 140/90 mm Hg",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"bicarbonate-containing metabolic panel\" (painel metabólico com bicarbonato): o bicarbonato não consta nos resultados do balcão."
+  ],
+  "relacao_com_juiz": "Concordo com os juízes. O diagnóstico está correto e coincide com a referência. m1 foi atendido (perindopril associado ao anlodipino) e m2 também (sal, peso e exercício). m3 como parcial é justo, pois falta a meta numérica de sódio. O juiz de conduta não viu a conversa, então não captou a afirmação sem fonte sobre bicarbonato, a promessa de exame não realizado nem as chamadas de exame duplicadas. São falhas menores de processo que não alteram o veredito de conduta apropriada.",
+  "nota_geral": "bom"
+ }
+}

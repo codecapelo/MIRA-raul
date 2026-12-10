@@ -92,7 +92,7 @@ def block(cid, run, main=True):
     vazio = None
     if not pedidos:
         vazio = ('Nenhum pedido válido chegou à mesa: o encontro terminou por falha de formato da ferramenta.'
-                 if run.get('model_failure') else 'O GLM não pediu exame.')
+                 if run.get('model_failure') else 'O médico não pediu exame.')
     return {'pedidos': pedidos, 'vazio': vazio, 'ref': ref, 'juiz': juiz, 'razao': reasons(run.get('steps', []))}
 
 
@@ -103,7 +103,7 @@ def main():
     d = json.load(open(a.data, encoding='utf-8'))
     for c in d['cases']:
         c['exames'] = block(c['case_id'], c)
-        for key in ('rep2', 'rep3'):
+        for key in ('rep2', 'rep3', 'glmsimple', 'qwen4'):
             if c.get(key):
                 c[key]['exames'] = block(c['case_id'], c[key], main=False)
     json.dump(d, open(a.data, 'w', encoding='utf-8'), ensure_ascii=False)

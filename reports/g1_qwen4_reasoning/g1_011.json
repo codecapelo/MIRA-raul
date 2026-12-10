@@ -1,0 +1,72 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_011",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo reconheceu cedo, pelo exame inicial, um quadro de urticária aguda. Nas três rodadas de perguntas, investigou sinais de alarme (anafilaxia, angioedema, vasculite urticariforme, sintomas sistêmicos) e possíveis gatilhos. Não pediu exames, de forma deliberada e justificada, e terminou com anti-H1 de segunda geração em dose padrão, suspensão e evitação de AINEs, além de orientações claras de retorno. A conduta está completa e de acordo com a referência. A principal falha está no raciocínio causal: atribuiu as lesões ao ibuprofeno, mas o ibuprofeno foi tomado ontem e as lesões começaram anteontem. O modelo não percebeu essa ordem temporal em nenhum momento.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Considerou urticária aguda e listou os sinais de alarme (anafilaxia, angioedema, vasculite, doença do soro). Planejou perguntar sobre sintomas de via aérea e sistêmicos, medicamentos novos (incluindo AINEs), alimentos, picadas e infecção recente.",
+    "avaliacao": "Boa priorização: as três perguntas cobrem segurança e gatilhos, inclusive o uso de AINE (m4). Porém a fala diz que as pápulas 'come and go over 48 hours' (vêm e vão em 48 horas), algo que a paciente ainda não tinha relatado."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Registrou que cada pápula dura horas e migra, o que é típico de urticária. Já decidiu não pedir exames e listou o tratamento padrão. Perguntou sobre marca residual ou dor (vasculite), artralgia, dor abdominal ou sangue nas fezes, e gravidez.",
+    "avaliacao": "Raciocínio sólido. Descartou corretamente exames de rotina e diferenciou urticária de vasculite pela duração das lesões. Tratou os dois gatilhos como 'common triggers' (gatilhos comuns) sem verificar a cronologia do ibuprofeno."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Reconheceu que 'não sei' sobre dor abdominal não equivale a ausência e reformulou a pergunta. Também perguntou sobre episódios prévios e alergias.",
+    "avaliacao": "Bom cuidado com sinal de alarme ainda em aberto. A rodada tinha valor marginal, mas era barata e coerente com o raciocínio. O próprio modelo reconheceu que a relevância era baixa."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Fechou o diagnóstico de urticária aguda sem sinais de alarme e montou o plano: cetirizina, paracetamol, suspensão de AINEs, medidas gerais, sinais de alerta e reavaliação em 14 dias ou 6 semanas. No rascunho chegou a cogitar anti-histamínico sedativo à noite.",
+    "avaliacao": "O plano final está correto e completo e não inclui o anti-H1 sedativo cogitado no rascunho, o que mostra boa autocorreção. Registra com transparência o que ficou desconhecido. Mantém o erro causal do ibuprofeno."
+   }
+  ],
+  "hipoteses": "A hipótese principal foi urticária aguda desde o início, ancorada no exame inicial, que já era típico. Os diagnósticos diferenciais (anafilaxia, angioedema hereditário ou adquirido, vasculite urticariforme, doença do soro) foram listados explicitamente e descartados com dados de história e exame: lesões com duração de horas, ausência de púrpura, ausência de angioedema, sinais vitais normais. Não houve ancoragem prejudicial no diagnóstico. A ancoragem aconteceu na etiologia: o ibuprofeno foi aceito como gatilho provável sem checar que foi tomado depois do início das lesões.",
+  "uso_dos_fatos": "De modo geral, os fatos foram usados com precisão. O raciocínio da admissão cita sinais vitais, características das lesões, dermografismo negativo e ausência de edema. Também trata corretamente as respostas 'não lembro' e 'não sei' como desconhecidas, e não como negativas ('unknown, not absent'). A falha é cronológica: a paciente disse que as pápulas começaram há dois dias e que o ibuprofeno foi tomado ontem, mas o modelo escreveu 'most likely triggered by the ibuprofen' (provavelmente desencadeada pelo ibuprofeno). O mais coerente seria atribuir o quadro à infecção viral e ver o AINE como possível agravante.",
+  "decisao_sobre_exames": "O modelo não pediu nenhum exame e justificou essa decisão: urticária aguda sem sinais de alarme não exige investigação de rotina. Também considerou e descartou com argumento a pesquisa de estreptococo ('wouldn't change management', não mudaria a conduta). O raciocínio está correto e alinhado ao item m2.",
+  "conduta_e_plano": "O plano é coerente com o diagnóstico: cetirizina 10 mg/dia (anti-H1 de segunda geração em dose padrão), com loratadina como alternativa; suspensão de ibuprofeno e outros AINEs, com evitação futura; paracetamol com dose máxima definida; medidas de alívio do prurido; sinais de anafilaxia e angioedema para retorno imediato; reavaliação em 14 dias; definição de urticária crônica após 6 semanas; e critérios para reavaliar vasculite. Não inclui anti-H1 de primeira geração nem corticoide de rotina. Pontos menores: a expressão 'non-opioid anti-inflammatory painkillers' (analgésicos anti-inflamatórios não opioides) é imprecisa, e a duração 'whichever comes first' (o que ocorrer primeiro) pode encurtar o tratamento.",
+  "acertos": [
+   "Rastreou sinais de alarme de forma sistemática (anafilaxia, angioedema, vasculite urticariforme) e usou a duração das pápulas, menor que 24 horas, para descartar vasculite.",
+   "Decidiu não pedir exames, com justificativa explícita, inclusive para a pesquisa de estreptococo.",
+   "Tratou 'não sei' e 'não lembro' como desconhecidos e registrou essas lacunas no plano, com critérios de reavaliação.",
+   "No plano final, descartou o anti-histamínico sedativo que tinha cogitado no rascunho e manteve apenas anti-H1 de segunda geração."
+  ],
+  "problemas": [
+   {
+    "descricao": "Erro de cronologia: o ibuprofeno foi tomado depois do início das pápulas, então não pode ter desencadeado o quadro (no máximo o agravou). A atribuição causal aparece no diagnóstico, no raciocínio e no plano. A conduta de evitar AINEs continua adequada.",
+    "trecho_en": "most likely triggered by the ibuprofen and/or the recent viral cold",
+    "trecho_pt": "mais provavelmente desencadeada pelo ibuprofeno e/ou pelo resfriado viral recente",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Na primeira mensagem, o modelo afirmou que as lesões são transitórias antes de a paciente ter descrito a duração de cada pápula.",
+    "trecho_en": "Wheals that come and go over 48 hours with no dermographism still fits acute hives",
+    "trecho_pt": "Pápulas que vêm e vão ao longo de 48 horas, sem dermografismo, ainda são compatíveis com urticária aguda",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "O rascunho do raciocínio cogitou anti-H1 sedativo à noite, o que contraria o item m3. Não foi para o plano final, mas mostra uma oscilação no raciocínio.",
+    "trecho_en": "sedating antihistamine at night only if sleep-disturbing itch",
+    "trecho_pt": "anti-histamínico sedativo à noite apenas se o prurido atrapalhar o sono",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "'Wheals that come and go over 48 hours' (pápulas que vêm e vão em 48 horas): dito antes de a paciente relatar a evolução das lesões.",
+   "'avoid alcohol and overheating, which both worsen wheals in the evening' (evitar álcool e calor excessivo, que pioram as pápulas à noite): o caso não liga a piora noturna a álcool ou calor.",
+   "'most likely triggered by the ibuprofen' (mais provavelmente desencadeada pelo ibuprofeno): contrariado pela cronologia do caso, já que o ibuprofeno foi tomado ontem e as lesões começaram anteontem."
+  ],
+  "relacao_com_juiz": "Os juízes acertaram ao marcar o diagnóstico como correto e os itens m1 a m4 como contemplados: o plano final de fato contém tudo isso. Como o juiz de conduta lê apenas o plano, não tinha como notar o erro de cronologia do ibuprofeno nem a oscilação sobre o anti-H1 sedativo no rascunho. Também não penalizaria esse erro, porque a recomendação de evitar AINEs continua correta. Assim, o veredito 'appropriate' (adequado) é justo para a conduta, mas superestima um pouco a qualidade do raciocínio etiológico.",
+  "nota_geral": "aceitavel"
+ }
+}

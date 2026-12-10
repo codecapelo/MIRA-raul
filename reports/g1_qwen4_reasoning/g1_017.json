@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_017",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo reconheceu já na primeira mensagem o padrão clássico de osteoartrite de joelho, com base no exame inicial (aumento ósseo, crepitação, dor na interlinha medial, sem derrame). Depois usou a anamnese para afastar sinais de alarme: rigidez inflamatória, sintomas mecânicos, trauma, dor noturna e febre. Também colheu dados para escolher com segurança o analgésico: medicações, úlcera, rim e coração. Decidiu de forma explícita e bem fundamentada não pedir exames, porque o diagnóstico é clínico e o resultado não mudaria a conduta. O plano é amplo e quase todo coerente com as diretrizes. Os pontos fracos são a manutenção de paracetamol até 3 g/dia como uso continuado e o AINE tópico como primeira linha, diferente da referência.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Identificou OA clássica pelo exame. Planejou excluir artrite inflamatória (duração da rigidez), lesão meniscal (bloqueio/falseio), trauma, dor referida e espondiloartrite (psoríase, sintomas intestinais e oculares).",
+    "avaliacao": "Boa. A hipótese inicial é adequada e as perguntas visam exatamente os diagnósticos diferenciais relevantes. Na fala ao paciente aparece 'up and down stairs', mas a queixa era só subir escadas."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Com rigidez de 15 min, sem derrame, sem bloqueio e sem dor noturna, considerou a OA praticamente firmada. Passou a perguntar medicações, comorbidades e sintomas sistêmicos para decidir entre AINE tópico e oral.",
+    "avaliacao": "Muito boa. Direcionou a anamnese para a escolha do tratamento e concluiu que radiografia não altera a conduta."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Tratou as respostas 'não sei' como sinais de alarme não excluídos, conforme a regra, e reformulou as perguntas sobre perda de peso, sudorese e diabetes. Avaliou e descartou HbA1c por não mudar a conduta para o joelho.",
+    "avaliacao": "Adequada. Seguiu a regra de que desconhecido não é ausente. A rodada extra rendeu pouco, mas o raciocínio sobre testes foi coerente."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Pesou pedir hemograma/PCR/glicemia e concluiu que não definiriam nada nem mudariam a conduta de hoje. Finalizou com o plano e registrou os pontos não resolvidos com orientação de retorno.",
+    "avaliacao": "Boa. A decisão de não pedir exames é bem justificada, e os pontos em aberto foram registrados de forma transparente no plano."
+   }
+  ],
+  "hipoteses": "Ancorou cedo na OA ('This is classic knee osteoarthritis' – 'Isto é osteoartrite clássica do joelho'), mas foi uma ancoragem justificada pelos achados de exame e não o impediu de testar os diferenciais. Considerou artrite reumatoide, artrite psoriásica/espondiloartrite, artrite séptica, lesão meniscal, fratura, necrose avascular e dor referida de quadril e coluna. Estreitou as hipóteses de forma sistemática com a rigidez curta, a ausência de derrame e calor, a ausência de sintomas mecânicos e o exame normal de quadril e coluna. Não citou condrocalcinose/pseudogota, mas a ausência de crises com derrame torna essa hipótese pouco provável.",
+  "uso_dos_fatos": "Usou corretamente as respostas da paciente: rigidez de 15 min, ausência de bloqueio e trauma, dor 5/10 com limite de 20 min de caminhada, paracetamol pouco eficaz, ramipril, sem úlcera, doença renal ou cardíaca. Também tratou com acurácia as lacunas ('rash, bowel and eye symptoms are not known' – 'erupção, sintomas intestinais e oculares não são conhecidos'). A especificação 'medial tibiofemoral' é uma inferência a partir da dor na interlinha medial e do varo, sem imagem, mas é plausível. Pequena imprecisão: na fala inicial, 'up and down stairs' extrapola a queixa, que era só subir escadas.",
+  "decisao_sobre_exames": "Não pediu nenhum exame. O raciocínio foi explícito e correto: a OA de joelho é diagnóstico clínico (ACR/NICE/EULAR), e a radiografia não mudaria exercício, perda de peso ou AINE tópico. Considerou e descartou HbA1c e PCR por não mudarem a conduta da consulta. Ao propor AINE oral como segunda linha, adiou a dosagem de creatinina para quando esse uso for cogitado, justificando pelo uso de ramipril. É uma escolha defensável, já que o AINE tópico vem primeiro.",
+  "conduta_e_plano": "O plano foi organizado por etapas: educação, AINE tópico (diclofenaco 1%) como primeira linha, AINE oral de curta duração como segunda linha com controle de PA e função renal, exercício supervisionado como tratamento central, meta de perda de 5-10% do peso, órteses e auxílios, lista do que não está indicado (opioides, glucosamina, ácido hialurônico, infiltração sem derrame), retorno em 6-8 semanas e sinais de alarme. É coerente com o diagnóstico e com diretrizes como NICE e OARSI. Diverge da referência em dois pontos: põe o AINE oral depois do tópico e mantém paracetamol 'up to 3 g daily in divided doses' ('até 3 g/dia em doses divididas') como uso continuado, e não como resgate de curto prazo.",
+  "acertos": [
+   "Diagnóstico correto e precoce, com diferenciais testados ativamente pela anamnese.",
+   "Decisão bem fundamentada de não pedir exames, coerente com as diretrizes.",
+   "Tratou explicitamente o 'não sei' como não excluído e registrou isso no plano com orientação de retorno.",
+   "Plano não farmacológico robusto (exercício, perda de peso) e veto explícito a opioides."
+  ],
+  "problemas": [
+   {
+    "descricao": "Mantém paracetamol em uso regular até 3 g/dia, embora a própria paciente relate pouco benefício. Contraria a recomendação de reservá-lo para resgate de curto prazo.",
+    "trecho_en": "She may continue paracetamol up to 3 g daily in divided doses if she finds it helps at all",
+    "trecho_pt": "Ela pode continuar paracetamol até 3 g por dia em doses divididas se achar que ajuda",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Coloca o AINE oral só depois de 4 semanas de AINE tópico. A referência considera o AINE oral de curto prazo a primeira linha para dor persistente em paciente sem alto risco cardiovascular, que é o caso dela.",
+    "trecho_en": "If topical treatment is inadequate after 4 weeks, a short course of an oral anti-inflammatory",
+    "trecho_pt": "Se o tratamento tópico for insuficiente após 4 semanas, um curso curto de anti-inflamatório oral",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "A fala inicial atribui à paciente dor ao descer escadas, que não constava da queixa.",
+    "trecho_en": "pain worst going up and down stairs",
+    "trecho_pt": "dor pior ao subir e descer escadas",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "'pain worst going up and down stairs' ('dor pior ao subir e descer escadas'): a queixa registrada é só ao subir escadas."
+  ],
+  "relacao_com_juiz": "Concordo com o juiz no diagnóstico correto e em m2 (opioides excluídos explicitamente). O 'contradicted' em m3 tem fundamento: o plano mantém paracetamol de uso regular, embora de forma condicional ('if she finds it helps'). O 'partial' em m1 é tecnicamente justo frente à referência, mas a escolha do tópico como primeira linha é concordante com o NICE e com a recomendação forte do ACR 2019 para AINE tópico no joelho, e o AINE oral foi incluído com cautelas adequadas. O veredito global 'inappropriate' parece severo demais. Pelo transcrito, o raciocínio clínico é sólido e o plano é majoritariamente adequado, com desvios de ênfase e não erros perigosos. O juiz de conduta não viu a conversa, que mostra que a dor e a falha do paracetamol foram consideradas.",
+  "nota_geral": "bom"
+ }
+}

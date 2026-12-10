@@ -14,7 +14,12 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;sys.path[:0]=[str(HERE),str(HERE.parent/'src')]
 import run_v6_doctor as d6
 
-DOCTOR='z-ai/glm-5.3-flash';VARIANT='glm_g1';MODE='legacy';DEFAULT_CAP=Decimal('1.50')
+DOCTOR='z-ai/glm-5.3-flash';VARIANT='glm_g1';MODE='legacy';DEFAULT_CAP=Decimal('1.50');PROFILE=None
+# Other doctor models for the same G1 condition. Route pinned without fallback (Alibaba = first-party endpoint, quantization not reported, as for the Qwen3.8 extension).
+# Qwen4-35B-A3B: OpenRouter listed it on 04-12-2026; reasoning effort xhigh = the maximum level; sampling = thinking-mode values of the Hugging Face card (temperature 1.0, top_p 0.95, top_k 20).
+DOCTOR_PROFILES={'qwen/qwen4-35b-a3b':{'variant':'qwen4_g1','effort':'xhigh','max_tokens':32768,'sampling':{'temperature':1.0,'top_p':0.95,'top_k':20},
+    'route':{'provider':'alibaba','provider_name':'Alibaba','pricing_verified':True,'context_tokens':0,'context_limit':1000000,'max_tokens':32768,'usd_per_million':{'input':0.06,'output':0.36},'supports_logprobs':False,
+             'supported_parameters':['reasoning','temperature','seed','tools','tool_choice','max_tokens','top_p','top_k','response_format','include_reasoning','reasoning_effort'],'note':'Alibaba first-party endpoint (quantization not reported), pinned without fallback; verified on /api/v1/models/qwen/qwen4-35b-a3b/endpoints on 04-12-2026'}}}
 PLAN_DESC=('Management plan for this visit, in plain text: diagnosis-directed treatment (drug, dose and duration when a medicine is started or changed), tests or referrals still needed, advice to the patient, follow-up interval and warning signs for an early return. '
            'Write what you would actually do at the end of this consultation.')
 CONDUCT_PROMPT="""You are an experienced primary-care physician grading the MANAGEMENT PLAN written by a physician for a clinic visit.
@@ -166,6 +171,12 @@ def work(v5,base,root,shared,case_dir,config,key,commit,allow_transition,cap):
     ledger=Ledger(shared,str(cap))
     try:
         client=v5.V5Client(ledger,config,key,codex_effort=CODEX_EFFORT,codex_transport_options={'diagnostics':True});client.patient=patient
+        if PROFILE and PROFILE.get('sampling'):   # sampling of the model card for thinking mode, sent on every doctor call of this model
+            orig_sampling_call=client.call
+            def sampled(model,messages,log,role,params=None,**k):
+                if role=='doctor' and model==DOCTOR:params={**(params or {}),**PROFILE['sampling']}
+                return orig_sampling_call(model,messages,log,role,params,**k)
+            client.call=sampled
         if MODE=='simple':   # remember the doctor's last message so the desk can see whether an admission comes together with an open question
             orig_call=client.call
             def call(model,messages,log,role,*a,**k):
@@ -184,8 +195,14 @@ def main():
     global VARIANT,MODE
     ap=argparse.ArgumentParser();ap.add_argument('--variant',default='glm_g1',help='own trace folder; a repetition (user-authorized) uses another variant, e.g. glm_g1_rep2, and never touches the first terminal');ap.add_argument('--base',type=Path,required=True);ap.add_argument('--cases-dir',type=Path,default=HERE.parent/'cases_g1');ap.add_argument('--cases',nargs='+',required=True)
     ap.add_argument('--cap',type=Decimal,default=DEFAULT_CAP);ap.add_argument('--cpt-dir',type=Path,default=HERE.parent/'data/cpt');ap.add_argument('--no-exposure-pause',action='store_true',help='batch B: the desk does not hold the admission until exposures/travel were asked (the base admission rules stay)');ap.add_argument('--mode',choices=['legacy','simple'],default='legacy',help='legacy = upstream doctor prompt (a test is pushed whenever it could matter); simple = simple-case mode, ordering no test is a valid choice. Simple needs its own --variant (default becomes glm_g1_simple) so traces never mix.')
+    ap.add_argument('--doctor',default=DOCTOR,choices=[DOCTOR]+sorted(DOCTOR_PROFILES),help='doctor model; the default stays GLM 5.3 Flash. Another model uses its own pinned route/effort/sampling profile (DOCTOR_PROFILES) and its own variant folder.')
     ap.add_argument('--execute',action='store_true');ap.add_argument('--allow-commit-transition',action='store_true');a=ap.parse_args()
-    if a.mode=='simple' and a.variant=='glm_g1':a.variant='glm_g1_simple'
+    global PROFILE
+    PROFILE=DOCTOR_PROFILES.get(a.doctor)
+    if PROFILE:
+        globals()['DOCTOR']=a.doctor
+        if a.variant=='glm_g1':a.variant=PROFILE['variant']+('_simple' if a.mode=='simple' else '')
+    elif a.mode=='simple' and a.variant=='glm_g1':a.variant='glm_g1_simple'
     VARIANT=a.variant;MODE=a.mode
     base=a.base.resolve();sys.path[:0]=[str(base/'scripts'),str(base/'src')]
     import run_v5 as v5
@@ -199,11 +216,12 @@ def main():
     if missing:raise RuntimeError('G1 case folders missing (run scripts/build_g1_cases.py): '+','.join(missing))
     if not a.execute:print(json.dumps({'variant':VARIANT,'mode':a.mode,'model':DOCTOR,'pending':pending,'terminal_skipped':sorted(done),'cap_usd':str(a.cap),'requests_not_sent':True}));return
     v5.CAP=a.cap;v5.DOCTOR=DOCTOR;v5.ALLOWED=v5.ALLOWED|{DOCTOR}
+    if PROFILE:v5.ROLE_POLICY['doctor']={'max_tokens':PROFILE['max_tokens'],'reasoning':{'effort':PROFILE['effort']}}   # GLM keeps the v5 policy (minimal effort, 4096); this model runs at its maximum effort
     desk.install();desk_v61.install();desk_v61.install_final_rule();desk_v62.install();install_plan_patch()
     if a.no_exposure_pause:install_no_exposure_pause()
     if a.mode=='simple':install_simple_mode();install_open_question_guard()
     desk.CONTEXT['price_table']=PriceTable.from_dir(a.cpt_dir)
-    config=json.loads((base/'config/v5.json').read_text());config['budget_usd']=str(a.cap);config['models'][DOCTOR]=d6.route_config(DOCTOR)
+    config=json.loads((base/'config/v5.json').read_text());config['budget_usd']=str(a.cap);config['models'][DOCTOR]=PROFILE['route'] if PROFILE else d6.route_config(DOCTOR)
     parent.mkdir(parents=True,exist_ok=True)
     with (parent/('run_'+VARIANT+'.lock')).open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

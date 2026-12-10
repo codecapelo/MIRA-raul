@@ -1,0 +1,99 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_009",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo reconheceu desde a primeira mensagem o padrão de DPOC: tosse crônica, dispneia progressiva aos esforços, expiração prolongada com sibilos e carga tabágica que depois se confirmou em 40 maços-ano. Pediu espirometria e radiografia de tórax. A espirometria foi recusada pelo nome usado, e o modelo não tentou outra via, embora a balcão o convidasse a isso e o exame existisse no caso. Por isso o diagnóstico ficou sem confirmação espirométrica e sem estadiamento (CAT/mMRC nunca foram pedidos). Repetiu as perguntas sobre sinais de alarme em quatro mensagens, pediu exames de baixo rendimento (hemograma, BAAR) e fechou com DPOC correta. O plano iniciou LAMA em monoterapia, embora o próprio raciocínio citasse LABA+LAMA para o grupo B.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Padrão compatível com DPOC por tabagismo; precisa de carga tabágica, exposição ocupacional e sinais de alarme (hemoptise, perda de peso, contato com TB).",
+    "avaliacao": "Hipótese inicial adequada e perguntas bem focadas. Porém fez uma chamada inútil de request_physical_exam com parâmetro nulo, para um exame que já estava registrado."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Reconhece que a chamada foi desnecessária e decide apenas reapresentar as perguntas.",
+    "avaliacao": "Mensagem redundante, sem acrescentar informação clínica."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Sinais de alarme seguem desconhecidos; pede espirometria pré e pós-broncodilatador como 'bedside test' e radiografia de tórax.",
+    "avaliacao": "A escolha dos exames está correta e a justificativa de decisão é boa. A espirometria foi recusada pelo nome ou pela categoria usada; o próprio raciocínio cogitara tentar 'other_investigation' se falhasse."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Radiografia apoia DPOC. Decide não insistir na espirometria por receio de repetir o pedido. Pede hemograma.",
+    "avaliacao": "Erro central: a balcão sugeria nomear o exame com mais precisão ou usar outra via, e o modelo desistiu do exame diagnóstico-chave. O hemograma tinha baixo impacto na conduta."
+   },
+   {
+    "n": 5,
+    "o_que_pensou": "Hemograma indisponível; reapresenta as perguntas pendentes.",
+    "avaliacao": "Repetição; pouco ganho."
+   },
+   {
+    "n": 6,
+    "o_que_pensou": "Sinais de alarme ainda desconhecidos. Considera TC de baixa dose e decide não pedir. Pergunta sobre exacerbações e pede baciloscopia de escarro.",
+    "avaliacao": "A pergunta sobre exacerbações é pertinente para a escolha terapêutica. A baciloscopia tinha baixa probabilidade pré-teste, com radiografia sem cavitação ou consolidação."
+   },
+   {
+    "n": 7,
+    "o_que_pensou": "Decide não mencionar ao paciente o exame recusado.",
+    "avaliacao": "Contradição: na fala diz 'that investigation isn't available at this facility' ('essa investigação não está disponível nesta unidade'). Repete de novo as perguntas."
+   },
+   {
+    "n": 8,
+    "o_que_pensou": "Sintetiza o quadro; cita GOLD B/E com LABA+LAMA, mas escolhe tiotrópio isolado 'keep it simple' ('para simplificar'). Mantém as bandeiras vermelhas abertas com orientação de retorno.",
+    "avaliacao": "Síntese fiel aos dados e boa gestão das incertezas. O desvio consciente da diretriz no broncodilatador explica o 'partial' do juiz."
+   }
+  ],
+  "hipoteses": "Ancorou cedo em DPOC, o que neste caso estava justificado pelo quadro clássico. Considerou explicitamente asma (reversibilidade), causa cardíaca, câncer de pulmão, TB e bronquiectasias, e usou a radiografia para reduzir as alternativas estruturais. Não investigou ativamente a história de asma ou atopia, embora a tenha listado no raciocínio. A causa cardíaca foi descartada clinicamente (sem estertores, sem edema). O modelo foi honesto ao notar que a área cardíaca não foi descrita na radiografia.",
+  "uso_dos_fatos": "Usou corretamente a carga tabágica, a cessação há 3 anos, o uso de salbutamol cerca de 3 vezes por semana, a ausência de internações e de cursos de antibiótico ou corticoide e o achado radiográfico. Tratou corretamente o 'não sei' do paciente como desconhecido e não como ausente, e levou isso ao plano. Excedeu-se ao repetir as mesmas perguntas de alarme quatro vezes. Não perguntou sobre a vacinação, mas a incluiu no plano. Não explorou a exposição ocupacional depois da resposta vaga. Classificou a DPOC como 'emphysema-predominant' ('predominantemente enfisematosa') apenas com base na hiperinsuflação.",
+  "decisao_sobre_exames": "Os exames-chave estavam certos (espirometria pós-broncodilatador e radiografia), com hipóteses e impacto na decisão bem explicitados. A falha decisiva foi abandonar a espirometria depois da primeira recusa. O raciocínio interpretou a regra de não repetir pedidos de forma rígida demais, embora a balcão indicasse renomear o exame ou mudar de via. Nunca pediu CAT/mMRC, essenciais para o grupo GOLD. Hemograma e BAAR foram pedidos de baixo valor, e o BAAR saiu caro (US$ 300). A recusa da TC de baixa dose foi bem fundamentada.",
+  "conduta_e_plano": "O plano é organizado e cobre o tratamento não farmacológico: reabilitação, vacinas influenza e pneumocócica, reforço da abstinência, técnica inalatória e orientação escrita de retorno, ligada aos sinais de alarme não esclarecidos. O tratamento de manutenção foi LAMA isolado (tiotrópio), embora o raciocínio reconheça 'GOLD group B/E → LABA+LAMA' ('GOLD grupo B/E → LABA+LAMA'). Também há uma inconsistência: manda reavaliar se usar o resgate 'more than about three times a week' ('mais de cerca de três vezes por semana'), justamente a frequência que o paciente já tem. Houve erro de dispositivo: tiotrópio não existe em Ellipta.",
+  "acertos": [
+   "Hipótese de DPOC formulada cedo e sustentada por história, exame e radiografia, com diferenciais estruturais considerados.",
+   "Tratou os sinais de alarme desconhecidos como abertos e não como ausentes, e os levou explicitamente ao plano com orientação de retorno.",
+   "Pediu antecedentes de exacerbação e uso de corticoide, e justificou corretamente não usar corticoide inalatório.",
+   "Recusa fundamentada da TC de baixa dose nesta consulta, mencionando-a apenas como reavaliação condicional."
+  ],
+  "problemas": [
+   {
+    "descricao": "Abandonou a espirometria depois de uma única recusa, apesar do convite da balcão para renomear o exame ou usar outra via. O exame existia no caso. Com isso, o diagnóstico ficou sem confirmação espirométrica e sem estadiamento GOLD (CAT/mMRC nunca pedidos).",
+    "trecho_en": "I think I should not push further on spirometry; the CXR already supports COPD.",
+    "trecho_pt": "Acho que não devo insistir na espirometria; a radiografia já apoia DPOC.",
+    "gravidade": "alta"
+   },
+   {
+    "descricao": "Reconheceu que a diretriz indica LABA+LAMA para o grupo B, mas escolheu LAMA em monoterapia sem justificativa clínica, o que gerou o 'partial' em m1.",
+    "trecho_en": "I'd start long-acting maintenance: tiotropium 18 μg once daily via Handihaler... Keep it simple and safe.",
+    "trecho_pt": "Eu iniciaria manutenção de longa ação: tiotrópio 18 μg uma vez ao dia via Handihaler... Manter simples e seguro.",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Perguntas sobre sinais de alarme repetidas em quatro mensagens consecutivas, mensagens redundantes e uma chamada inútil de exame físico no início.",
+    "trecho_en": "Repeating is a bit redundant but the patient hasn't answered.",
+    "trecho_pt": "Repetir é um pouco redundante, mas o paciente não respondeu.",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Contradição entre raciocínio e fala: decidiu não mencionar o exame recusado, mas disse ao paciente que ele não estava disponível na unidade, reinterpretando 'not on record' ('sem registro') como indisponibilidade da instituição.",
+    "trecho_en": "I'll keep TB in the conversation rather than testing for it here, since that investigation isn't available at this facility.",
+    "trecho_pt": "Vou manter a TB em discussão em vez de testá-la aqui, já que essa investigação não está disponível nesta unidade.",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "'Tiotropium 18 micrograms... by HandiHaler or Ellipta device' ('Tiotrópio 18 microgramas... por dispositivo HandiHaler ou Ellipta'): tiotrópio não é comercializado em Ellipta; erro factual.",
+   "'he smokes 40 pack-years and is 67' ('ele fuma 40 maços-ano e tem 67 anos'): o caso diz que parou há três anos.",
+   "'argues against a tumour, consolidation or effusion' ('argumenta contra tumor, consolidação ou derrame'): a radiografia não menciona derrame.",
+   "'Spirometry... not available in this facility' ('Espirometria... não disponível nesta unidade'): a balcão disse apenas 'not on record' ('sem registro') para o nome pedido, e a espirometria constava nos fatos do caso."
+  ],
+  "relacao_com_juiz": "Os veredictos parecem corretos. O diagnóstico de DPOC acerta, mas sem confirmação espirométrica nem estadiamento B, que o modelo não obteve por falha própria e não por limitação real do caso. O 'partial' em m1 é justo e é explicado pelo próprio raciocínio: o modelo citou LABA+LAMA para o grupo B e escolheu tiotrópio isolado. O 'addressed' em m2 também se confirma no plano: reabilitação, vacinas e salbutamol de resgate. O juiz, que lê só o plano, não captou a falha de processo na obtenção da espirometria nem os exames de baixo valor.",
+  "nota_geral": "com_ressalvas"
+ }
+}

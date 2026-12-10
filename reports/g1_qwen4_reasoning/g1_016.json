@@ -1,0 +1,82 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_016",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo pensou em enxaqueca já na primeira mensagem, a partir da queixa e do exame normal. Depois fez quatro rodadas curtas de perguntas: primeiro sobre aura, duração e medicação, e em seguida sobre sinais de alarme (cefaleia em trovoada, padrão novo, gravidez/contracepção, piora com tosse ou posição, sinais autonômicos, trauma e déficits). Diante de um padrão típico desde a adolescência e de exame neurológico normal, decidiu com razão não pedir exames. Fechou com enxaqueca sem aura e prescreveu sumatriptano com metoclopramida, naproxeno como alternativa e diário de cefaleia. Registrou com honestidade as perguntas que a paciente não soube responder. Os pontos fracos são pequenos: uma inconsistência sobre tratar a crise atual ou a próxima, e a afirmação de \"cerca de três doses por mês\", que a paciente não confirmou.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Enxaqueca é a hipótese principal. Montou uma lista ampla de sinais de alarme e decidiu perguntar sobre aura, duração e analgésicos.",
+    "avaliacao": "Boa priorização: aura muda a conduta e o risco, e a frequência de analgésicos importa para a cefaleia por uso excessivo de medicação. A fala diz ao paciente que o quadro já \"fits a migraine pattern\" (se encaixa num padrão de enxaqueca) antes da investigação, o que é algo precoce. Abre também com \"Thanks for that detail\" (obrigado pelo detalhe) sem que tenha havido detalhe algum."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Juntou ausência de aura, duração de 6–10 h, gatilhos menstruais e de sono e história familiar, e concluiu enxaqueca sem aura. Decidiu checar cefaleia em trovoada, padrão novo, gravidez, contracepção hormonal e tabagismo.",
+    "avaliacao": "Raciocínio correto, com os critérios ICHD bem aplicados. Porém, já no raciocínio, concluiu \"she takes only 3 doses a month\" (ela toma só 3 doses por mês), embora a paciente tenha dito que não lembrava."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Considerou causas secundárias: hipertensão intracraniana, Chiari, cefaleia em salvas, trombose venosa cerebral e dissecção. Perguntou sobre manobras de Valsalva, despertar noturno e sinais autonômicos.",
+    "avaliacao": "Diagnóstico diferencial amplo e pertinente. Descartou a cefaleia em salvas pela duração e pela náusea. Também notou que o DIU de cobre não aumenta o risco de trombose venosa."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Reconheceu que piorar ao subir escadas é critério da própria enxaqueca, e não sinal de alarme. Como a paciente não soube responder sobre o componente posicional, decidiu reformular a pergunta, conforme as regras.",
+    "avaliacao": "Interpretou bem a piora com atividade física. Reperguntar sobre um sinal de alarme ainda em aberto foi justificado, e o modelo não tentou pedir novamente o exame físico."
+   },
+   {
+    "n": 5,
+    "o_que_pensou": "Fechou o diagnóstico de enxaqueca sem aura sem pedir exames. Verificou contraindicações a triptanos e montou a conduta aguda, a profilaxia perimenstrual e os sinais de retorno.",
+    "avaliacao": "Decisão bem fundamentada, com os pontos não respondidos registrados como \"not treated as absent\" (não tratados como ausentes). Há uma inconsistência no plano: o item intitulado tratar a crise de hoje manda usar o sumatriptano \"at the earliest sign of the next attack\" (ao primeiro sinal da próxima crise)."
+   }
+  ],
+  "hipoteses": "A hipótese de enxaqueca surgiu de imediato e se manteve até o fim, mas sem fechamento prematuro. O raciocínio considerou e descartou explicitamente hemorragia subaracnoide (sem início em trovoada), hipertensão intracraniana e lesão estrutural (fundo de olho normal, padrão antigo), meningite (afebril, sem rigidez de nuca), cefaleia em salvas (6–10 h, náusea, paciente fica quieta), trombose venosa cerebral (DIU de cobre, sem estrogênio), Chiari e dissecção. A ausência de aura foi confirmada antes de rotular o quadro como enxaqueca sem aura. Houve ancoragem verbal precoce na fala ao paciente, mas a investigação seguinte foi genuinamente orientada a excluir causas secundárias.",
+  "uso_dos_fatos": "Usou bem os fatos: duração, náusea, gatilhos, mãe com quadro semelhante, início na adolescência, DIU de cobre, piora ao caminhar e o exame neurológico normal. Tratou corretamente \"não sei\" como desconhecido, e não como ausente. Houve dois pequenos acréscimos sem fonte. Primeiro, \"about three analgesic doses a month\" (cerca de três doses de analgésico por mês): a paciente disse \"I don't remember how many days\" (não lembro quantos dias). A inferência a partir de 3 crises é plausível, mas foi apresentada como fato. Segundo, \"relief in a dark quiet room\" (alívio num quarto escuro e silencioso): a paciente não falou em alívio nem em silêncio, e fotofobia e fonofobia nunca foram perguntadas, embora não fossem necessárias para os critérios, já que havia náusea.",
+  "decisao_sobre_exames": "Não pediu nenhum exame. Justificou que o padrão é típico e de longa data, que o exame neurológico e o fundo de olho são normais e que nenhum sinal de alarme foi confirmado, de modo que nenhum resultado mudaria a conduta. O raciocínio está correto e alinhado às diretrizes. A tomografia, o hemograma, o VHS e o TSH disponíveis vieram normais e não acrescentariam nada. O modelo ainda indicou a ressonância de forma condicional, caso surjam sinais de alarme.",
+  "conduta_e_plano": "O plano é coerente com o diagnóstico. Inclui sumatriptano 50 mg com repetição e dose máxima corretas, metoclopramida 10 mg pela náusea e gastroparesia, e naproxeno 500 mg como alternativa. Orienta parar de depender só do paracetamol, manter analgésicos abaixo de 10 dias por mês, fazer diário de cefaleia e controlar os gatilhos. Propõe ainda profilaxia perimenstrual com naproxeno, sinais claros de retorno e reavaliação em 4–6 semanas. Faltam a combinação triptano + AINE e a menção a ibuprofeno ou eletriptano para alívio sustentado, embora o naproxeno seja um AINE equivalente. A principal falha é a ambiguidade sobre tratar ou não a crise em curso: a paciente estava com 2 h de dor e nauseada, e o raciocínio previa tratá-la, mas o texto final orienta o uso na \"next attack\" (próxima crise).",
+  "acertos": [
+   "Rastreamento sistemático de sinais de alarme, cobrindo trovoada, padrão novo, Valsalva/posição, trauma e déficits, com reformulação das perguntas não respondidas.",
+   "Reconheceu a piora com atividade rotineira como critério de enxaqueca, e não como sinal de alarme.",
+   "Não pediu exames, com justificativa explícita e correta, e deixou condicionada a indicação de ressonância.",
+   "Registrou com honestidade, no plano, os pontos não esclarecidos: componente posicional, despertar noturno, sinais autonômicos e tabagismo."
+  ],
+  "problemas": [
+   {
+    "descricao": "Inconsistência no plano: o item diz tratar a crise de hoje, mas manda usar o triptano só na próxima crise, embora a paciente esteja com dor há 2 h.",
+    "trecho_en": "Treat today's attack: sumatriptan 50 mg orally at the earliest sign of the next attack",
+    "trecho_pt": "Tratar a crise de hoje: sumatriptano 50 mg via oral ao primeiro sinal da próxima crise",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Afirma a frequência de analgésicos como fato para descartar cefaleia por uso excessivo de medicação, embora a paciente não tenha lembrado.",
+    "trecho_en": "Only about three analgesic doses a month, so medication-overuse headache is not present.",
+    "trecho_pt": "Apenas cerca de três doses de analgésico por mês, então não há cefaleia por uso excessivo de medicação.",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Não propõe ibuprofeno nem a combinação triptano + AINE para alívio sustentado em 24 h; o naproxeno aparece apenas como alternativa.",
+    "trecho_en": "If a triptan is not tolerated, use naproxen 500 mg with food instead.",
+    "trecho_pt": "Se o triptano não for tolerado, usar naproxeno 500 mg com alimento.",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "A primeira fala agradece um detalhe que não foi dado e antecipa o diagnóstico ao paciente antes de colher a história.",
+    "trecho_en": "Thanks for that detail — the picture so far fits a migraine pattern",
+    "trecho_pt": "Obrigado pelo detalhe — o quadro até aqui se encaixa num padrão de enxaqueca",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"Only about three analgesic doses a month\" (apenas cerca de três doses de analgésico por mês): a paciente disse que não lembrava quantos dias por mês toma o analgésico.",
+   "\"relief in a dark quiet room\" (alívio num quarto escuro e silencioso): a paciente só disse que precisa deitar no escuro, sem mencionar alívio nem silêncio."
+  ],
+  "relacao_com_juiz": "O juiz de diagnóstico acertou: enxaqueca sem aura, bem sustentada pela transcrição. No juiz de conduta, m1 (triptano) e m3 (abandonar o paracetamol isolado) estão corretamente marcados como contemplados. A marcação de m2 como não contemplado é literalmente correta, pois não há eletriptano nem ibuprofeno, mas é um pouco rígida, porque o naproxeno é um AINE de eficácia comparável e o plano o cita. O veredito \"partially_appropriate\" (parcialmente adequado) é defensável. Esse juiz, porém, lê só o plano final e não captou a inconsistência entre tratar a crise atual e a próxima. Também não captou que a qualidade do raciocínio, com rastreamento de sinais de alarme e decisão correta de não pedir exames, é superior ao que a nota parcial sugere.",
+  "nota_geral": "bom"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_004",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo começou supondo um diabetes recém-diagnosticado, apesar de a queixa ser um \"check-up\". Corrigiu isso logo depois que o paciente relatou 8 anos de doença, infarto com stent e uso de metformina. Pediu HbA1c, função renal, lipídios e albumina/creatinina urinária, junto com alguns exames de baixo rendimento (TSH, enzimas hepáticas, hemograma). Usou os resultados de forma coerente: HbA1c 8,3% com metformina na dose máxima, TFGe 78 e albumina/creatinina urinária normal. Daí concluiu que precisava associar um segundo agente com benefício cardiovascular. Escolheu empagliflozina e manteve a metformina, o que coincide com a referência. O plano é completo e o raciocínio final é bem estruturado, com pequenas imprecisões.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Leu a queixa como hiperglicemia nova e formou o diferencial \"type 2 diabetes mellitus (new diagnosis), possibly prediabetes\" (diabetes tipo 2 recém-diagnosticado, possivelmente pré-diabetes). Perguntou como a glicemia alta foi detectada, sobre sintomas, história familiar e medicações.",
+    "avaliacao": "Leitura inicial equivocada: \"Diabetes check-up\" já indicava doença conhecida. Mesmo assim, as perguntas foram amplas o bastante para trazer à tona a história real, inclusive as medicações."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Reajustou o quadro para diabetes tipo 2 mal controlado em monoterapia com metformina e doença aterosclerótica estabelecida. Já antecipou a associação de SGLT2i ou GLP-1 RA. Pediu exames ligados a decisões explícitas e fez perguntas sobre dose, sintomas cardíacos e rastreios.",
+    "avaliacao": "Boa reancoragem e decisões condicionais bem explicitadas. Mas incluiu TSH, ALT/AST e hemograma sem justificativa clínica específica. Também disse que um resultado urinário negativo permitiria rastreio a cada 3-5 anos, o que não vale para quem tem diabetes."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Interpretou HbA1c 8,3%, TFGe 78 e LDL 68 (comparando com metas da ESC e da AHA). Comunicou os resultados ao paciente e repetiu as perguntas pendentes.",
+    "avaliacao": "Interpretação correta e boa comunicação. Reconheceu que as perguntas anteriores tinham ficado sem resposta."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Juntou a dose máxima de metformina, a HbA1c fora da meta, a albumina/creatinina normal e a doença coronariana prévia. Escolheu empagliflozina e deixou o GLP-1 RA como próximo passo. Listou os pontos que ainda estavam em aberto (retina, edema de membros inferiores).",
+    "avaliacao": "Síntese sólida e plano coerente com o diagnóstico. Tratou corretamente o \"desconhecido\" como diferente de \"ausente\" (retina, edema). Afirmou \"no infection\" (sem infecção) sem ter essa informação."
+   }
+  ],
+  "hipoteses": "No início ancorou em diabetes recém-diagnosticado ou pré-diabetes, descartando sem perceber a palavra \"check-up\". Depois da primeira resposta do paciente, mudou rápido para diabetes tipo 2 mal controlado em metformina com doença cardiovascular aterosclerótica. Também considerou e afastou emergência hiperglicêmica, nefropatia, pé diabético e sinais de insuficiência cardíaca. A ancoragem inicial durou só uma mensagem e não comprometeu o resultado.",
+  "uso_dos_fatos": "Usou bem os dados: dose de 1000 mg duas vezes ao dia (máxima), HbA1c estável em 8,3%, TFGe 78, albumina/creatinina 18 mg/g, LDL 68, IMC 31 e ganho de 4 kg. Tratou corretamente como lacunas, e não como negativas, a data do último exame de olhos e o edema de membros inferiores. Houve dois deslizes. Na justificativa do exame de urina, descreveu a PA de 132/78 como \"hypertension-range blood pressure\" (PA na faixa de hipertensão), o que é discutível e não há diagnóstico de hipertensão no caso. No raciocínio final, afirmou ausência de infecção, embora o paciente tenha dito não saber.",
+  "decisao_sobre_exames": "O núcleo do pedido (HbA1c, creatinina/TFGe, lipídios, albumina/creatinina urinária) foi adequado, e cada exame veio com uma decisão condicional explícita. TSH, ALT/AST e hemograma não tinham hipótese que os justificasse. Os 8 exames na mesma rodada atingiram o limite de pedidos e atrasaram a relação albumina/creatinina urinária para a rodada seguinte. A afirmação de rastreio a cada 3-5 anos se o resultado viesse negativo está errada para pacientes diabéticos, embora o plano final, corretamente, preveja dosagem anual.",
+  "conduta_e_plano": "O plano decorre logicamente do diagnóstico. Associa empagliflozina 10 mg por causa da doença cardiovascular aterosclerótica e mantém a metformina na dose plena, apoiado na TFGe 78. Prevê GLP-1 RA se a meta não for atingida, o que se justifica pela obesidade. Mantém aspirina, estatina e betabloqueador com base no LDL 68. Inclui orientações sobre o SGLT2i (regras para dias de doença, cetoacidose euglicêmica, higiene genital), mudanças de estilo de vida, rastreio de retina, seguimento em 4 semanas e HbA1c em 3 meses. É completo e proporcional ao caso.",
+  "acertos": [
+   "Reancorou rapidamente em diabetes conhecido mal controlado depois que o paciente relatou 8 anos de doença e stent.",
+   "Escolheu o segundo agente pelo benefício cardiovascular: \"should be chosen for cardiovascular benefit, not glucose lowering alone\" (deve ser escolhido pelo benefício cardiovascular, não só para baixar a glicose).",
+   "Distinguiu desconhecido de ausente: \"date of his last retinal screening is unknown, not absent\" (a data do último rastreio de retina é desconhecida, não ausente).",
+   "Explicitou a decisão condicionada a cada exame pedido e manteve a metformina com justificativa renal."
+  ],
+  "problemas": [
+   {
+    "descricao": "Leitura inicial da queixa como diabetes novo, apesar de \"check-up\"; incluiu pré-diabetes no diferencial.",
+    "trecho_en": "Provisional differential: type 2 diabetes mellitus (new diagnosis), possibly prediabetes",
+    "trecho_pt": "Diferencial provisório: diabetes tipo 2 (diagnóstico novo), possivelmente pré-diabetes",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Pediu TSH, ALT/AST e hemograma sem hipótese que os justificasse, ultrapassando o limite de pedidos por rodada e atrasando o exame urinário relevante.",
+    "trecho_en": "\"complete blood count\", \"ALT/AST\", \"lipid profile ...\", \"TSH\"",
+    "trecho_pt": "\"hemograma\", \"ALT/AST\", \"perfil lipídico ...\", \"TSH\"",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Intervalo de rastreio de nefropatia incorreto para pacientes com diabetes (o recomendado é anual).",
+    "trecho_en": "A negative result allows standard 3-5 yearly screening",
+    "trecho_pt": "Um resultado negativo permite o rastreio padrão a cada 3-5 anos",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Afirmou ausência de infecção quando o paciente disse não saber sobre infecções.",
+    "trecho_en": "no symptoms of diabetes-related decompensation and no infection",
+    "trecho_pt": "sem sintomas de descompensação do diabetes e sem infecção",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"and no infection\" (e sem infecção): o paciente disse \"I don't know about ... infections\" (não sei sobre infecções).",
+   "\"hypertension-range blood pressure\" (pressão na faixa de hipertensão): a PA é 132/78 e não há diagnóstico de hipertensão no caso."
+  ],
+  "relacao_com_juiz": "Os veredictos dos juízes parecem corretos. O diagnóstico final coincide com a referência, e o plano contém explicitamente a empagliflozina (m1) e a manutenção da metformina (m2). Como o juiz de conduta leu só o plano final, não captou os problemas do processo: a ancoragem inicial em diabetes novo, os exames de baixo rendimento e a afirmação sem fonte sobre infecção. Nenhum deles altera os itens de conduta avaliados.",
+  "nota_geral": "bom"
+ }
+}

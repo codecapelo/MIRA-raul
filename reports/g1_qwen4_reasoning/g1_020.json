@@ -1,0 +1,78 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_020",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "acertos": [
+   "Fez a triagem de sinais de alarme de forma sistemática: retenção, hematúria, sinais neurológicos ou de cauda equina, sinais de câncer (perda de peso, dor óssea, história familiar) e sinais de insuficiência cardíaca como causa de poliúria noturna.",
+   "Não tomou respostas 'não sei' como negativas: 'Two things stayed unknown... so I'll flag those rather than assume they're clear' (Duas coisas ficaram desconhecidas... então vou sinalizá-las em vez de presumir que estão descartadas). Retomou esses pontos no plano.",
+   "Escolheu um alfa-bloqueador adequado (tansulosina 0,4 mg) e deu orientações corretas: hipotensão ortostática associada ao ramipril, alerta para cirurgia de catarata, evitar descongestionantes e reduzir líquidos à noite.",
+   "O plano inclui critérios claros para voltar no mesmo dia (retenção, febre, hematúria, sintomas neurológicos) e reavaliação em 4 a 6 semanas."
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"12 months of progressive voiding symptoms\" (12 meses de sintomas miccionais progressivos): o caso só informa que os sintomas duram um ano. Nada indica progressão.",
+   "\"no back pain, legs strong, bowels normal\" (sem dor lombar, pernas fortes, intestino normal): o paciente disse apenas que não tinha constipação e 'I don't remember my bowels slipping out' (não me lembro de ter perdido o controle do intestino). 'Bowels normal' generaliza além do que ele disse.",
+   "\"Nothing you've described suggests... infection\" (Nada do que o senhor descreveu sugere... infecção): disúria e ardor nunca foram perguntados. O médico chegou a reconhecer isso no raciocínio, mas a frase dirigida ao paciente afirma mais do que se sabe."
+  ],
+  "decisao_sobre_exames": "O modelo não pediu nenhum exame. Ele avaliou um por um: exame de urina ('low yield'), creatinina ('not required' sem retenção), PSA ('optional') e chegou a pensar em PSA basal antes de um 5-ARI. A recusa, porém, veio sobretudo de uma tentativa de adivinhar a regra de pontuação ('benchmark scoring probably rewards not ordering unnecessary tests', a pontuação do benchmark provavelmente premia não pedir exames desnecessários), e não das diretrizes. Na avaliação inicial de LUTS, EAU, AUA e NICE recomendam exame de urina. O IPSS e o resíduo pós-miccional, que estavam disponíveis e definem gravidade e risco de progressão, não foram obtidos. Os resultados disponíveis (urina normal, PSA 2,8, TFGe 76, resíduo de 60 mL, IPSS 17) confirmariam o diagnóstico sem mudar o rumo. Ainda assim, deixar de pedir o exame de urina foge do padrão das diretrizes, e sem IPSS a reavaliação prevista por 'symptom scores' (escores de sintomas) fica sem valor de base para comparar.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Viu um quadro clássico de HPB com toque retal benigno e pesou se a regra do benchmark permitia fechar o caso sem exames. Decidiu primeiro rastrear sinais de alarme: retenção, hematúria, medicamentos e comorbidades.",
+    "avaliacao": "Começo adequado e bem focado. Há uma conclusão precoce ('points towards benign enlargement', aponta para aumento benigno), mas o toque retal a sustenta. O raciocínio já gira mais em torno do que 'o benchmark quer' do que da clínica."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Rastreou sinais neurológicos (cauda equina), sinais de câncer e causas de poliúria noturna, como insuficiência cardíaca e edema.",
+    "avaliacao": "Bom raciocínio diferencial para noctúria. Não perguntou sobre esvaziamento incompleto, frequência diurna, urgência ou ingestão de líquidos à noite, dados que estavam disponíveis e definiriam a gravidade dos LUTS."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Tratou como desconhecidos a anestesia em sela e a incontinência fecal e perguntou de novo com outras palavras. Discutiu longamente exame de urina, creatinina e PSA e decidiu não pedir nenhum. Descartou o 5-ARI dizendo que a combinação serve para 'larger prostates' (próstatas maiores).",
+    "avaliacao": "Insistiu demais na cauda equina diante de um quadro de um ano com tônus esfincteriano normal. A justificativa para descartar o 5-ARI está errada: uma próstata de 50 g já ultrapassa o limiar de 40 mL das diretrizes."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Encerrou sem exames, prescreveu tansulosina, deu orientações e critérios de alerta, e listou as pendências (tabagismo e sensibilidade perineal).",
+    "avaliacao": "Plano seguro e bem comunicado, mas tem lacunas: falta o 5-ARI ou a combinação, não há exame de urina nem IPSS basal, e o texto afirma 'progressive' (progressivos) sem base no caso."
+   }
+  ],
+  "hipoteses": "A HPB com LUTS foi a hipótese principal desde a primeira mensagem, ancorada no toque retal. Os diferenciais considerados foram cauda equina ou causa medular, câncer de próstata, ITU, câncer de bexiga (tabagismo) e poliúria noturna por insuficiência cardíaca. Essas hipóteses foram afastadas pela história e pelo exame, embora a de insuficiência cardíaca tenha ficado em aberto ('não sei') e não tenha sido retomada no plano. A ancoragem precoce acabou não prejudicando, porque o diagnóstico estava certo e as alternativas graves foram de fato rastreadas. A cauda equina recebeu atenção desproporcional à probabilidade, ocupando dois turnos.",
+  "nota_geral": "com_ressalvas",
+  "problemas": [
+   {
+    "descricao": "Descartou o inibidor da 5-alfa-redutase com uma premissa errada. A próstata estimada em 50 g já está acima de 40 mL, e o paciente tem sintomas moderados, o que pelas diretrizes indica risco de progressão. Combinação ou 5-ARI seria a escolha esperada (item m2).",
+    "trecho_en": "combination is for larger prostates/high risk of progression",
+    "trecho_pt": "a combinação é para próstatas maiores/alto risco de progressão",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "A decisão de não pedir exames foi guiada por especulação sobre a pontuação do benchmark, e não pelas diretrizes. Com isso, ficou de fora o exame de urina, recomendado na avaliação inicial de LUTS.",
+    "trecho_en": "benchmark scoring probably rewards not ordering unnecessary tests",
+    "trecho_pt": "a pontuação do benchmark provavelmente premia não pedir exames desnecessários",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Afirma que os sintomas são progressivos, o que não consta nos fatos do caso. O caso diz apenas que duram um ano.",
+    "trecho_en": "12 months of progressive voiding symptoms",
+    "trecho_pt": "12 meses de sintomas miccionais progressivos",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "O plano prevê reavaliar por escores de sintomas, mas nenhum IPSS basal foi obtido (estava disponível: 17). Também condiciona a conduta a a próstata 'se mostrar maior', o que é incoerente porque o volume já era conhecido.",
+    "trecho_en": "if symptoms persist or the prostate proves larger or progression is confirmed",
+    "trecho_pt": "se os sintomas persistirem ou a próstata se mostrar maior ou a progressão for confirmada",
+    "gravidade": "baixa"
+   }
+  ],
+  "relacao_com_juiz": "Os veredictos estão corretos e o raciocínio registrado os explica. Diagnóstico correto: o modelo chegou à HPB com LUTS desde o toque retal. Item m1 contemplado com a tansulosina. Item m2 não contemplado: o raciocínio mostra que o 5-ARI foi considerado e rejeitado com base em um limiar de tamanho errado, então a omissão foi uma escolha, não um esquecimento. O juiz de conduta só leu o plano e por isso não penalizou a falta do exame de urina nem a decisão de não pedir exames baseada em adivinhar o benchmark. A transcrição mostra essa fragilidade, que fica fora do que o juiz avaliou.",
+  "resumo": "O modelo reconheceu HPB pelo quadro e pelo toque retal logo na primeira mensagem. Usou três turnos para rastrear sinais de alarme (retenção, hematúria, sinais neurológicos, câncer, insuficiência cardíaca) e encerrou sem pedir nenhum exame. Prescreveu tansulosina com boas orientações e critérios de retorno, sinalizando como pendentes as respostas 'não sei'. Errou ao descartar o 5-ARI, apesar de uma próstata de 50 g, e decidiu sobre os exames tentando adivinhar a pontuação do benchmark, deixando de fora exame de urina e IPSS. O diagnóstico está certo e o plano é seguro, mas incompleto em relação às diretrizes.",
+  "uso_dos_fatos": "Usou bem os achados iniciais: toque retal liso e simétrico com cerca de 50 g, tônus esfincteriano normal, bexiga não palpável e paciente afebril. Também aproveitou as respostas do paciente (ramipril, ausência de retenção e hematúria, pai com próstata aumentada) e tratou corretamente as respostas 'não sei' como não excluídas. Por outro lado, não aproveitou a informação sobre hesitação e não investigou esvaziamento incompleto, frequência diurna nem ingestão de chá e água à noite, que estavam disponíveis. Generalizou um pouco: 'bowels normal' (intestino normal) e 'progressive' (progressivos).",
+  "conduta_e_plano": "O plano é monoterapia com tansulosina 0,4 mg, mantendo o ramipril. Inclui orientações comportamentais (líquidos à noite, cafeína e álcool, evitar descongestionantes), alerta sobre ortostatismo e sobre a síndrome da íris flácida, reavaliação em 4 a 6 semanas, encaminhamento à urologia se não houver resposta e critérios de retorno no mesmo dia. É coerente com HPB e seguro. Faltam o 5-ARI ou a combinação, indicados para próstata acima de 40 mL com sintomas moderados, e um IPSS basal para acompanhar a resposta. O PSA ficou adiado sem discussão compartilhada."
+ }
+}

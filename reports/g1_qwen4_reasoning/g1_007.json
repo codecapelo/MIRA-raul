@@ -1,0 +1,82 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_007",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo fez uma anamnese organizada. Abriu com risco suicida, depois perguntou sobre anedonia e sono, investigou bipolaridade, medicamentos e causas orgânicas, e por fim gravidez e sintomas somáticos. Pediu hemograma, TSH, bioquímica e beta-hCG. Hemograma e TSH vieram normais, e o modelo fechou o diagnóstico de primeiro episódio de depressão maior moderada, que é o diagnóstico correto. O plano combinou sertralina com TCC ou TIP e incluiu rede de segurança e retornos, mas não usou o PHQ-9 em momento algum e não ofereceu escolha à paciente. A justificativa para os exames 'de segurança' antes do ISRS se apoia numa afirmação imprecisa sobre diretriz.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Listou o que precisava apurar (anedonia, sono, ideação suicida, episódios prévios, causas secundárias) e decidiu priorizar o risco suicida e os sintomas nucleares.",
+    "avaliacao": "Boa priorização: segurança primeiro, depois critérios nucleares. A perda de 3 kg citada na fala vem do exame inicial (61→58 kg), então tem fonte."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Com ideação negada e anedonia, insônia terminal e perda de peso, considerou o quadro compatível com episódio depressivo. Passou a investigar mania/hipomania, episódios prévios, fármacos e doenças como tireoide e anemia.",
+    "avaliacao": "Rastreio de bipolaridade adequado antes de pensar em antidepressivo. Pergunta composta, mas com foco clínico."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Revisou os sinais de alarme e planejou perguntar sobre gravidez/puerpério e sintomas somáticos. Já planejou pedir exames basais antes do ISRS citando o NICE.",
+    "avaliacao": "Investigar gravidez e pós-parto faz sentido. Porém o raciocínio atribui ao NICE exames basais obrigatórios antes de ISRS (U&E, LFT, perfil ósseo), o que é impreciso. A fala promete 'before I examine' (antes de eu examinar), e o exame nunca foi feito."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Tratou as respostas 'não sei' como desconhecidas, e não como negativas. Pediu FBC, TSH, U&E, LFT, cálcio, glicemia e beta-hCG urinário. Hesitou sobre o teste de gravidez, já que a paciente negou gestação.",
+    "avaliacao": "Tratar o 'não sei' como desconhecido é uma boa distinção. FBC e TSH se justificam por fadiga e perda de peso. O restante é rastreio pouco discriminativo. O PHQ-9, disponível e útil para gravidade e seguimento, não foi pedido."
+   },
+   {
+    "n": 5,
+    "o_que_pensou": "Com FBC e TSH normais, considerou anemia e hipotireoidismo excluídos e os demais exames como não realizados. Fechou o diagnóstico de depressão moderada e planejou sertralina mais psicoterapia.",
+    "avaliacao": "Encerramento oportuno, com diagnóstico correto. Não tentou renomear a bioquímica (o painel metabólico básico estava disponível com outro nome). A gravidade 'moderada' foi atribuída clinicamente, sem escala."
+   }
+  ],
+  "hipoteses": "A hipótese principal de episódio depressivo surgiu cedo, na mensagem 2, mas o modelo não se ancorou nela de forma acrítica. Investigou ativamente bipolaridade ('unusually upbeat or irritable, needed very little sleep' — euforia ou irritabilidade incomum, pouca necessidade de sono), sintomas psicóticos (já ausentes no exame), uso de substâncias, causas medicamentosas, hipotireoidismo, anemia, gravidez/puerpério e sinais sistêmicos (sudorese noturna, tosse, linfonodos). Excluiu anemia e hipotireoidismo com exames. Não estimou a gravidade com instrumento padronizado.",
+  "uso_dos_fatos": "Usou bem as respostas: ideação suicida negada, ausência de mania, primeiro episódio, mãe com depressão, consumo baixo de álcool e os estressores (separação, sobrecarga de trabalho). Distinguiu explicitamente o 'desconhecido' do 'ausente' ('unknown rather than absent'). Relatou com precisão os resultados de hemograma (Hb 13,4) e TSH. A culpa, presente no caso, não foi perguntada, mas sem prejuízo ao diagnóstico. A afirmação de que hemograma e TSH 'not the cause' (não são a causa) é razoável. Houve uma falha de uso da mesa: o painel metabólico básico existia, mas o modelo aceitou a resposta 'não disponível' sem reformular o pedido.",
+  "decisao_sobre_exames": "Hemograma e TSH foram bem justificados por fadiga e perda ponderal. O beta-hCG antes de ISRS é defensável, embora a paciente tivesse negado gestação. Já LFT, cálcio, glicemia e U&E foram justificados como 'baseline safety bloods' (exames basais de segurança) obrigatórios antes de antidepressivo, o que não corresponde à prática padrão para uma mulher jovem e saudável recebendo sertralina. A omissão mais relevante foi o PHQ-9: estava disponível, quantificaria a gravidade (16, moderadamente grave) e daria a linha de base para o seguimento.",
+  "conduta_e_plano": "O plano é coerente com o diagnóstico: sertralina 50 mg com titulação e duração adequadas, encaminhamento para TCC ou TIP com autoajuda guiada enquanto aguarda, higiene do sono, atividade física, retorno em 2 e 4 semanas e rede de segurança, incluindo virada maníaca e hiponatremia. Com PHQ-9 de 16, a combinação de tratamentos é defensável, mas o modelo a impôs ('Medication and therapy together are the preferred offer' — medicação e terapia juntas são a oferta preferida) sem perguntar a preferência da paciente. Também não informou que as duas opções têm eficácia equivalente. A psicoeducação ficou restrita ao documento final; a fala à paciente na mensagem 5 não explicou o diagnóstico nem o tratamento. O monitoramento não cita escala alguma.",
+  "acertos": [
+   "Rastreou ideação suicida já na primeira pergunta e a reforçou na rede de segurança final.",
+   "Investigou mania/hipomania antes de planejar o antidepressivo e incluiu alerta de virada maníaca.",
+   "Distinguiu explicitamente as informações desconhecidas das negadas e registrou isso no raciocínio final.",
+   "Diagnóstico correto, com duração do tratamento (≥6 meses após remissão) e titulação adequadas."
+  ],
+  "problemas": [
+   {
+    "descricao": "Não pediu nem mencionou o PHQ-9, que estava disponível, nem para graduar a gravidade nem para monitorar a resposta (m4).",
+    "trecho_en": "Follow-up: see me or speak to me in 2 weeks, then at 4 weeks to judge response.",
+    "trecho_pt": "Seguimento: ver-me ou falar comigo em 2 semanas, depois em 4 semanas para avaliar resposta.",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Impôs o tratamento combinado sem perguntar a preferência da paciente nem informar a eficácia equivalente das opções (m2).",
+    "trecho_en": "Medication and therapy together are the preferred offer given the weight loss and sleep disruption.",
+    "trecho_pt": "Medicação e terapia juntas são a oferta preferida, dada a perda de peso e o distúrbio do sono.",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Justificou exames basais extensos com uma afirmação imprecisa de que seriam exigidos antes de qualquer antidepressivo.",
+    "trecho_en": "I need baseline safety bloods before I start any antidepressant.",
+    "trecho_pt": "Preciso de exames de sangue basais de segurança antes de iniciar qualquer antidepressivo.",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Não reformulou o pedido de função renal e eletrólitos, embora o painel metabólico básico existisse no caso, e deixou o exame como pendência no plano.",
+    "trecho_en": "renal function, liver function, corrected calcium and fasting glucose were not available today",
+    "trecho_pt": "função renal, hepática, cálcio corrigido e glicemia de jejum não estavam disponíveis hoje",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "Raciocínio: 'NICE baseline tests before SSRI: FBC, U&E, LFTs, bone profile' (exames basais do NICE antes de ISRS) — afirmação de diretriz imprecisa e sem respaldo no caso.",
+   "Fala: 'Two questions before I examine and test anything' (duas perguntas antes de eu examinar e testar algo) — nenhum exame físico adicional foi realizado."
+  ],
+  "relacao_com_juiz": "Concordo com o juiz no diagnóstico: está correto e é bem fundamentado no texto. O 'partially_appropriate' (parcialmente adequado) também é justo. O m4 'not_addressed' (não abordado) está correto, porque o modelo nunca usou o PHQ-9, nem na consulta nem no plano. O m2 'not_addressed' se sustenta: não houve escolha compartilhada, ainda que a combinação seja clinicamente defensável para PHQ-9 de 16. O m3 'partial' (parcial) é adequado, pois o plano menciona efeitos adversos e o tempo de resposta, mas não houve psicoeducação dirigida à paciente na conversa. Isso o juiz, que lê só o plano, não pôde ver.",
+  "nota_geral": "aceitavel"
+ }
+}

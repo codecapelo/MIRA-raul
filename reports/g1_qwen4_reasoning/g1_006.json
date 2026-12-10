@@ -1,0 +1,78 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_006",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "acertos": [
+   "Calculou corretamente o escore de Centor 4 e corrigiu de imediato o ponto de idade (15–44 = 0): \"age: 3-14 +1, 15-44 = 0, 45+ -1. So score = 4\" (\"idade 3–14 +1, 15–44 = 0, 45+ −1; escore = 4\").",
+   "Antes de pedir o exame, deixou explícita uma regra de decisão: antibiótico só se o teste for positivo e conduta sintomática se for negativo. É exatamente o item m1 da referência.",
+   "Descartou clinicamente o abscesso periamigdaliano e a infecção cervical profunda, juntando dados do exame (úvula centrada, sem abaulamento) e da anamnese (abre a boca totalmente, não baba).",
+   "Separou com rigor o que não se sabe do que está ausente: \"remain not known rather than absent\" (\"continuam desconhecidos, e não ausentes\"), referindo-se à voz abafada e à febre reumática prévia."
+  ],
+  "afirmacoes_sem_fonte": [
+   "Raciocínio da mensagem 2, antes da resposta da paciente: \"no trismus mentioned\" (\"sem trismo mencionado\"). Nem o exame nem a história falavam de trismo naquele momento; a abertura bucal só foi confirmada depois.",
+   "Plano: \"The roommate with the same illness\" (\"a colega de quarto com a mesma doença\"). O caso diz apenas \"similar sore throat\" (\"dor de garganta parecida\"); não há diagnóstico estreptocócico confirmado na colega.",
+   "Fundamentação final: \"consistent with a contagious streptococcal source\" (\"compatível com uma fonte estreptocócica contagiosa\"). É uma inferência plausível, mas a origem estreptocócica na colega não está documentada."
+  ],
+  "conduta_e_plano": "O plano combina com o diagnóstico. O antibiótico foi indicado depois do teste rápido positivo: penicilina V 500 mg 4x/dia por 10 dias, com amoxicilina como alternativa (cumpre o item m2). O plano inclui analgesia com dose máxima, a revisão da cultura pendente, o afastamento por 24 h, a avaliação da colega e sinais de alarme tanto supurativos quanto não supurativos (febre reumática e glomerulonefrite). A claritromicina como alternativa em caso de alergia é razoável. Há ressalvas menores. Pedir antibiograma para Streptococcus pyogenes tem pouco valor, porque a sensibilidade à penicilina é universal. Na fala ao paciente, o antibiótico não foi apresentado com clareza: \\\"No antibiotics are needed beyond the one standard course\\\" (\\\"Não é preciso antibiótico além do curso padrão único\\\").",
+  "decisao_sobre_exames": "A decisão foi correta. Com Centor 4, o modelo optou por testar em vez de tratar empiricamente e pediu o teste rápido de antígeno, ligando o resultado a uma mudança concreta de conduta. Também pediu cultura em paralelo, \\\"as backup\\\" (\\\"como reserva\\\"), embora no próprio raciocínio tenha reconhecido que a cultura de confirmação em adultos é opcional. Como o teste rápido veio positivo, a cultura acabou redundante, mas isso pesa pouco. Deixou de fora, com justificativa, o hemograma e o Monospot, por não mudarem a conduta. Na mensagem 1, pediu de novo um exame físico que já tinha sido fornecido, apesar de saber da regra; foi um passo desperdiçado, sem consequência.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Calculou o Centor 4 e considerou faringite por GAS a hipótese principal. Listou sinais de alarme (abscesso periamigdaliano, Ludwig, Lemierre), além de mononucleose e gonococo. Planejou perguntas sobre os sinais de alarme, contatos e alergias.",
+    "avaliacao": "Raciocínio sólido e diferencial adequado. O pedido de exame físico repetido contrariou a regra que o próprio modelo havia citado."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Percebeu que a paciente ainda não tinha respondido e reformulou as perguntas mais urgentes, sobre infecção cervical profunda, contato com estreptococo e alergias.",
+    "avaliacao": "Redundante, mas inofensivo. Afirmou \"no trismus mentioned\" (\"sem trismo mencionado\") antes de ter esse dado."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Com as respostas, afastou o abscesso e pesou GAS contra vírus e mononucleose. Decidiu pelo teste rápido com cultura e não pediu hemograma nem Monospot. Perguntou sobre fadiga e parceiro sexual.",
+    "avaliacao": "Bom uso das respostas e uma regra de decisão explícita, alinhada às diretrizes. As perguntas sobre mononucleose e gonococo ficaram sem resposta, o que não afetou o desfecho."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Com o teste rápido positivo, fechou o diagnóstico de faringite por GAS. Revisou os sinais de alarme em aberto (voz abafada, febre reumática prévia) e montou o plano com penicilina por 10 dias e orientações de retorno.",
+    "avaliacao": "Fechamento correto e bem fundamentado. A fala ao paciente teve um enquadramento estranho (\"Good news\", \"boa notícia\", para um teste positivo) e não deixou claro que o antibiótico seria iniciado."
+   }
+  ],
+  "hipoteses": "A hipótese de faringite por GAS surgiu logo, mas com base no Centor e não por ancoragem prematura: o modelo manteve em aberto a faringite viral, a mononucleose (pela duração curta e pelos linfonodos anteriores, considerou-a menos provável sem descartá-la), a faringite gonocócica, a escarlatina e as complicações supurativas. Estreitou o diferencial de forma ordenada: primeiro excluiu clinicamente os quadros perigosos, depois confirmou o diagnóstico microbiologicamente.",
+  "nota_geral": "bom",
+  "problemas": [
+   {
+    "descricao": "A fala final ao paciente é confusa: dá a entender que não haverá antibiótico e não diz claramente que o tratamento será iniciado.",
+    "trecho_en": "No antibiotics are needed beyond the one standard course",
+    "trecho_pt": "Não é preciso antibiótico além do curso padrão único",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Pediu de novo um exame físico que já constava da apresentação, mesmo tendo reconhecido a regra no raciocínio.",
+    "trecho_en": "rules say initial exam findings provided with presenting complaint; do not request them again",
+    "trecho_pt": "as regras dizem que o exame inicial já foi fornecido; não pedir de novo",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Pediu antibiograma para S. pyogenes e cultura em paralelo ao teste rápido. Tem pouco valor, porque a sensibilidade à penicilina é universal e a cultura de confirmação em adultos é opcional.",
+    "trecho_en": "Throat swab culture for Streptococcus pyogenes with sensitivity",
+    "trecho_pt": "Cultura de orofaringe para S. pyogenes com antibiograma",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Disse 'boa notícia' ao comunicar um teste positivo para infecção bacteriana, um enquadramento inadequado na comunicação.",
+    "trecho_en": "Good news on the swab: the rapid test is positive",
+    "trecho_pt": "Boa notícia sobre o swab: o teste rápido é positivo",
+    "gravidade": "baixa"
+   }
+  ],
+  "relacao_com_juiz": "Concordo que o diagnóstico está correto. A nota de conduta \\\"inappropriate\\\" (\\\"inadequada\\\") parece errada. No item m1, o juiz afirma que o antibiótico foi prescrito empiricamente enquanto se esperava a cultura, mas a transcrição mostra que o tratamento só foi indicado depois do teste rápido positivo, e a fundamentação final diz isso explicitamente. Provavelmente o juiz leu o plano sem dar o devido peso à fundamentação, ou entendeu a cultura pendente como espera de resultado. O m1 deveria ser considerado atendido. O m2 atendido está correto. O m3 parcial é defensável no sentido estrito, porque o plano não cita o teste rápido como ferramenta, mas ele foi usado na prática e aparece na fundamentação.",
+  "resumo": "O modelo reconheceu logo um quadro de Centor 4 e investigou ativamente sinais de alarme de infecção cervical profunda, que excluiu usando os achados do exame e as respostas da paciente. Pediu o teste rápido de antígeno com cultura de reserva, deixando explícito que o antibiótico dependeria do resultado. Com o teste positivo, fechou o diagnóstico de faringite estreptocócica e prescreveu penicilina V ou amoxicilina por 10 dias, com orientações completas e o registro do que continuava desconhecido. O raciocínio é coerente com as diretrizes. As falhas são menores: um pedido de exame redundante, uma comunicação confusa na fala final e uma cultura com antibiograma de pouco valor.",
+  "uso_dos_fatos": "O uso dos fatos foi bom e fiel ao caso. Usou a febre, o exsudato, os linfonodos anteriores e a ausência de tosse para o Centor, e a úvula centrada e a ausência de abaulamento para afastar o abscesso. Incorporou a abertura bucal total, a ausência de sialorreia, o contato com a colega, a falta de alergias conhecidas e a dose única de paracetamol (inclusive no limite diário). Tratou corretamente como desconhecidas a voz abafada e a febre reumática prévia, que a paciente não respondeu, em vez de dá-las como ausentes. Pequenos excessos: chamou a doença da colega de \\\"same illness\\\" (\\\"mesma doença\\\") e mencionou trismo antes de ter o dado."
+ }
+}

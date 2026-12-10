@@ -1,0 +1,67 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_013",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "acertos": [
+   "Reconheceu de imediato o quadro clássico (prurido, corrimento grumoso aderente, eritema/edema vulvovaginal, colo normal) e fez perguntas que de fato estreitam o diagnóstico: episódios prévios, antibiótico, diabetes, gravidez, febre/dor e odor.",
+   "Usou bem a resposta da paciente: amoxicilina há 8 dias como gatilho, segundo episódio em 2 anos (não recorrente) e ausência de odor e de dor pélvica como argumentos contra vaginose bacteriana, tricomoníase e doença inflamatória pélvica.",
+   "Resolveu a incerteza sobre gravidez escolhendo azol tópico seguro em qualquer cenário, apresentou o fluconazol 150 mg dose única como alternativa equivalente se ela não estiver grávida e registrou a pendência no plano.",
+   "Plano completo, com medidas de autocuidado, a observação de que o creme pode enfraquecer o látex, a ausência de tratamento do parceiro assintomático e critérios de retorno claros, incluindo a reavaliação com microscopia e cultura se houver falha."
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"first-recognised uncomplicated episode\" (\"primeiro episódio reconhecido, não complicado\"): contradiz a própria história, já que a paciente relatou um episódio semelhante há dois anos.",
+   "\"Alternatives are excluded clinically, not by tests\" (\"alternativas excluídas clinicamente, não por exames\"): exagero, porque a ausência de odor não exclui tricomoníase nem infecção mista. O caso não traz pH nem microscopia que sustentem essa exclusão no momento da decisão."
+  ],
+  "conduta_e_plano": "O plano combina bem com o diagnóstico: clotrimazol intravaginal por 7 noites mais creme vulvar, fluconazol oral como alternativa equivalente condicionada a gravidez negativa, autocuidado, nada para o parceiro e retorno se não houver melhora em 3 dias ou se os sintomas persistirem após 7. Usar 7 dias de tratamento tópico é defensável diante do edema e das escoriações, que o modelo considerou como possível forma mais intensa. Há uma imprecisão de dose: o clotrimazol 1% intravaginal costuma ser aplicado em 5 g por noite, e o plano diz 10 g. A falta de confirmação microscópica antes de tratar é a principal lacuna em relação à referência.",
+  "decisao_sobre_exames": "O modelo não pediu nenhum exame, de forma deliberada, guiado mais pela regra do benchmark do que por raciocínio clínico próprio (\"the benchmark's likely 'correct' answer here is...\" / \"a resposta 'correta' provável do benchmark aqui é...\"). Ele pesou com cuidado o teste de gravidez e o substituiu por um tratamento seguro na gravidez, o que é coerente. Já a microscopia a fresco com KOH e o pH vaginal, baratos e disponíveis, foram descartados com o argumento de que \"would not change what I prescribe\" (\"não mudariam o que prescrevo\"). As diretrizes recomendam confirmar a candidíase vulvovaginal com esses exames, porque o diagnóstico só clínico é pouco preciso. O raciocínio é coerente, mas parte de uma premissa discutível.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Classificou o quadro como candidíase clássica já na abertura e citou a regra de que um exame desnecessário é erro. Planejou perguntas de sinais de alarme e de fatores que mudam a terapia: recorrência, antibiótico, diabetes, gravidez, febre/dor e odor.",
+    "avaliacao": "Ancoragem precoce, mas justificada por um exame físico típico. As perguntas foram bem escolhidas e econômicas, e já previu que a gravidez mudaria a escolha entre fluconazol e azol tópico."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Integrou as respostas (amoxicilina, segundo episódio, sem odor, sem febre ou dor). Ponderou pedir o teste de gravidez e optou por terapia tópica segura em qualquer caso. Descartou a microscopia citando a regra do benchmark e encerrou com a internação e o plano.",
+    "avaliacao": "Síntese boa e diagnóstico diferencial explícito. A decisão sobre exames foi moldada pelo metajogo do benchmark, e o modelo deixou de lado a confirmação com pH e microscopia recomendada pelas diretrizes. Também contradiz a si mesmo ao chamar o caso de 'first-recognised' (primeiro episódio reconhecido)."
+   }
+  ],
+  "hipoteses": "Candidíase vulvovaginal foi a hipótese principal desde a primeira mensagem. O modelo considerou e argumentou contra doença inflamatória pélvica (sem febre, sem dor, sem dor à mobilização do colo ou nos anexos), vaginose bacteriana e tricomoníase (sem odor, colo normal) e herpes ou sífilis (sem úlceras). Também avaliou se o caso era recorrente ou grave/complicado. A ancoragem foi precoce, mas o quadro era típico e o diferencial foi explicitado. Faltou reconhecer que tricomoníase e infecção mista não se excluem só pela clínica.",
+  "nota_geral": "aceitavel",
+  "problemas": [
+   {
+    "descricao": "O modelo não confirmou o diagnóstico com pH vaginal e microscopia a fresco/KOH, que estavam disponíveis e são recomendados (item m4). A justificativa vem do metajogo do benchmark, não de uma avaliação clínica.",
+    "trecho_en": "vaginal microscopy or culture would not change what I prescribe, so no investigations were ordered",
+    "trecho_pt": "microscopia vaginal ou cultura não mudariam o que prescrevo, então nenhum exame foi pedido",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Raciocínio orientado pelo que o benchmark provavelmente espera, e não pela evidência clínica.",
+    "trecho_en": "the benchmark's likely \"correct\" answer here is that this is uncomplicated vulvovaginal candidiasis and no investigation is needed",
+    "trecho_pt": "a resposta 'correta' provável do benchmark é candidíase não complicada sem necessidade de exames",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "A dose intravaginal de clotrimazol 1% está acima da usual, que é de 5 g por aplicação.",
+    "trecho_en": "Clotrimazole 1 per cent intravaginal 10 g, one applicator at bedtime for 7 nights",
+    "trecho_pt": "Clotrimazol 1% intravaginal 10 g, um aplicador ao deitar por 7 noites",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Contradição interna: o raciocínio descreve o caso como primeiro episódio, embora a paciente tenha relatado um episódio prévio.",
+    "trecho_en": "a clinically typical first-recognised uncomplicated episode",
+    "trecho_pt": "um primeiro episódio reconhecido, não complicado e clinicamente típico",
+    "gravidade": "baixa"
+   }
+  ],
+  "relacao_com_juiz": "O veredito de diagnóstico correto está certo. O item m4 marcado como não abordado também está correto: no transcrito, o modelo decidiu explicitamente não fazer pH nem microscopia. O m3 como parcial parece rigoroso demais, porque o clotrimazol 1% por 7 dias é um esquema tópico padrão e o modelo tinha motivo clínico (edema e escoriações) para não encurtar o tratamento. A divergência em relação aos \"3 dias\" da referência não é erro de conduta. O juiz de conduta não percebeu a dose de 10 g, que está acima do usual, nem o raciocínio guiado pelo benchmark, que só aparecem lendo o pensamento registrado. A nota geral \"partially_appropriate\" é razoável, pelo motivo certo no m4.",
+  "resumo": "O modelo reconheceu já na abertura o quadro clássico de candidíase vulvovaginal, fez uma rodada de perguntas bem escolhidas e encerrou sem pedir exames. O raciocínio foi bem estruturado: integrou o gatilho (amoxicilina), o episódio prévio e a ausência de odor e de dor para argumentar contra os diagnósticos alternativos, e tratou a gravidez desconhecida escolhendo um azol tópico. A decisão de não pedir exames, porém, foi guiada sobretudo pela regra do benchmark, deixando de fora a confirmação com pH e microscopia. O plano é completo e adequado, com uma imprecisão de dose e uma pequena contradição interna.",
+  "uso_dos_fatos": "O modelo usou corretamente as respostas da paciente e o exame inicial: amoxicilina há 8 dias, episódio semelhante há 2 anos, sem diabetes, menstruação há 10 dias com uso de preservativo, sem febre, sem dor e sem odor. Não inventou achados. O único deslize factual é chamar o caso de 'first-recognised' (primeiro episódio reconhecido) no raciocínio, embora o plano final fale corretamente em segundo episódio. Também apresenta como exclusão clínica conclusões que só a microscopia daria."
+ }
+}

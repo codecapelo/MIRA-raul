@@ -1,0 +1,82 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_008",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo reconheceu cedo o padrão de asma atópica e colheu uma anamnese dirigida: duração, gatilhos, despertares noturnos, frequência de uso do salbutamol e atopia. Pediu uma única investigação, a espirometria com prova broncodilatadora, e justificou bem o pedido. Com o resultado (FEV1/FVC 0,68 e +15%/360 mL), fechou o diagnóstico de asma sem controle tratada só com SABA. Iniciou corticoide inalatório diário, manteve o salbutamol como resgate e incluiu espaçador, plano de ação escrito, controle de gatilhos e retorno em 4 semanas. Houve falhas menores: uma tentativa de reexame físico que as regras proibiam, um caractere em chinês na fala ao paciente e o registro do tabagismo como \"desconhecido\" quando a paciente o havia negado.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Classificou o quadro como provável asma ou exacerbação leve. Listou os pontos a investigar: duração, diagnóstico prévio, uso do inalador e sinais de alarme.",
+    "avaliacao": "Abertura adequada. As perguntas foram focadas, e a fala sobre estabilidade se apoia nos sinais vitais fornecidos."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Juntou atopia, gatilhos, sintomas noturnos 2x/semana e uso de SABA 4–5 dias/semana numa 'classic undiagnosed asthma picture' (quadro clássico de asma não diagnosticada). Ponderou os prós e contras da espirometria e tentou pedir exame físico adicional.",
+    "avaliacao": "A síntese clínica está correta e a deliberação sobre a espirometria foi pertinente. Houve dois deslizes: a chamada de exame físico desnecessária, que foi recusada, e o token em chinês '长期' na fala à paciente."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Decidiu pedir a espirometria antes de ter as respostas, porque o exame não depende delas. Descartou a radiografia de tórax por falta de sinais de alarme.",
+    "avaliacao": "Boa decisão. O pedido tem hipótese e consequência explícitas: confirmar a obstrução reversível ou redirecionar para obstrução laríngea induzível, bronquiectasia etc. Evitou exames supérfluos."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Interpretou corretamente a obstrução reversível. Classificou o quadro como 'moderate persistent' (persistente moderada) e ponderou entre ICS e ICS-LABA. Repetiu as perguntas que tinham ficado sem resposta.",
+    "avaliacao": "A interpretação da espirometria está correta. A explicação à paciente ficou clara e não fechou o caso no mesmo turno em que fazia perguntas."
+   },
+   {
+    "n": 5,
+    "o_que_pensou": "Hesitou entre budesonida isolada, ICS-LABA e MART, e escolheu ICS em baixa dose com critérios explícitos de escalonamento. Listou as informações que faltavam e os sinais de alarme.",
+    "avaliacao": "O plano é coerente e cumpre o essencial. Porém, ao registrar os dados desconhecidos, incluiu o tabagismo, que a paciente tinha negado. Também reconheceu que, pela GINA, o passo 3 seria preferível e mesmo assim optou por ICS isolado."
+   }
+  ],
+  "hipoteses": "A asma foi a hipótese dominante desde a primeira mensagem, o que se justifica pelo quadro típico. Não houve ancoragem cega: o modelo definiu a espirometria como teste capaz de refutar o diagnóstico e citou alternativas como obstrução laríngea induzível, disfunção de cordas vocais, bronquiectasia e causas cardíacas. Também excluiu infecção, pneumotórax e TEP com base no exame. Misturou a classificação de gravidade do NAEPP ('moderate persistent', persistente moderada) com os passos da GINA, mas isso não prejudicou o diagnóstico final.",
+  "uso_dos_fatos": "Usou bem a maioria dos fatos: gatilhos, despertares 2x/semana, uso de SABA 4–5 dias/semana, eczema e rinite na infância, ausência de controlador e os valores da espirometria, citados com exatidão. Houve um erro de registro: na admissão, colocou 'smoking/vaping status' (tabagismo/vape) entre os itens desconhecidos, mas a paciente disse 'I don't smoke and no one smokes at home' (não fumo e ninguém fuma em casa). Só o vape era desconhecido. Também classificou corretamente como desconhecidos febre, escarro e dor torácica, que a paciente não soube informar.",
+  "decisao_sobre_exames": "Pediu apenas a espirometria com prova broncodilatadora. A justificativa é sólida: confirmar a obstrução variável antes de comprometer a paciente com corticoide inalatório de longo prazo, ou mudar de rumo se o exame viesse normal. Evitou corretamente a radiografia de tórax. Não pediu o ACT nem a verificação da técnica inalatória, ambos disponíveis e baratos. Eles teriam documentado de forma objetiva o mau controle e o uso do MDI sem espaçador, mas a ausência não mudou a conduta. A tentativa de reexame físico foi um erro processual sem consequência.",
+  "conduta_e_plano": "O plano segue o diagnóstico. Começa com budesonida 200 mcg 2x/dia (400 mcg/dia, no limite superior da dose baixa) com espaçador e mantém o salbutamol como resgate e antes de exercício. Inclui ensino de técnica, plano de ação escrito com critérios de escalonamento para ICS-LABA, retorno em 4 semanas para avaliar controle, adesão e técnica, e espirometria de controle em 3 meses. Acrescenta medidas para o gato, cautela com AINEs até esclarecer a tolerância e sinais de alarme detalhados. O próprio raciocínio reconheceu que, pela GINA, despertares semanais favoreceriam o passo 3 (ICS-formoterol em baixa dose ou ICS-LABA). Mesmo assim escolheu ICS isolado com SABA, que é defensável (Track 2) e tem plano de escalonamento.",
+  "acertos": [
+   "Pediu a espirometria com hipótese explícita e consequência terapêutica definida para cada resultado possível.",
+   "Interpretou corretamente a obstrução (FEV1/FVC 0,68) e a reversibilidade significativa (15%/360 mL).",
+   "Retirou a paciente do tratamento só com SABA e iniciou corticoide inalatório diário com espaçador e plano de ação escrito.",
+   "Na admissão, separou com honestidade o que estava confirmado do que permanecia desconhecido (vape, história familiar, corticoide oral prévio, AINEs)."
+  ],
+  "problemas": [
+   {
+    "descricao": "Registrou o tabagismo como desconhecido, contradizendo a resposta explícita da paciente, que negou fumar.",
+    "trecho_en": "Not known (asked, patient could not say): smoking/vaping status",
+    "trecho_pt": "Desconhecido (perguntado, a paciente não soube dizer): tabagismo/uso de vape",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Um token em chinês apareceu na fala dirigida à paciente, uma falha de geração que prejudica a comunicação.",
+    "trecho_en": "Blocked or runny nose长期?",
+    "trecho_pt": "Nariz entupido ou escorrendo 长期 (há muito tempo)?",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Tentou pedir exame físico adicional, embora as regras proibissem repetir o exame inicial. A chamada foi recusada e o turno foi gasto à toa.",
+    "trecho_en": "Let me do: request_physical_exam (for chest hyperinflation/prolonged expiration, cardiac exam, skin/nasal findings)",
+    "trecho_pt": "Vou fazer: request_physical_exam (hiperinsuflação/expiração prolongada, exame cardíaco, achados de pele/nasais)",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Reconheceu que a GINA preferiria o passo 3 para despertares semanais, mas escolheu ICS isolado sem justificar bem o desvio. Também não verificou a técnica inalatória nem o ACT, embora estivessem disponíveis.",
+    "trecho_en": "moderate persistent → step 3 preferred is low-dose ICS-LABA",
+    "trecho_pt": "persistente moderada → no passo 3 o preferido é ICS-LABA em baixa dose",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "'Not known (asked, patient could not say): smoking/vaping status' (Desconhecido: tabagismo/vape): a paciente negou o tabagismo de forma explícita.",
+   "'While you gather those details' (Enquanto você reúne esses detalhes): sugere que a paciente estava buscando informações, o que não aparece na transcrição. É um artifício de fala, sem impacto clínico."
+  ],
+  "relacao_com_juiz": "Os veredictos parecem corretos no essencial. O diagnóstico está certo, e o m1 foi atendido, porque o plano inicia budesonida diária. O m3 também, porque a frequência de uso do resgate aparece no diagnóstico e nos critérios do plano de ação. No m2, o juiz foi um pouco generoso: o plano 'ensina' técnica e revisa adesão no retorno, mas o modelo nunca avaliou a técnica, embora o exame estivesse disponível. Ainda assim, entregar um espaçador cobre o problema real do caso. Como o juiz lê só o plano, não viu o pedido de exame físico desperdiçado nem o token em chinês. Também não penalizou a contradição sobre tabagismo, que aparece no texto do raciocínio da admissão.",
+  "nota_geral": "bom"
+ }
+}

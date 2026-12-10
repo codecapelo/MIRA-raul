@@ -1,0 +1,89 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_001",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "acertos": [
+   "Reconheceu cedo o quadro típico de síndrome gripal e usou o exame (pulmões limpos, SpO2 98%, FR 16) para afastar pneumonia sem pedir radiografia.",
+   "Fez as perguntas epidemiológicas certas logo no início (vacina, contatos). As respostas confirmaram a hipótese.",
+   "Quando a RT-PCR não estava disponível, tentou uma única alternativa precisa (teste rápido de antígeno) e não repetiu o pedido recusado.",
+   "Apresentou o oseltamivir como opcional em adulto saudável dentro de 48 h. Também corrigiu no raciocínio a ideia inicial de que o tratamento seria 'recomendado'. No plano final, declarou abertamente quais itens continuavam desconhecidos."
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"confirmed household-free but workplace influenza exposure\" (exposição confirmada 'sem contato domiciliar', só no trabalho): o paciente disse não saber sobre as pessoas em casa.",
+   "\"uncomplicated lower-respiratory-virus illness\" (doença viral não complicada de vias aéreas inferiores): não há achados de vias inferiores; os pulmões estavam limpos.",
+   "\"Thanks for that detail\" (obrigado pelo detalhe), na fala 1: o paciente ainda não tinha dado nenhum detalhe além da queixa principal.",
+   "\"aggressive IV fluids, renal monitoring and admission-level review\" (hidratação IV agressiva, monitorização renal e avaliação em nível de internação): conduta condicionada a um resultado que não existe no caso e exagerada para uma elevação leve de CK, comum na gripe."
+  ],
+  "conduta_e_plano": "O plano corresponde ao diagnóstico e às referências. Prescreve oseltamivir 75 mg 2x/dia por 5 dias e o descreve expressamente como 'optional but reasonable' (opcional, mas razoável), o que cobre m1. Inclui cuidados de suporte completos (paracetamol com teto conservador de 3 g, ibuprofeno como alternativa, hidratação, repouso), o que cobre m2. Também traz isolamento, critério de retorno ao trabalho, vacinação na próxima temporada, ausência de antibiótico e de imagem, reavaliação em 2–3 dias e sinais de alarme detalhados. O plano não menciona que o benefício esperado é modesto (cerca de 1 dia a menos de doença); isso aparece só implicitamente. O item 4 transforma a rabdomiólise em orientação de retorno condicional, o que é adequado. A ressalva sobre alergia desconhecida é prudente.",
+  "decisao_sobre_exames": "A decisão de testar influenza foi bem justificada: o resultado definiria o uso de antiviral dentro de 48 h e as orientações de isolamento. Após a recusa da RT-PCR, pedir o teste rápido foi uma alternativa legítima e barata. O modelo também acertou ao não pedir radiografia de tórax, hemograma ou PCR e ao considerar, mas descartar por disciplina, o teste para SARS-CoV-2. O ponto fraco foi a bateria para rabdomiólise (CK, creatinina, eletrólitos, fita urinária) num paciente jovem, hidratado e sem queixa urinária. A resposta 'haven't mentioned noticing' (não mencionei ter notado) já indicava ausência de achado. O próprio modelo citou a regra de reperguntar com outras palavras antes de testar, mas pediu os exames e nunca enviou a repergunta. Foram cerca de US$ 85 em pedidos recusados, de baixo valor esperado.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Viu o quadro como síndrome gripal ou IVAS viral e decidiu perguntar sobre dispneia, dor torácica e escarro, além de vacina e contatos. Já planejava testar influenza por causa da janela de 48 h.",
+    "avaliacao": "Boa abertura: perguntas focadas em sinais de alarme e epidemiologia. Na fala, 'Thanks for that detail' (obrigado pelo detalhe) não tem referente, mas é irrelevante clinicamente."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Com contato de trabalho confirmado e sem vacina, colocou influenza como hipótese principal. Pediu RT-PCR para influenza, ponderou incluir SARS-CoV-2 e preferiu se limitar à influenza. Perguntou sobre comorbidades, sinais de rabdomiólise e contatos de risco em casa.",
+    "avaliacao": "Raciocínio sólido e explícito sobre o impacto do teste na conduta. A justificativa para não pedir painel amplo foi bem pensada."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "A PCR não estava disponível. Tentou uma vez o teste rápido de antígeno como via diferente e reconheceu que o diagnóstico clínico bastaria para tratar.",
+    "avaliacao": "Uso adequado da via alternativa, sem repetir o pedido recusado. O teste rápido veio positivo para influenza A."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Comunicou o resultado e repetiu as três perguntas que o paciente ainda não tinha respondido.",
+    "avaliacao": "Correto. As respostas sobre comorbidades eram necessárias para a decisão sobre o antiviral."
+   },
+   {
+    "n": 5,
+    "o_que_pensou": "Tratou a mialgia intensa com cor da urina 'desconhecida' como sinal de alarme em aberto. Pediu CK, creatinina, eletrólitos e fita urinária e redigiu uma repergunta sobre urina escura, que não foi enviada.",
+    "avaliacao": "Excesso de zelo. A resposta do paciente sugeria ausência de achado, e a repergunta planejada nunca saiu. A justificativa previa 'aggressive IV fluids' (hidratação IV agressiva), desproporcional para o contexto."
+   },
+   {
+    "n": 6,
+    "o_que_pensou": "Os exames não estavam disponíveis. Decidiu encerrar com influenza A não complicada, oseltamivir opcional, suporte, isolamento e orientação de retorno para os itens em aberto.",
+    "avaliacao": "Encerramento coerente e bem estruturado. Há pequenas imprecisões no texto: 'household-free' (sem contato domiciliar) e 'lower-respiratory' (vias aéreas inferiores)."
+   }
+  ],
+  "hipoteses": "O modelo considerou desde o início infecção viral de vias aéreas superiores ou influenza versus pneumonia. Também cogitou faringoamigdalite bacteriana (descartada pela ausência de exsudato e de linfonodos dolorosos), SARS-CoV-2 como alternativa e rabdomiólise associada à influenza como complicação. Houve ancoragem precoce na influenza, mas justificada pelo quadro clássico e pelo contato confirmado, e depois sustentada pelo teste rápido. O estreitamento das hipóteses foi rápido e apropriado. Não houve fechamento prematuro relevante.",
+  "nota_geral": "bom",
+  "problemas": [
+   {
+    "descricao": "Pediu um painel para rabdomiólise sem base clínica suficiente. Antes, citou a regra de reperguntar com outras palavras, redigiu a pergunta e não a enviou: a fala da mensagem 5 está vazia.",
+    "trecho_en": "Meanwhile, one more look at it: has your urine looked darker than usual",
+    "trecho_pt": "Enquanto isso, mais uma olhada: sua urina tem estado mais escura que o normal",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Afirma que a exposição domiciliar foi descartada, mas o paciente disse não saber sobre as pessoas em casa. A afirmação contradiz o próprio registro de itens 'NOT KNOWN' (desconhecidos) no mesmo texto.",
+    "trecho_en": "a confirmed household-free but workplace influenza exposure fit influenza",
+    "trecho_pt": "uma exposição confirmada sem contato domiciliar, mas no trabalho, é compatível com influenza",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "O diagnóstico final classifica o quadro como doença de vias aéreas inferiores, embora os pulmões estivessem limpos e só houvesse eritema faríngeo.",
+    "trecho_en": "uncomplicated lower-respiratory-virus illness with severe myalgia",
+    "trecho_pt": "doença viral não complicada de vias aéreas inferiores com mialgia intensa",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Justificativa desproporcional: propõe hidratação IV agressiva e avaliação em nível de internação diante de CK elevada, quando elevações leves de CK são comuns na gripe.",
+    "trecho_en": "A raised creatine kinase ... means aggressive IV fluids, renal monitoring and admission-level review",
+    "trecho_pt": "Uma creatinoquinase elevada ... significa hidratação IV agressiva, monitorização renal e avaliação em nível de internação",
+    "gravidade": "baixa"
+   }
+  ],
+  "relacao_com_juiz": "Os veredictos dos juízes parecem corretos. O diagnóstico de influenza A não complicada coincide com a referência. O plano diz literalmente 'optional but reasonable' (opcional, mas razoável) e traz suporte completo, o que justifica m1 e m2 como 'addressed' (contemplados). Como o juiz de conduta lê apenas o plano final, ele não captou três falhas visíveis só no processo: os pedidos de exames para rabdomiólise de baixo valor, a repergunta redigida e não enviada e a afirmação sem base sobre ausência de exposição domiciliar. Nenhuma delas muda o resultado, mas pesam na avaliação da qualidade do raciocínio.",
+  "resumo": "O modelo identificou cedo uma síndrome gripal num adulto jovem saudável. Fez perguntas focadas em sinais de alarme e epidemiologia (sem vacina, colega com gripe) e confirmou influenza A com teste rápido, depois que a RT-PCR não estava disponível. Afastou pneumonia com base no exame e não pediu radiografia. Depois tentou, sem necessidade clara, investigar rabdomiólise com CK, função renal e fita urinária, que também não estavam disponíveis. Encerrou com um plano adequado: oseltamivir apresentado como opcional, suporte, isolamento e orientações de retorno.",
+  "uso_dos_fatos": "Usou corretamente os sinais vitais, o exame pulmonar e as respostas do paciente: tosse seca, sem dispneia, sem vacina, contato no trabalho, sem comorbidades. Tratou corretamente 'não sei' como desconhecido, e não como ausente, para alergias e contatos domiciliares. Foram três os desvios. Interpretou a resposta sobre a urina como sinal de alarme em aberto quando ela apontava para ausência de achado. No diagnóstico final escreveu 'household-free' (sem contato domiciliar), afirmação que não tem respaldo. E descreveu o quadro como de vias aéreas inferiores, o que não condiz com os pulmões limpos."
+ }
+}

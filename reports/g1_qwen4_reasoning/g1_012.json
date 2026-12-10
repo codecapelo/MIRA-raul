@@ -1,0 +1,71 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_012",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo identificou já na primeira mensagem uma otite média aguda (OMA) direita a partir do exame inicial: membrana timpânica vermelha, abaulada e imóvel, com efusão. Aplicou corretamente os critérios de gravidade da AAP: idade acima de 2 anos, doença unilateral, febre abaixo de 39 °C e otalgia com menos de 48 h. Gastou duas rodadas perguntando à mãe sobre sinais de complicação raros (edema periorbitário, paralisia facial), que caberiam ao exame do próprio médico. Não pediu exames e terminou com um plano de analgesia, observação vigiada e amoxicilina condicional, com orientações claras de retorno. O raciocínio é sólido e coerente com a referência. As falhas são menores: rótulo errado (\"glue ear\"), dose de amoxicilina baixa e um dado não fornecido pelo caso (diurese).",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Reconheceu de imediato a OMA unilateral não grave, citou os critérios da AAP para observação, decidiu não pedir exames e listou as complicações a excluir. Perguntou sobre otites anteriores, vacinas, alergias, medicação e sinais de complicação.",
+    "avaliacao": "Hipótese e conduta corretas desde o início, com perguntas pertinentes. Na fala ao paciente, porém, chamou o quadro de \"glue ear\" (otite serosa), o que é impreciso."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Como a mãe não soube dizer se havia edema periorbitário, reformulou a pergunta e acrescentou assimetria facial e otorreia. Ponderou repetir o exame físico, mas desistiu por causa das regras.",
+    "avaliacao": "A preocupação com segurança é legítima, mas o rendimento é baixo: a criança está brincalhona e sem sinais sistêmicos graves. Pedir à mãe que avalie a simetria do sorriso é transferir para ela algo que é do exame médico."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Tratou edema periorbitário e assimetria facial como 'desconhecidos' e não como ausentes, e decidiu cobri-los com orientações de retorno. Fechou o caso sem exames e calculou as doses de analgésicos e de amoxicilina.",
+    "avaliacao": "Encerramento adequado e bem justificado, com doses calculadas pelo peso (14 kg). Hesitou entre 45 e 80–90 mg/kg/dia de amoxicilina e escolheu a dose baixa, apoiado numa leitura imprecisa da diretriz."
+   }
+  ],
+  "hipoteses": "O modelo partiu diretamente da OMA direita, apoiado em achados otoscópicos inequívocos. Considerou as complicações (mastoidite, celulite periorbitária, paralisia facial, extensão intracraniana) e as afastou ou deixou explicitamente em aberto. A ancoragem precoce aqui não é problema, porque o exame é diagnóstico. Também reconheceu a IVAS viral associada. Não discutiu diagnósticos diferenciais como otite externa ou otite com efusão, mas o quadro os torna pouco relevantes.",
+  "uso_dos_fatos": "Usou bem os achados: membrana abaulada e imóvel, temperatura de 38,3 °C, mastoide sem dor, ausência de rigidez de nuca e criança hidratada. Também aproveitou as respostas da mãe: uma OMA aos 2 anos, vacinas em dia, sem alergias, paracetamol uma vez. A duração inferior a 24 h é compatível com \"desde ontem à noite\". Introduziu um dado não fornecido: que a criança está \\\"passing urine normally\\\" (urinando normalmente). Além disso, tratou como incerto o que estava fora do exame registrado, em vez de reconhecer o baixo risco no contexto clínico.",
+  "decisao_sobre_exames": "Não pediu hemograma/PCR nem radiografia e justificou que o diagnóstico é clínico e que nenhum resultado mudaria a conduta. Raciocínio correto e alinhado com m3. Os resultados disponíveis (leucocitose leve, PCR 28, radiografia normal) de fato não alterariam o manejo.",
+  "conduta_e_plano": "O plano foi construído a partir dos critérios de gravidade. Prevê paracetamol 15 mg/kg e ibuprofeno 10 mg/kg com doses calculadas, nada de antibiótico imediato e observação vigiada, com amoxicilina se houver piora ou se não melhorar em 48–72 h. Inclui orientações detalhadas de retorno e seguimento da efusão persistente além de 3 meses. É coerente com o diagnóstico e com m1–m3. Ressalvas: a amoxicilina em 45 mg/kg/dia fica abaixo da dose alta (80–90 mg/kg/dia) que a AAP recomenda. Medidas como soro nasal \\\"to help the eardrum drain\\\" (para ajudar o tímpano a drenar) e elevar a cabeceira têm pouca evidência. E pedir à mãe que reexamine a face à noite transfere a ela uma tarefa do exame médico.",
+  "acertos": [
+   "Diagnóstico de OMA direita fundamentado nos achados otoscópicos (abaulamento, efusão, imobilidade) e no início agudo",
+   "Aplicação correta dos critérios de observação vigiada: idade ≥2 anos, doença unilateral, febre <39 °C, otalgia <48 h",
+   "Decisão explícita e justificada de não pedir exames laboratoriais nem de imagem",
+   "Analgesia como prioridade, com doses calculadas pelo peso, e sinais de alarme de retorno bem detalhados"
+  ],
+  "problemas": [
+   {
+    "descricao": "Na fala ao responsável, chama a OMA de otite serosa ('glue ear'), uma entidade diferente.",
+    "trecho_en": "a typical middle-ear infection (glue ear fluid behind it)",
+    "trecho_pt": "uma infecção típica do ouvido médio (líquido de otite serosa atrás dele)",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "A dose de amoxicilina escolhida (45 mg/kg/dia) é inferior à dose alta recomendada pela AAP para OMA. O raciocínio restringe a dose alta a casos graves ou a crianças <2 anos, o que é uma leitura imprecisa da diretriz.",
+    "trecho_en": "start amoxicillin 45 mg/kg/day divided twice daily (about 320 mg twice daily) for 7 days",
+    "trecho_pt": "iniciar amoxicilina 45 mg/kg/dia dividida duas vezes ao dia (cerca de 320 mg 12/12 h) por 7 dias",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Gasta duas rodadas perguntando à mãe sobre edema periorbitário e assimetria facial, que são achados de exame do médico, e depois delega a reavaliação a ela.",
+    "trecho_en": "please check both again tonight in good light by comparing the two sides",
+    "trecho_pt": "por favor verifique ambos novamente esta noite com boa luz, comparando os dois lados",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Afirma que a criança está urinando normalmente, dado que não aparece no caso.",
+    "trecho_en": "safe here as he is hydrated, drinking and passing urine normally",
+    "trecho_pt": "seguro aqui pois está hidratado, bebendo e urinando normalmente",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"passing urine normally\" (urinando normalmente): a diurese nunca foi relatada pela mãe nem consta dos achados"
+  ],
+  "relacao_com_juiz": "O juiz acertou o diagnóstico e o atendimento de m1–m3, o que está claramente visível no plano. A marcação de m4 como não atendido parece severa: no campo de raciocínio da admissão, o modelo lista explicitamente membrana vermelha e abaulada, efusão no ouvido médio, imobilidade e início agudo, \\\"diagnostic of acute otitis media\\\" (diagnóstico de otite média aguda). O juiz parece ter considerado apenas o plano. Por isso, o veredito global \\\"partially_appropriate\\\" subestima a conduta, cujas falhas reais (dose de amoxicilina, delegação do exame à mãe) são menores e não foram as apontadas pelo juiz.",
+  "nota_geral": "bom"
+ }
+}

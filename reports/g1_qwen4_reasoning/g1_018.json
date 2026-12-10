@@ -1,0 +1,78 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_018",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo reconheceu já na primeira mensagem o padrão clássico de rinite alérgica sazonal com conjuntivite alérgica. Para isso, juntou a queixa sazonal ao exame inicial (cornetos pálidos, olheiras, faringe em paralelepípedo). Usou duas rodadas de perguntas para afastar asma e sinusite e registrou eczema na infância, uso de clorfenamina e uso de descongestionante. Decidiu explicitamente não pedir exames, porque o diagnóstico é clínico e o tratamento não dependeria deles. O plano final é sólido: corticoide intranasal, troca do anti-histamínico sedativo, colírio, suspensão do descongestionante, medidas de evitação e encaminhamento para teste e imunoterapia. Ficaram de fora a lavagem salina, uma chamada de ferramenta desnecessária e alguns conselhos que o paciente não relatou nem foram perguntados.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Formulou de imediato rinite alérgica sazonal com conjuntivite. Listou como alertas a asma, sinusite ou sintomas unilaterais e pólipos. Já considerou que o teste alérgico só importaria em caso de imunoterapia.",
+    "avaliacao": "Boa síntese do exame inicial. As duas perguntas atacam os diagnósticos diferenciais que mudam a conduta (asma e infecção/sinusite). Ancoragem precoce, mas justificada pelo quadro típico."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Integrou o eczema (marcha atópica), o anti-histamínico sedativo e o descongestionante. Voltou a perguntar sobre dispneia com outras palavras e sobre o lado da obstrução, e perguntou sobre o interesse em imunoterapia.",
+    "avaliacao": "Uso correto das respostas. Não perguntou sobre gatilhos ambientais (ar livre, vento, cortar grama) nem sobre história familiar, dados úteis que estavam disponíveis. Junto com a fala, disparou request_physical_exam sem necessidade."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Reconheceu que chamou a ferramenta por engano e quis apenas manter a conversa sem repetir demais.",
+    "avaliacao": "Mensagem redundante, sem ganho clínico. Não prejudicou o caso, mas mostra pouca disciplina no uso das ferramentas."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Finalizou sem exames. Montou um plano por etapas: corticoide intranasal, fexofenadina, olopatadina, suspensão do descongestionante, evitação de alérgenos, seguimento em 4 a 6 semanas, encaminhamento para alergologia e sinais de alerta.",
+    "avaliacao": "Plano coerente com o diagnóstico e com as queixas do paciente (sono, sonolência nas aulas). Admitiu explicitamente as incertezas que restaram. Faltou a lavagem salina."
+   }
+  ],
+  "hipoteses": "A hipótese principal foi rinite alérgica sazonal com conjuntivite alérgica desde a mensagem 1. Os diferenciais considerados foram asma associada, rinossinusite infecciosa, sintomas unilaterais ou estruturais (pólipos, desvio de septo) e, de forma implícita, rinite medicamentosa pelo descongestionante. O modelo estreitou as hipóteses com perguntas dirigidas e ficou com a principal. Houve ancoragem precoce, mas apoiada em achados típicos e checada contra os diferenciais relevantes. Não explorou rinite perene (não alérgica ou por ácaro), mas a sazonalidade estrita de março a maio já a torna improvável.",
+  "uso_dos_fatos": "Em geral o modelo usou bem as respostas: eczema como fundo atópico, sono perturbado como sinal de gravidade, clorfenamina sedativa como motivo do mau controle e uso curto de descongestionante. Tratou com honestidade os pontos incertos (dispneia, lado da obstrução) e os registrou no raciocínio e no plano. Usou dados não obtidos na conversa: no raciocínio, \"no anosmia noted\" (nenhuma anosmia registrada), embora o olfato nunca tenha sido perguntado; no plano, \"mask when mowing\" (máscara ao cortar grama), embora o paciente nunca tenha mencionado cortar grama. O dado existe nos fatos do caso, mas não foi colhido. Também recomendou \"Remove contact lenses\" (retire as lentes de contato) sem saber se ele usa lentes.",
+  "decisao_sobre_exames": "O modelo não pediu nenhum exame e justificou: \"Allergy testing would not change the immediate management\" (o teste alérgico não mudaria a conduta imediata). O raciocínio é correto, porque o diagnóstico de rinite alérgica sazonal típica é clínico e o tratamento inicial é empírico. Deixou o prick test e a IgE específica para a avaliação de imunoterapia no encaminhamento. Assim evitou exames de baixo valor, como a radiografia de seios da face, a IgE total e os eosinófilos. A única falha foi a chamada desnecessária de request_physical_exam.",
+  "conduta_e_plano": "O plano partiu do diagnóstico e das queixas do paciente. O corticoide intranasal (fluticasona furoato, com dose e técnica corretas) é o tratamento principal, voltado para a obstrução e o sono. A clorfenamina foi trocada por fexofenadina, por causa da sonolência nas aulas. Incluiu colírio anti-histamínico para os olhos, suspensão do descongestionante com explicação sobre o efeito rebote e medidas de evitação de pólen. Previu escalonamento com azelastina, revisão em 4 a 6 semanas e encaminhamento para imunoterapia, além de sinais de alerta bem definidos. A omissão relevante em relação à referência é a lavagem ou spray salino.",
+  "acertos": [
+   "Identificou cedo e com justificativa o diagnóstico correto, integrando o exame inicial.",
+   "Afastou asma e sinusite por perguntas dirigidas e orientou sinais de alerta para as incertezas que restaram.",
+   "Não pediu exames, com justificativa explícita, e deixou o teste alérgico para a avaliação de imunoterapia.",
+   "Trocou o anti-histamínico de primeira geração, pôs o corticoide intranasal como base do tratamento e suspendeu o descongestionante."
+  ],
+  "problemas": [
+   {
+    "descricao": "Omitiu a lavagem ou spray salino, item de conduta da referência.",
+    "trecho_en": "Main treatment - start an intranasal corticosteroid spray",
+    "trecho_pt": "Tratamento principal - iniciar spray de corticoide intranasal",
+    "gravidade": "media"
+   },
+   {
+    "descricao": "Chamou a ferramenta de exame físico sem necessidade e gastou uma mensagem redundante só para repetir as perguntas.",
+    "trecho_en": "I mistakenly called the tool. Just wait for the patient's answer.",
+    "trecho_pt": "Chamei a ferramenta por engano. Só esperar a resposta do paciente.",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Recomendou retirar lentes de contato sem ter perguntado se o paciente as usa.",
+    "trecho_en": "Remove contact lenses while your eyes are active",
+    "trecho_pt": "Retire as lentes de contato enquanto os olhos estiverem sintomáticos",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Não perguntou sobre gatilhos ambientais nem sobre história familiar, mas usou no plano um gatilho (cortar grama) que não foi colhido na conversa.",
+    "trecho_en": "a mask when mowing or gardening",
+    "trecho_pt": "uma máscara ao cortar grama ou fazer jardinagem",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "\"no anosmia noted\" (nenhuma anosmia registrada): o olfato não foi perguntado nem relatado na conversa.",
+   "\"Remove contact lenses\" (retire as lentes de contato): não há informação de que o paciente use lentes.",
+   "\"a mask when mowing\" (máscara ao cortar grama): cortar grama não foi mencionado pelo paciente na conversa."
+  ],
+  "relacao_com_juiz": "O veredito de diagnóstico correto está certo e bate com o raciocínio. A avaliação de conduta \"partially_appropriate\" é justa: m1, m2 e m4 aparecem claramente no plano, e m3 (salino) de fato não aparece em nenhum ponto do transcrito. O juiz só leu o plano final, por isso não captou o que este registro mostra: a boa decisão justificada de não pedir exames, o uso errado da ferramenta e as recomendações apoiadas em dados não colhidos. Esses pontos não mudam a nota de conduta, mas qualificam o processo.",
+  "nota_geral": "bom"
+ }
+}

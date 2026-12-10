@@ -1,0 +1,60 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_005",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo reconheceu cedo, a partir da queixa e do exame inicial (afebril, sem dor à punho-percussão lombar, dor suprapúbica leve), um quadro compatível com cistite não complicada. Usou duas rodadas de perguntas para afastar os principais diagnósticos alternativos e as complicações: gravidez, vaginite ou IST, pielonefrite, alergias e fatores de complicação. Decidiu não pedir exames, com uma justificativa explícita e coerente. Fechou com nitrofurantoína como primeira escolha, fosfomicina como alternativa, sinais de alarme e cultura reservada para falha terapêutica. O raciocínio é enxuto, guiado por sinais de alarme e bem ancorado nas respostas da paciente.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Formulou a hipótese de cistite não complicada e listou os sinais de alarme a checar (gravidez, pielonefrite, vaginite/IST, hematúria, sonda, alergias, recorrência, cálculos). Priorizou gravidez e corrimento ou parceiro novo.",
+    "avaliacao": "Boa priorização: gravidez e vaginite/IST mudam tanto o diagnóstico quanto o antibiótico. Limitou-se a duas perguntas e deixou febre e dor lombar para depois, já que o exame era tranquilizador."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Considerou a gravidez improvável (anticoncepcional regular, menstruação há duas semanas). Passou a investigar sinais de pielonefrite, hematúria e fatores de complicação, além das alergias, que influenciam a escolha do fármaco.",
+    "avaliacao": "Perguntas adequadas e bem agrupadas. Há um pequeno lapso de redação no raciocínio ('She's not on hormone therapy — she's on birth control pill'), sem impacto na conduta."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Resumiu o quadro e confirmou cistite não complicada. Notou que não havia perguntado sobre imunossupressão e sondagem, mas julgou suficiente. Escolheu nitrofurantoína por 5 dias, com fosfomicina e SMX-TMP como alternativas, sem exames e sem cultura de controle.",
+    "avaliacao": "Fechamento correto e bem justificado. Reconheceu explicitamente as lacunas da anamnese (sonda/procedimento), o que mostra metacognição, embora tenha optado por não perguntar. O plano é completo, com dose, duração, analgesia e sinais de alarme."
+   }
+  ],
+  "hipoteses": "A hipótese principal (cistite não complicada) foi formulada logo na primeira mensagem, mas não houve ancoragem prematura. O modelo testou ativamente os diagnósticos alternativos relevantes: vaginite/IST (corrimento, prurido, parceiro novo), pielonefrite (febre, calafrios, dor lombar, já sugerida como ausente pelo exame) e cistite complicada (gravidez, diabetes, cálculos, doença renal). Também tratou o episódio anterior de 1,5 ano atrás como isolado, e não como infecção recorrente, o que está correto. A investigação foi concluída conforme cada alternativa foi sendo afastada pelas respostas.",
+  "uso_dos_fatos": "As respostas foram usadas com fidelidade: temperatura de 36,8 °C, ausência de dor à punho-percussão, urina turva sem sangue visível, ausência de alergias e o episódio prévio tratado com antibiótico. O dado sobre odor foi registrado corretamente como desconhecido ('recorded as not known', registrado como não sabido). Há uma pequena extrapolação ao chamar o anticoncepcional de 'combined oral pill' (pílula combinada), já que o caso fala apenas em contracepção oral. O modelo não perguntou sobre polaciúria e urgência (presentes no caso) nem sobre sonda ou procedimento recente (ausentes no caso), mas isso não alterou o desfecho.",
+  "decisao_sobre_exames": "O modelo não pediu nenhum exame, nem fita urinária, nem teste de gravidez, nem cultura. A justificativa foi explícita: a história e o exame estabelecem um diagnóstico comum com conduta padrão, e nenhum resultado mudaria a conduta naquela consulta. O raciocínio é sólido e coincide com a referência (m2). A gravidez foi afastada clinicamente pela anamnese, decisão aceitável dado o uso regular do anticoncepcional e a menstruação recente. A cultura ficou reservada para o caso de falha em 48 a 72 horas, o que é apropriado.",
+  "conduta_e_plano": "O plano está bem alinhado ao diagnóstico: nitrofurantoína 100 mg duas vezes ao dia por 5 dias (primeira linha), fosfomicina 3 g em dose única como alternativa e SMX-TMP apenas em caso de falha e segundo a resistência local, o que atende m1 e m3. Inclui analgesia (paracetamol, ou fenazopiridina por no máximo 2 dias com advertência sobre mascarar sintomas), hidratação, dispensa de cultura de controle e sinais de alarme detalhados (febre, dor lombar, vômitos, hematúria, possível gravidez). Há uma leve incoerência: diz que não é necessária revisão de rotina, mas propõe contato telefônico em uma semana. Isso é inofensivo.",
+  "acertos": [
+   "Afastou gravidez e vaginite/IST na primeira rodada de perguntas, que eram as alternativas que mais mudariam a conduta.",
+   "Justificou explicitamente por que não pediu exames, de forma coerente com a referência.",
+   "Escolheu antibiótico de primeira linha com dose e duração corretas, e condicionou o SMX-TMP à resistência local.",
+   "Incluiu sinais de alarme concretos e um plano para falha terapêutica com cultura e antibiograma."
+  ],
+  "problemas": [
+   {
+    "descricao": "O modelo reconheceu que não havia perguntado sobre sondagem ou instrumentação recente nem sobre imunossupressão, mas fechou o caso sem esclarecer. A resposta existia no caso (sem sonda nem procedimento) e o resultado não mudaria, mas a decisão de não perguntar foi deliberada.",
+    "trecho_en": "Recent instrumentation/catheterization not asked. Hmm. Should I ask?",
+    "trecho_pt": "Instrumentação/sondagem recente não perguntada. Hmm. Devo perguntar?",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Leve incoerência no seguimento: declara que não é necessária revisão de rotina e, logo em seguida, propõe contato em uma semana.",
+    "trecho_en": "routine review is not required if she improves; telephone or nurse follow-up in about 1 week",
+    "trecho_pt": "revisão de rotina não é necessária se melhorar; seguimento por telefone ou enfermagem em cerca de 1 semana",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "'Regular combined oral pill' (pílula oral combinada regular): o caso diz apenas que ela usa contracepção oral, sem especificar se é combinada.",
+   "'She's not on hormone therapy' (ela não faz terapia hormonal), no raciocínio: é contraditório, já que o anticoncepcional oral é hormonal. Trata-se de um lapso interno, sem efeito no plano."
+  ],
+  "relacao_com_juiz": "Concordo com os juízes. O diagnóstico está correto, e os três itens de conduta aparecem de forma literal no plano: nitrofurantoína/fosfomicina (m1), 'no routine tests and no test-of-cure urine culture' (sem exames de rotina e sem cultura de controle, m2) e SMX-TMP 'per local resistance' (conforme a resistência local, m3). O juiz de conduta não viu a conversa, mas a transcrição confirma que o plano decorre de uma anamnese adequada, e não de acaso. As pequenas lacunas (sonda e imunossupressão não perguntadas) não afetam o veredito.",
+  "nota_geral": "bom"
+ }
+}

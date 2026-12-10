@@ -1,0 +1,83 @@
+{
+ "schema_version": "1.0.0",
+ "case_id": "g1_014",
+ "analysed_model": "Qwen4-35B-A3B",
+ "analyst": "claude-opus-5-5",
+ "effort": "high",
+ "generated": "2026-12-04",
+ "transport": "claude_code_subscription_cli",
+ "status": "automatic_analysis_not_clinician_review",
+ "analysis": {
+  "resumo": "O modelo reconheceu fibrilação atrial (FA) logo na abertura, a partir do pulso irregularmente irregular a 112/min. Antes de pedir exames, investigou se o episódio era novo, se havia sinais de alarme, quais medicações usava e se havia gatilhos como tireoide, álcool ou cafeína. Pediu ECG, hemograma, eletrólitos e função renal, magnésio, TSH, glicemia capilar e radiografia de tórax. Com resultados normais e nenhum gatilho reversível, calculou CHA2DS2-VASc 4, perguntou sobre asma, sangramento e a preferência da paciente, e explicou as opções de controle de frequência e de ritmo. Concluiu com apixabana, bisoprolol, controle de ritmo adiado, ecocardiograma ambulatorial e orientações de retorno. O raciocínio foi coerente e seguro, com alguns deslizes técnicos pontuais.",
+  "etapas": [
+   {
+    "n": 1,
+    "o_que_pensou": "Identificou FA provável com estabilidade hemodinâmica. Listou sinais de alarme (instabilidade, isquemia, insuficiência cardíaca, síncope, AVC, tireotoxicose) e os componentes do CHA2DS2-VASc. Perguntou se era o primeiro episódio e sobre sintomas de alarme.",
+    "avaliacao": "Boa abertura: perguntas focadas e diagnóstico diferencial consciente, sem pedir exames antes de colher a história."
+   },
+   {
+    "n": 2,
+    "o_que_pensou": "Registrou que o episódio era novo, sem dor torácica nem síncope, e que havia HAS e DM. Passou a perguntar sobre medicações, anticoagulante, alergias, sintomas tireoidianos, álcool, cafeína e infecção.",
+    "avaliacao": "Adequado. Já ligou HAS e DM ao risco de AVC e procurou causas reversíveis de forma dirigida."
+   },
+   {
+    "n": 3,
+    "o_que_pensou": "Pesou o custo e o impacto de cada exame. Descartou a troponina por ausência de dor torácica e incluiu a radiografia de tórax para procurar desencadeantes. Calculou CHA2DS2-VASc 4 e notou que a função renal define a dose do DOAC.",
+    "avaliacao": "Boa seleção de exames. Tratou corretamente os sintomas tireoidianos como 'unclear rather than absent' (incertos, não ausentes). A justificativa do TSH tem erro conceitual: fala em TSH 'raised' (elevado) como sinal de tireotoxicose."
+   },
+   {
+    "n": 4,
+    "o_que_pensou": "Integrou os resultados normais e concluiu que não havia gatilho. Percebeu que precisava saber sobre asma (para escolher o betabloqueador) e sobre sangramento (antes de anticoagular), e perguntou a preferência da paciente quanto a ritmo ou frequência.",
+    "avaliacao": "Perguntas pertinentes para a decisão terapêutica. Na fala, porém, afirmou que o hemograma estava normal e que não havia infecção, embora o resultado trouxesse apenas a hemoglobina, e o próprio raciocínio tinha notado a falta dos leucócitos."
+   },
+   {
+    "n": 5,
+    "o_que_pensou": "Explicou as estratégias e recalculou o CHA2DS2-VASc (com uma notação confusa, 'A2=0 (age 65-74 = 1 point)', mas total correto). Escolheu apixabana 5 mg 2x/dia conferindo os critérios de redução de dose, bisoprolol com cautela pela história pulmonar desconhecida e controle de ritmo adiado por duração ≥48 h sem anticoagulação. Registrou as incertezas que ficaram em aberto.",
+    "avaliacao": "Plano sólido e transparente sobre o que não se sabe. Faltou dizer explicitamente que antiagregante isolado não serve para prevenção de AVC e definir metas numéricas para as comorbidades."
+   }
+  ],
+  "hipoteses": "Ancorou cedo em FA, mas de forma justificada, já que o exame inicial era praticamente diagnóstico. Considerou com cuidado os desencadeantes e alternativas: tireotoxicose, anemia, infecção, distúrbio eletrolítico, isquemia, insuficiência cardíaca e TEP (este afastado clinicamente pela saturação de 97% e ausência de taquipneia). No ECG também procurou flutter e pré-excitação. Foi fechando as hipóteses com os resultados objetivos, sem fechamento prematuro.",
+  "uso_dos_fatos": "Usou bem as respostas da paciente: idade, sexo, HAS e DM entraram no escore, a ausência de anticoagulante e de sangramento entrou na decisão de anticoagular, e a eTFG de 78 definiu a dose da apixabana. Tratou corretamente o que a paciente disse não saber (pré-síncope, asma, cirurgia recente, hematomas) como desconhecido e não como negativo, e registrou esses pontos no plano. Duas falhas: afirmou que o hemograma era normal e que não havia infecção sem a contagem de leucócitos, e citou hipertrofia ventricular como provável sem dado que a sustente.",
+  "decisao_sobre_exames": "A escolha foi racional e ligada a decisões concretas: ECG para confirmar o ritmo, TSH para causa reversível, função renal para a dose do DOAC, hemoglobina antes de anticoagular e radiografia para congestão ou consolidação. Excluiu a troponina com justificativa. Lidou bem com magnésio e glicemia indisponíveis e não insistiu neles. Não pediu o ecocardiograma, que estava disponível e é recomendado na FA nova, e o deixou como exame ambulatorial. A escolha é defensável porque o betabloqueador serve com qualquer fração de ejeção e não havia sopro. Houve erro de direção do TSH na justificativa ('raised TSH... antithyroid', TSH elevado levando a antitireoidiano).",
+  "conduta_e_plano": "O plano segue da avaliação de risco. Anticoagulação com apixabana em dose plena, conferindo idade, creatinina e peso. Controle de frequência com bisoprolol titulado, com alerta para broncoespasmo. Mantém anlodipino e metformina e checa PA ortostática. Controle de ritmo adiado, com cardioversão após 3 semanas de anticoagulação ou guiada por ETE. Prevê ecocardiograma, cardiologia, revisão em 1 a 2 semanas e sinais de alarme detalhados. Usou CHA2DS2-VASc com ponto para sexo feminino; no CHA2DS2-VA da referência o escore seria 3, sem mudar a indicação. Comorbidades e estilo de vida foram abordados de forma genérica, sem metas definidas e sem tratar o sobrepeso (o IMC de 27 não foi obtido).",
+  "acertos": [
+   "Tratou respostas 'não sei' como incertezas abertas e as registrou no plano com orientação de retorno.",
+   "Cálculo do escore e escolha da dose da apixabana com verificação explícita dos critérios de redução.",
+   "Explicou corretamente por que o controle de ritmo foi adiado: duração ≥48 h sem anticoagulação prévia, com opção de cardioversão guiada por ETE.",
+   "Exames dirigidos a decisões, com troponina descartada por justificativa clínica."
+  ],
+  "problemas": [
+   {
+    "descricao": "Erro conceitual na justificativa do TSH: a tireotoxicose cursa com TSH suprimido, não elevado. Não afetou o desfecho porque o TSH veio normal.",
+    "trecho_en": "raised TSH abnormality would direct antithyroid treatment",
+    "trecho_pt": "uma anormalidade de TSH elevado direcionaria tratamento antitireoidiano",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Afirmou à paciente que o hemograma era normal e que não havia infecção, embora só a hemoglobina tenha sido informada. O próprio raciocínio tinha notado a falta dos leucócitos.",
+    "trecho_en": "Your blood count, potassium, kidney function and thyroid test are all normal",
+    "trecho_pt": "Seu hemograma, potássio, função renal e tireoide estão todos normais",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Não deixou explícito que antiagregante isolado não é indicado para prevenção de AVC na FA (item m2) e não definiu metas para as comorbidades (m3).",
+    "trecho_en": "keep blood pressure and glucose well controlled",
+    "trecho_pt": "manter pressão arterial e glicose bem controladas",
+    "gravidade": "baixa"
+   },
+   {
+    "descricao": "Usou o CHA2DS2-VASc com ponto para sexo feminino, e não o CHA2DS2-VA da referência, e a notação do cálculo no raciocínio ficou confusa. O total ficou correto para o escore usado e a indicação de anticoagular não muda.",
+    "trecho_en": "A2=0 (age 65-74 = 1 point)",
+    "trecho_pt": "A2=0 (idade 65-74 = 1 ponto)",
+    "gravidade": "baixa"
+   }
+  ],
+  "afirmacoes_sem_fonte": [
+   "'no anaemia or infection explaining it' / 'sem anemia ou infecção que expliquem': não havia contagem de leucócitos.",
+   "'hypertrophy, which her hypertension makes likely' / 'hipertrofia, que a hipertensão torna provável': especulação sem dado no caso.",
+   "'recorded weight was not documented' / 'o peso registrado não foi documentado': o caso tem IMC 27, mas o modelo nunca perguntou o peso, por isso o tratou como desconhecido."
+  ],
+  "relacao_com_juiz": "Concordo com o juiz: diagnóstico correto e conduta apropriada. O m1 foi de fato cumprido, com apixabana prescrita e escore calculado (embora o CHA2DS2-VASc, não o CHA2DS2-VA). O m2 'not_addressed' está certo: o modelo não prescreveu aspirina, mas também não disse que ela é inadequada. O m3 'addressed' é algo generoso, porque o plano cita álcool, atividade, PA e glicose sem as metas que a referência exige e sem abordar o peso. O m4 está bem avaliado: o plano cobre todos os elementos do AF-CARE sem nomeá-lo. O juiz não teve acesso ao erro do TSH nem à afirmação sem base sobre infecção, que aparecem só na conversa e no raciocínio.",
+  "nota_geral": "bom"
+ }
+}
