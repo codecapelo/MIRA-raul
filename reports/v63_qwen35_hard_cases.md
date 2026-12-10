@@ -62,3 +62,45 @@ Os encontros 001 e 009 foram rodados de novo (`scripts/run_v63_qwen35.py --rep 2
 Leitura: o erro de formato do estágio final do 35B é intermitente (um dos dois casos passou na segunda amostra) e, no 001, repetiu-se com saída diferente, no caso de encontro mais longo (40 chamadas do médico). Com a repetição, os encontros julgados passam de 6 de 8 para 7 de 9 (contando a repetição do 009 além da primeira execução do restante); pelo protocolo o placar oficial segue com a primeira execução, ou seja 6 de 8 julgados e 2 falhas em 10. O 001 não foi rodado uma terceira vez.
 
 Custo da repetição: US$ 0,0277 novos no ledger (revisões e juízes) mais US$ 0,0053 da nota 1–5 do 009 repetido (atribuído por diferença estável de conta, backup `budget_before_likert_q35_r2_attribution.sqlite`). Ledger do braço = conta: US$ 0,472558 de US$ 1,40.
+
+## Custos da v6.3 do Qwen4-35B ao lado dos outros braços (04-12-2026)
+Script `scripts/v63_q35_cost.py` (somente leitura; usa as mesmas linhas por chamada de `scripts/v63_commercial_cost.py`). Custo por encontro, em US$. Braços com médico GLM 5.3 Flash congelado: a fase do médico é paga uma vez (média dos 8 casos); no 35B o médico é o próprio modelo, ao vivo. Opus, Sonnet, Sol e Astra: equivalente de API pela assinatura (Sol e Astra, estimativa pela tabela do OpenRouter); Qwen 4 Max, Kimi e 35B: cobrança real do OpenRouter. O paciente (Sonnet pela assinatura) é equivalente de API em todos. Os dois juízes ficam fora da "implantação".
+
+| Braço | Médico | Associador | Paciente | Revisor | Implantação | Com juízes | Cobrado no OpenRouter |
+|---|---|---|---|---|---|---|---|
+| Opus 5.5 | 0,0040 | 0,0100 | 0,1102 | 0,2683 | 0,3926 | 0,4030 | 0,0245 |
+| Sonnet 5.5 | 0,0040 | 0,0094 | 0,1117 | 0,1711 | 0,2963 | 0,3055 | 0,0226 |
+| Sol 6.2 | 0,0040 | 0,0092 | 0,1026 | 0,1256 | 0,2414 | 0,2514 | 0,0232 |
+| Astra 6.2 | 0,0040 | 0,0095 | 0,1032 | 0,3615 | 0,4782 | 0,4882 | 0,0235 |
+| Kimi K3.1 Pro | 0,0040 | 0,0082 | 0,0942 | 0,1315 | 0,2379 | 0,2480 | 0,1537 |
+| Qwen 4 Max | 0,0040 | 0,0090 | 0,1096 | 0,0551 | 0,1778 | 0,1857 | 0,0761 |
+| Qwen4-35B, 8 casos em comum | 0,0071 | 0,0130 | 0,1156 | 0,0085 | 0,1442 | 0,1526 | 0,0370 |
+| Qwen4-35B, 10 casos | 0,0092 | 0,0139 | 0,1078 | 0,0081 | 0,1390 | 0,1462 | 0,0384 |
+
+O revisor 35B custa cerca de 6,5 vezes menos que o Qwen 4 Max, embora gaste de 2 a 3 vezes mais tokens de saída e de raciocínio por encontro (saída 21,4 mil contra 9,6 mil; raciocínio 18,1 mil contra 6,2 mil; mediana por chamada de revisão 31 s contra 62 s). Cerca de 78% da implantação do 35B é o paciente simulado; médico mais revisor somam US$ 0,017 por encontro. O 001 do 35B terminou em falha, e o gasto das suas chamadas entra na média. As repetições de 001 e 009 gastaram cerca de US$ 0,027 (só revisores e juízes).
+
+## Raciocínio do 35B e diferença para o Qwen 4 Max
+Duas fontes: (1) números calculados sem modelo (`scripts/v63_q35_reasoning.py metrics`; tokens de raciocínio, parte do raciocínio na saída, marcadores de hesitação por 1000 caracteres, cortes por tamanho) e (2) análise automática do Claude Opus 5.5 pela assinatura (esforço high, uma chamada por caso, sem retentativas, mais uma síntese), a partir do raciocínio registrado do 35B como médico e como revisor e do Qwen 4 Max como revisor. As análises por caso e a síntese contêm texto dos casos fechados (011, 017 e 018) e por isso ficam só na pasta de dados ignorada pelo Git e no artifact privado; aqui entram só números e conclusões gerais. Limite central: o 35B revisou a própria consulta e o Qwen 4 Max a consulta congelada do GLM 5.3 Flash, então a diferença mistura revisor e material lido.
+
+| Medida (8 casos em comum) | Qwen4-35B | Qwen 4 Max |
+|---|---|---|
+| Tokens de raciocínio por chamada de revisão | 6.289 | 1.495 |
+| Mediana de tokens de raciocínio por encontro | 14.456 | 3.860 |
+| Parte da saída que é raciocínio | 84% | 65% |
+| 1º estágio, por chamada (raciocínio) | 8.724 | 1.889 |
+| 2º estágio, por chamada | 8.014 | 1.810 |
+| Estágio final, por chamada | 2.343 | 786 |
+| Hesitações por 1000 caracteres | 1,56 | 1,11 |
+| Chamadas cortadas por tamanho | 0 | 0 |
+
+Como médico, o 35B usou 723 tokens de raciocínio por mensagem (182 mensagens em 10 encontros; 70% da saída), com 4,35 hesitações por 1000 caracteres.
+
+Leitura da análise do Opus (automática, sem revisão médica, uma execução por caso):
+- **Veredito por caso sobre quem raciocinou melhor como revisor (8 comuns):** Qwen 4 Max em 6, 35B em 1 (caso 001) e empate em 1 (003). Nos casos 009 e 010 só o 35B existe.
+- **Como médico**, o 35B abre bem (anamnese focada, exames de primeira linha cedo) mas ancora depois do primeiro achado forte e não revisa a hipótese diante de dados discordantes; em encontros longos (001 e 010, mais de 30 turnos) entra em laço, anunciando que parou de pedir exames enquanto continua chamando ferramentas.
+- **Como revisor** é sistemático e se corrige bem diante de dado novo de imagem ou angiografia, mas é prolixo e o estágio final às vezes perde ou inverte o que o raciocínio já tinha conquistado; houve invenções pontuais (fármacos, um espécime e uma cronologia) e duas falhas de formato (001 e 009).
+- **Qwen 4 Max** é mais enxuto e mantém no estágio final o que construiu, sem falha de formato nos encontros que julgou; também ancorou em pontos próprios. As falhas de formato do Max (001 e 017) foram da própria execução anterior.
+- O volume extra de raciocínio do 35B não se converte em qualidade proporcional: parte dos tokens vai para listas guiadas pelo modelo de saída e para laços sobre formato.
+- Os juízes automáticos foram lenientes: não captaram erros de mecanismo nem diferenças de completude, e as duas falhas de JSON escondem conteúdo provavelmente correto. Então "correto" e "incorreto" não medem a qualidade do raciocínio.
+
+Custo da análise: pela assinatura (Opus 5.5 high), equivalente de API de US$ 6,60 para 10 chamadas por caso e a síntese; nada no OpenRouter. Artifact: páginas "Custos v6.3: 35B vs outros" e "Raciocínio do 35B vs Qwen 4 Max".
