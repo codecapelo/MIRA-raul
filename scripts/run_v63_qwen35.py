@@ -18,7 +18,7 @@ import run_v6_doctor as d6
 import run_v6_qwen as q
 import run_g1 as g1
 
-M='qwen/qwen4-35b-a3b';PROFILE=g1.DOCTOR_PROFILES[M];KEY='qwen35';SLOT='q35both';FOLDER='runs/v5/v6_qwen35'
+M='qwen/qwen4-35b-a3b';MODEL_DIR='qwen__qwen4-35b-a3b';PROFILE=g1.DOCTOR_PROFILES[M];KEY='qwen35';SLOT='q35both';FOLDER='runs/v5/v6_qwen35'
 PRESET={'desk':'v62','reviewer_fix':'v3','suffix':'v62fix3q35'}
 
 def install(base):
@@ -38,9 +38,18 @@ def install(base):
 
 def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__.split('\n')[0]);ap.add_argument('--base',type=Path,required=True);ap.add_argument('--cases',nargs='+',required=True)
-    ap.add_argument('--cap',default='1.40');ap.add_argument('--execute',action='store_true');a=ap.parse_args(argv)
+    ap.add_argument('--cap',default='1.40');ap.add_argument('--execute',action='store_true')
+    ap.add_argument('--rep',type=int,default=1,help='N>1 = independent repetition (own variant and traces): the doctor phase of the FIRST execution of each case is copied (src/mira_v6/frozen_doctor.py, replayed without new spend) and only the reviewer stages run live again. Used for encounters that ended in a reviewer validation failure.');a=ap.parse_args(argv)
     base=a.base.resolve();install(base)
-    args=['--base',str(base),'--slot',SLOT,'--doctor',KEY,'--desk',PRESET['desk'],'--reviewer-fix',PRESET['reviewer_fix'],'--suffix',PRESET['suffix'],'--cap',str(a.cap),'--cases',*a.cases,'--allow-commit-transition']
+    suffix=PRESET['suffix']+('' if a.rep==1 else f'r{a.rep}')
+    if a.rep>1 and a.execute:
+        from mira_v6 import frozen_doctor as fd
+        parent=base/FOLDER;rel='run1/logs/raw/'+MODEL_DIR
+        for case in a.cases:
+            src=parent/f"{KEY}_{SLOT}_{PRESET['suffix']}"/rel/f'{case}.jsonl';dst=parent/f'{KEY}_{SLOT}_{suffix}'/rel/f'{case}.jsonl'
+            if dst.exists() and dst.stat().st_size:continue
+            print(json.dumps({'seeded':fd.seed(src,dst)|{'case':case}}),flush=True)
+    args=['--base',str(base),'--slot',SLOT,'--doctor',KEY,'--desk',PRESET['desk'],'--reviewer-fix',PRESET['reviewer_fix'],'--suffix',suffix,'--cap',str(a.cap),'--cases',*a.cases,'--allow-commit-transition']
     if a.execute:args.append('--execute')
     q.main_with(args)
 

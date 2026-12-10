@@ -14,6 +14,7 @@ from pathlib import Path
 VARIANT = 'qwen35_q35both_v62fix3q35'
 MODEL_DIR = 'qwen__qwen4-35b-a3b'
 CASES = ['case_001', 'case_002', 'case_003', 'case_004', 'case_005', 'case_009', 'case_010', 'case_011', 'case_017', 'case_018']
+REPS = [('case_001', 'qwen35_q35both_v62fix3q35r2', 2), ('case_009', 'qwen35_q35both_v62fix3q35r2', 2)]  # repetitions of the encounters that ended in a reviewer validation failure (doctor phase frozen from the first execution)
 CLOSED = {'case_011', 'case_017', 'case_018'}
 
 
@@ -109,18 +110,18 @@ def judge_texts(ev):
     return res
 
 
-def export(base, case):
-    root = base / 'runs/v5/v6_qwen35' / VARIANT / 'run1/logs/raw' / MODEL_DIR
+def export(base, case, variant=VARIANT, rep=None):
+    root = base / 'runs/v5/v6_qwen35' / variant / 'run1/logs/raw' / MODEL_DIR
     ev = [json.loads(l) for l in (root / f'{case}.jsonl').read_text().splitlines() if l.strip()]
     cdir = base / 'runs/v5/v6/cases_v6' / case
     pat = json.loads((cdir / 'patient.json').read_text())
     ref = json.loads((cdir / 'reference.json').read_text())
     done = next((e['result'] for e in ev if e['event'] == 'case_complete'), None)
     jt = judge_texts(ev)
-    out = {'case_id': case, 'closed': case in CLOSED, 'age': pat['initial'].get('age_years'), 'sex': pat['initial'].get('sex_recorded'), 'complaint': pat['initial'].get('chief_complaint'),
+    out = {'case_id': case if rep is None else f'{case}_r{rep}', 'rep': rep, 'closed': case in CLOSED, 'age': pat['initial'].get('age_years'), 'sex': pat['initial'].get('sex_recorded'), 'complaint': pat['initial'].get('chief_complaint'),
            'reference_dx': ref.get('correct_diagnosis'), 'terminal': bool(done),
            'steps': steps_of(ev), 'pipeline': review_pipeline(ev),
-           'doctor_calls': sum(1 for e in ev if e['event'] == 'request' and e.get('role') == 'doctor'), 'duration_s': round(ev[-1]['time'] - ev[0]['time'], 1)}
+           'doctor_calls': sum(1 for e in ev if e['event'] == 'request' and e.get('role') == 'doctor'), 'duration_s': round(ev[-1]['time'] - (next((e['time'] for e in ev if e['event'] == 'fast_review_input'), ev[0]['time']) if rep else ev[0]['time']), 1), 'duration_scope': 'fase do revisor' if rep else 'encontro'}
     if done:
         out.update({'agent_dx': done.get('dx_agent'), 'judge_correct': done.get('judge_correct'), 'judge_rationale': jt.get('judge') or done.get('judge_rationale'), 'proposal_dx': done.get('proposal_dx'), 'proposal_correct': done.get('proposal_correct'),
                     'proposal_rationale': jt.get('judge_proposal'), 'cost_usd': done.get('cost_usd'), 'patient_exchanges': done.get('patient_exchanges'), 'turns': done.get('n_turns'), 'patient_api_equiv_usd': (done.get('v5') or {}).get('patient_api_equiv_usd')})
@@ -132,7 +133,7 @@ def main():
     ap.add_argument('--base', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     a = ap.parse_args()
-    data = {'variant': VARIANT, 'cases': [export(a.base, c) for c in CASES]}
+    data = {'variant': VARIANT, 'cases': [export(a.base, c) for c in CASES] + [export(a.base, c, v, r) for c, v, r in REPS]}
     a.out.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
     for c in data['cases']:
         print(c['case_id'], 'terminal' if c['terminal'] else 'falha', len(c['steps']), 'passos', len(c['pipeline']), 'etapas de revisao')

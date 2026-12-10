@@ -34,7 +34,7 @@ Igual à v6.3: mesa v6.2, correção de revisor fix3, regra do estágio final, p
 Casos conhecidos (possível contaminação, sobretudo nos fechados), uma execução por caso, sem teste de significância, juiz LLM mede só o texto diagnóstico, dois casos (009, 010) fora do conjunto validado da v6.3, médico e revisor são o mesmo modelo (nenhum controle independente), revisão médica pendente. Não permite afirmar superioridade ou segurança clínica.
 
 ## Notas de 1 a 5 dos textos finais (04-12-2026, a pedido)
-`scripts/likert_run.py` sem alteração, mesma rubrica em rascunho e mesmos juízes da comparação v6.3: juiz 1 = Gemini 3.1 Pro (OpenRouter), juiz 2 = Claude Sonnet 5.5 high (assinatura; família diferente da do autor, como no Qwen 4 Max). Só os 8 encontros terminais (001 e 009 não têm diagnóstico final). Saída em `runs/v5/v6_qwen35/likert_q35.json` (Git-ignorada, contém casos fechados). Custo: delta da conta US$ 0,0300 (só o juiz 1; o juiz 2 é assinatura), fora do ledger do braço e não atribuído a ele (ledger US$ 0,384, mais US$ 0,030 daria US$ 0,414 dos US$ 1,40).
+`scripts/likert_run.py` sem alteração, mesma rubrica em rascunho e mesmos juízes da comparação v6.3: juiz 1 = Gemini 3.1 Pro (OpenRouter), juiz 2 = Claude Sonnet 5.5 high (assinatura; família diferente da do autor, como no Qwen 4 Max). Só os 8 encontros terminais (001 e 009 não têm diagnóstico final). Saída em `runs/v5/v6_qwen35/likert_q35.json` (Git-ignorada, contém casos fechados). Custo: delta estável da conta US$ 0,0559 (só o juiz 1; o juiz 2 é assinatura; a primeira medição, 0,0300, foi feita antes de a conta terminar de atualizar; duas medições posteriores concordam em 0,0559), atribuído ao ledger do braço por diferença de conta, com backup `budget_before_likert_q35_attribution.sqlite` e as medições guardadas ao lado do ledger.
 
 | Caso | Qwen4-35B (juiz 1 / juiz 2) | Opus | Sonnet | Sol | Astra | Kimi | Qwen 4 Max |
 |---|---|---|---|---|---|---|---|
@@ -50,3 +50,15 @@ Casos conhecidos (possível contaminação, sobretudo nos fechados), uma execuç
 Médias (juiz 1 / juiz 2): Qwen4-35B 3,88 / 3,62 nos 8 encontros e **4,14 / 3,86 nos 7 em comum com os outros braços** (sem o 010); Opus 4,88 / 4,88; Sonnet 4,86 / 4,71; Sol 4,62 / 4,62; Astra 4,50 / 4,38; Kimi 4,75 / 4,38; Qwen 4 Max 4,83 / 4,67 (6 encontros). As médias dos outros braços incluem o caso 001 (nota 4 a 5) e não incluem o 010; nos 7 casos em comum eles ficam entre 4,43 e 5,00.
 
 Leitura: o 35B ficou 0,5 a 1,0 ponto abaixo dos outros nos casos em comum, e quase toda a diferença vem do 011 (nota 2 e 1 contra 5), caso em que ele próprio, como médico, já havia proposto o diagnóstico errado e a revisão não o corrigiu. Nos outros cinco casos em comum ele fica entre 4 e 5 (juiz 1), 0 a 1 ponto abaixo, dentro da variação de um juiz de LLM com rubrica em rascunho. O 017 teve notas 4 e 3: o juiz binário aceitou, o segundo juiz foi mais rígido. Com n = 7, sem teste de significância e sem revisão médica, isto indica que o 35B tende a produzir diagnósticos corretos mas menos completos que os revisores grandes, não que a diferença seja estatisticamente estabelecida.
+
+## Repetição dos encontros com falha de formato (04-12-2026, a pedido)
+Os encontros 001 e 009 foram rodados de novo (`scripts/run_v63_qwen35.py --rep 2`, variante `qwen35_q35both_v62fix3q35r2`): a fase do médico da primeira execução é copiada (reproduzida das respostas armazenadas, sem novo gasto) e só as três chamadas de revisão rodam ao vivo, com o mesmo modelo e parâmetros. A primeira execução de cada caso continua registrada e contada como falha; a repetição é uma segunda amostra do revisor e não substitui o placar acima. Cada caso foi repetido uma vez.
+
+| Caso | 1ª execução | Repetição |
+|---|---|---|
+| 009 | falha de validação (JSON com parêntese no lugar do fim do objeto) | **terminou e foi aceito pelo juiz**; proposta do médico errada, corrigida pela revisão; notas 5 / 4 |
+| 001 | falha de validação (JSON sem a chave de fechamento) | **falhou de novo** na mesma etapa (revisão final): JSON malformado, com um texto solto sem nome de campo depois de uma lista |
+
+Leitura: o erro de formato do estágio final do 35B é intermitente (um dos dois casos passou na segunda amostra) e, no 001, repetiu-se com saída diferente, no caso de encontro mais longo (40 chamadas do médico). Com a repetição, os encontros julgados passam de 6 de 8 para 7 de 9 (contando a repetição do 009 além da primeira execução do restante); pelo protocolo o placar oficial segue com a primeira execução, ou seja 6 de 8 julgados e 2 falhas em 10. O 001 não foi rodado uma terceira vez.
+
+Custo da repetição: US$ 0,0277 novos no ledger (revisões e juízes) mais US$ 0,0053 da nota 1–5 do 009 repetido (atribuído por diferença estável de conta, backup `budget_before_likert_q35_r2_attribution.sqlite`). Ledger do braço = conta: US$ 0,472558 de US$ 1,40.
